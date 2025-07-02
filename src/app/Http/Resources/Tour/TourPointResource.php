@@ -28,7 +28,7 @@ class TourPointResource extends JsonResource
             // 'tour_id' => $this->resource->tour_id,
             'entity' => new EntityResource($this->whenLoaded('entity')),
             'time' => $this->resource->time,
-            'order_column' => $this->resource->order,
+            'order_column' => $this->resource->order_column,
         ];
     }
 }
