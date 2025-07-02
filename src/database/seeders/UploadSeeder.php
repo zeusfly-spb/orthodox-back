@@ -33,6 +33,15 @@ class UploadSeeder extends Seeder
             }
         }
 
+        if (class_exists('App\Models\Tour\Tour')) {
+            $model = \App\Models\Tour\Tour::query()->first();
+            if ($model) {
+                foreach ($files as $file) {
+                    $model->storeUpload($file, 'places', ['collection' => 'places']);
+                }
+            }
+        }
+
         // Upload::factory()->count(10)->create();
     }
 }

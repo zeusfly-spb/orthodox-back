@@ -25,6 +25,7 @@ return new class extends Migration {
             $table->unsignedInteger('seats')->nullable();
             $table->jsonb('json_attributes')->nullable();
             $table->boolean('is_active')->default(true);
+            $table->nullableMorphs('ownerable');
             $table->timestamps();
             $table->softDeletes();
         });

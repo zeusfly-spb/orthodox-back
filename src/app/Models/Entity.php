@@ -36,9 +36,10 @@ class Entity extends Model
 {
     use HasCategory;
 
+    use HasCategory;
+
     /** @use HasFactory<\Database\Factories\EntityFactory> */
     use HasFactory;
-
     use HasGallery;
     use HasGeoArea;
     use HasGeoLocation;

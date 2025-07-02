@@ -17,7 +17,16 @@ class TourController extends Controller
      */
     public function index(): AnonymousResourceCollection
     {
-        $collection = Tour::with(['services', 'dates', 'days', 'points.entity', 'bookings', 'customers'])
+        $collection = Tour::with([
+            'services',
+            'dates',
+            'days',
+            'points.entity',
+            'bookings',
+            'customers',
+            'images',
+            'uploads',
+        ])
             ->orderByDesc('id')
             ->paginate(config('app.pagination.per_page'));
 
@@ -37,7 +46,16 @@ class TourController extends Controller
      */
     public function show(string $id): TourResource
     {
-        $item = Tour::with(['services', 'dates', 'days', 'points.entity', 'bookings', 'customers'])->findOrFail($id);
+        $item = Tour::with([
+            'services',
+            'dates',
+            'days',
+            'points.entity',
+            'bookings',
+            'customers',
+            'images',
+            'uploads',
+        ])->findOrFail($id);
 
         return new TourResource($item);
     }

@@ -7,21 +7,26 @@ namespace App\Models\Tour;
 use App\Models\Booking;
 use App\Models\Customer;
 use App\Models\Entity;
+use App\Traits\HasGallery;
+use App\Traits\HasJsonAttributes;
 use App\Traits\HasOwner;
 use App\Traits\HasTags;
+use App\Traits\HasUploads;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
-use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 class Tour extends Model
 {
     /** @use HasFactory<\Database\Factories\Tour\TourFactory> */
     use HasFactory;
 
+    use HasGallery;
+    use HasJsonAttributes;
     use HasOwner;
     use HasTags;
+    use HasUploads;
 
     /**
      * The attributes that are mass assignable.
@@ -78,10 +83,5 @@ class Tour extends Model
             'id',
             'customer_id',
         );
-    }
-
-    public function ownerable(): MorphTo
-    {
-        return $this->morphTo();
     }
 }
