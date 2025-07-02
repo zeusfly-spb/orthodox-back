@@ -9,6 +9,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\SignUpRequest;
 use App\Http\Resources\Token\AccessTokenResource;
 use App\Http\Resources\User\UserResource;
+use App\Notifications\Auth\SendUserWelcomeNotification;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -21,10 +22,12 @@ class SignUpController extends Controller
      */
     public function __invoke(SignUpRequest $request): JsonResponse
     {
-        $user = CreateUserAction::fromArray($request->all());
+        $user = CreateUserAction::fromArray($request->validated());
 
         if ($token = JWTAuth::fromUser($user)) {
             $mergedRequest = $request->merge(['token' => $token]);
+
+            $user->notify(new SendUserWelcomeNotification());
 
             return response()->json(['message' => 'Success'], Response::HTTP_CREATED);
 
