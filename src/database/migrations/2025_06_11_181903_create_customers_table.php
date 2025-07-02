@@ -18,7 +18,6 @@ return new class extends Migration {
             $table->string('patronymic')->nullable();
             $table->string('email')->nullable();
             $table->string('phone')->nullable();
-            $table->string('passport_serial_number')->nullable();
             $table->string('passport_series')->nullable()->index();
             $table->string('passport_number')->nullable();
             $table->string('passport_issue_date')->nullable();

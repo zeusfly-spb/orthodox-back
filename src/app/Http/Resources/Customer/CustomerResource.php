@@ -15,7 +15,6 @@ use Illuminate\Http\Resources\Json\JsonResource;
  * @property string|null $patronymic
  * @property string $email
  * @property string $phone
- * @property string $passport_serial_number
  * @property string $passport_series
  * @property string $passport_number
  * @property string|null $passport_issue_date
@@ -48,7 +47,6 @@ class CustomerResource extends JsonResource
             'email' => $this->email,
             'phone' => $this->phone,
             //            'passport' => [
-            //                'serial_number' => $this->passport_serial_number,
             //                'series' => $this->passport_series,
             //                'number' => $this->passport_number,
             //                'issue_date' => $this->passport_issue_date,
@@ -58,7 +56,6 @@ class CustomerResource extends JsonResource
             //                'birth_place' => $this->passport_birth_place,
             //                'address' => $this->passport_address,
             //            ],
-            'passport_serial_number' => $this->passport_serial_number,
             'passport_series' => $this->passport_series,
             'passport_number' => $this->passport_number,
             'passport_issue_date' => $this->passport_issue_date,

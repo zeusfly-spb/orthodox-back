@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Traits\HasJsonAttributes;
+use App\Traits\HasOwner;
 use App\Traits\HasTags;
 use Illuminate\Database\Eloquent\Casts\AsArrayObject;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -22,7 +23,6 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
  * @property string $patronymic
  * @property string|null $email
  * @property string|null $phone
- * @property string|null $passport_serial_number
  * @property string|null $passport_series
  * @property string|null $passport_number
  * @property string|null $passport_issue_date
@@ -38,6 +38,7 @@ class Customer extends Model
     use HasFactory;
 
     use HasJsonAttributes;
+    use HasOwner;
     use HasTags;
 
     /**
@@ -53,7 +54,6 @@ class Customer extends Model
         'email',
         'phone',
         'json_attributes',
-        'passport_serial_number',
         'passport_series',
         'passport_number',
         'passport_issue_date',
@@ -70,7 +70,6 @@ class Customer extends Model
      * @var list<string>
      */
     protected $hidden = [
-        'passport_serial_number',
         'passport_series',
         'passport_number',
         'passport_issue_date',

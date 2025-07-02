@@ -29,7 +29,6 @@ class CustomerFactory extends Factory
             'patronymic' => $this->faker->optional(70)->firstName,
             'email' => $this->faker->unique()->safeEmail,
             'phone' => $this->faker->phoneNumber,
-            'passport_serial_number' => $this->faker->numerify('#### ######'),
             'passport_series' => $this->faker->numerify('####'),
             'passport_number' => $this->faker->numerify('######'),
             'ownerable_type' => User::class,

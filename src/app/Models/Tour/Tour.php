@@ -7,6 +7,7 @@ namespace App\Models\Tour;
 use App\Models\Booking;
 use App\Models\Customer;
 use App\Models\Entity;
+use App\Traits\HasOwner;
 use App\Traits\HasTags;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -19,6 +20,7 @@ class Tour extends Model
     /** @use HasFactory<\Database\Factories\Tour\TourFactory> */
     use HasFactory;
 
+    use HasOwner;
     use HasTags;
 
     /**

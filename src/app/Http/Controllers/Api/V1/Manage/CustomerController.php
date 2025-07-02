@@ -24,7 +24,6 @@ class CustomerController extends Controller
             ->paginate(config('app.pagination.per_page'));
 
         $collection->makeVisible([
-            'passport_serial_number',
             'passport_series',
             'passport_number',
             'passport_issue_date',
