@@ -17,8 +17,6 @@ final readonly class CreateUserAction
         private string $password,
         private string $full_name,
         private ?string $phone,
-        private ?string $company_name,
-        private ?string $company_inn,
         private ?string $role,
     ) {}
 
@@ -33,8 +31,6 @@ final readonly class CreateUserAction
             password: data_get($inputArr, 'password'),
             full_name: data_get($inputArr, 'full_name') ?? data_get($inputArr, 'name'),
             phone: data_get($inputArr, 'phone'),
-            company_name: data_get($inputArr, 'company_name'),
-            company_inn: data_get($inputArr, 'company_inn'),
             role: $setRole,
         );
 
@@ -69,8 +65,6 @@ final readonly class CreateUserAction
             'name' => $instance->name,
             'full_name' => $instance->full_name,
             'phone' => $instance->phone,
-            'company_name' => $instance->company_name,
-            'company_inn' => $instance->company_inn,
         ];
 
         return array_filter($arr, static fn ($value): bool => $value !== null);
