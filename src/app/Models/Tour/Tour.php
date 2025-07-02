@@ -1,0 +1,85 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Models\Tour;
+
+use App\Models\Booking;
+use App\Models\Customer;
+use App\Models\Entity;
+use App\Traits\HasTags;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
+
+class Tour extends Model
+{
+    /** @use HasFactory<\Database\Factories\Tour\TourFactory> */
+    use HasFactory;
+
+    use HasTags;
+
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var list<string>
+     */
+    protected $fillable = [
+        'title',
+        'route',
+        'description',
+        'duration',
+        'price',
+        'seats',
+        'is_active',
+    ];
+
+    public function services(): HasMany
+    {
+        return $this->hasMany(TourService::class);
+    }
+
+    public function dates(): HasMany
+    {
+        return $this->hasMany(TourDate::class);
+    }
+
+    public function days(): HasMany
+    {
+        return $this->hasMany(TourDay::class);
+    }
+
+    public function points(): HasMany
+    {
+        return $this->hasMany(TourPoint::class);
+    }
+
+    public function entities(): HasManyThrough
+    {
+        return $this->hasManyThrough(Entity::class, TourPoint::class);
+    }
+
+    public function bookings(): HasMany
+    {
+        return $this->hasMany(Booking::class);
+    }
+
+    public function customers(): HasManyThrough
+    {
+        return $this->hasManyThrough(
+            Customer::class,
+            Booking::class,
+            'tour_id',
+            'id',
+            'id',
+            'customer_id',
+        );
+    }
+
+    public function ownerable(): MorphTo
+    {
+        return $this->morphTo();
+    }
+}

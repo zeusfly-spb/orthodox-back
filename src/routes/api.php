@@ -1,0 +1,52 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Enums\Roles;
+use App\Http\Controllers\Api\V1\Auth\NewPasswordController;
+use App\Http\Controllers\Api\V1\Auth\PasswordResetLinkController;
+use App\Http\Controllers\Api\V1\Auth\SignInController;
+use App\Http\Controllers\Api\V1\Auth\SignOutController;
+use App\Http\Controllers\Api\V1\Auth\SignUpController;
+use App\Http\Controllers\Api\V1\Manage\BookingController;
+use App\Http\Controllers\Api\V1\Manage\CustomerController;
+use App\Http\Controllers\Api\V1\Manage\EntityController;
+use App\Http\Controllers\Api\V1\Manage\TourController;
+use App\Http\Controllers\Api\V1\Manage\UserController;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+use Spatie\Permission\Middleware\RoleMiddleware;
+use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
+
+Route::group(['prefix' => 'auth', 'throttle:10,1'], function (): void {
+    Route::group(['middleware' => ['guest:api']], function (): void {
+        Route::post('/register', SignUpController::class)->name('auth.register');
+        Route::post('/login', SignInController::class)->name('auth.login');
+        Route::post('/forgot-password', PasswordResetLinkController::class)->name('auth.password.email');
+        Route::post('/reset-password', NewPasswordController::class)->name('auth.password.store');
+    });
+
+    Route::middleware(['jwt'])->group(function (): void {
+        // TODO: user profile
+        Route::get('/user', function (Request $request) {
+            return ['data' => $request->user()];
+        })->name('auth.user');
+        Route::post('/logout', SignOutController::class)->name('auth.logout');
+    });
+});
+
+Route::group([
+    'prefix' => 'manage',
+    'middleware' => ['jwt', 'throttle:60,1', RoleMiddleware::using(Roles::ADMIN)],
+], function (): void {
+    Route::apiResource('/bookings', BookingController::class);
+    Route::apiResource('/tours', TourController::class);
+    Route::apiResource('/customers', CustomerController::class);
+    Route::apiResource('/entities', EntityController::class);
+
+    Route::apiResource('/users', UserController::class);
+    Route::group(['prefix' => 'users'], function (): void {
+        Route::match([SymfonyRequest::METHOD_PUT, SymfonyRequest::METHOD_PATCH], '/{user}/restore', [UserController::class, 'restore'])->name('users.restore');
+        Route::delete('/{user}/force', [UserController::class, 'delete'])->name('users.delete');
+    });
+});

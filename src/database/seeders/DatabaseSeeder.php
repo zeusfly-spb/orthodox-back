@@ -1,0 +1,45 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Database\Seeders;
+
+use Database\Seeders\Tour\TourDateSeeder;
+use Database\Seeders\Tour\TourDaySeeder;
+use Database\Seeders\Tour\TourPointSeeder;
+use Database\Seeders\Tour\TourServiceSeeder;
+use Illuminate\Database\Seeder;
+
+// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+
+class DatabaseSeeder extends Seeder
+{
+    /**
+     * Seed the application's database.
+     */
+    public function run(): void
+    {
+        $this->call([
+            TagSeeder::class,
+            CategorySeeder::class,
+            EntitySeeder::class,
+            UserSeeder::class,
+            TourSeeder::class,
+            TourDaySeeder::class,
+            TourPointSeeder::class,
+            TourServiceSeeder::class,
+            TourDateSeeder::class,
+            CustomerSeeder::class,
+            BookingSeeder::class,
+            UploadSeeder::class,
+            ImageSeeder::class,
+        ]);
+
+        // User::factory(10)->create();
+
+        // User::factory()->create([
+        //   'name' => 'Test User',
+        //   'email' => 'test@example.com',
+        // ]);
+    }
+}

@@ -1,0 +1,33 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Database\Factories;
+
+use App\Models\Booking;
+use App\Models\Customer;
+use App\Models\Tour\Tour;
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+/**
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Booking>
+ */
+class BookingFactory extends Factory
+{
+    protected $model = Booking::class;
+
+    /**
+     * Define the model's default state.
+     *
+     * @return array<string, mixed>
+     */
+    public function definition(): array
+    {
+        return [
+            'tour_id' => Tour::factory(),
+            'customer_id' => Customer::factory(),
+            'status' => $this->faker->randomElement(['pending', 'confirmed', 'cancelled']),
+            'description' => $this->faker->optional()->sentence(),
+        ];
+    }
+}

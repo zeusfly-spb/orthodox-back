@@ -1,0 +1,41 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration {
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('tours', function (Blueprint $table) {
+            $table->id();
+            $table->string('title');
+            $table->string('route')->nullable();
+            $table->text('description')->nullable();
+            $table->unsignedInteger('duration')->nullable()->index();
+            // $table->decimal('price', 10, 2)->nullable();
+            $table->unsignedInteger('price')->nullable()->index();
+            $table->unsignedInteger('seats')->nullable()->index();
+            $table->jsonb('options')->nullable();
+            $table->jsonb('json_attributes')->nullable();
+            $table->boolean('is_active')->default(true);
+            $table->nullableMorphs('ownerable');
+            $table->timestamps();
+
+            if (\DB::connection()->getName() !== 'sqlite') {
+                $table->fullText(['title', 'route']);
+            }
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('tours');
+    }
+};

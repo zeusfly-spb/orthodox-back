@@ -1,0 +1,84 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Controllers\Api\V1\Manage;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Manage\Customer\CustomerStoreRequest;
+use App\Http\Resources\Customer\CustomerResource;
+use App\Models\Customer;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+
+class CustomerController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index(): AnonymousResourceCollection
+    {
+        $collection = Customer::query()
+            ->orderByDesc('id')
+            ->paginate(config('app.pagination.per_page'));
+
+        $collection->makeVisible([
+            'passport_serial_number',
+            'passport_series',
+            'passport_number',
+            'passport_issue_date',
+            'passport_unit_name',
+            'passport_unit_code',
+            'passport_birth_date',
+            'passport_birth_place',
+            'passport_address',
+        ]);
+
+        return CustomerResource::collection($collection);
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request): CustomerResource
+    {
+        $item = Customer::query()->create($request->all());
+
+        return new CustomerResource($item);
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id): CustomerResource
+    {
+        $item = Customer::query()->findOrFail($id);
+
+        return new CustomerResource($item);
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(CustomerStoreRequest $request, string $id): CustomerResource
+    {
+        $item = Customer::query()->findOrFail($id);
+
+        $item->update($request->validated());
+
+        return new CustomerResource($item->fresh());
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id): JsonResponse
+    {
+        $item = Customer::query()->findOrFail($id);
+
+        $item->delete();
+
+        return response()->json(['message' => 'Deleted']);
+    }
+}

@@ -1,0 +1,46 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Traits;
+
+use App\Enums\GeoTypes;
+use App\Models\Geo\GeoArea;
+use Clickbar\Magellan\Data\Geometries\Geometry;
+use Clickbar\Magellan\Data\Geometries\LineString;
+use Clickbar\Magellan\Data\Geometries\Point;
+use Clickbar\Magellan\Data\Geometries\Polygon;
+use Illuminate\Database\Eloquent\Relations\MorphOne;
+use RuntimeException;
+use Throwable;
+
+trait HasGeoArea
+{
+    public function geoArea(): MorphOne
+    {
+        return $this->morphOne(GeoArea::class, GeoTypes::AREA_RELATION->value);
+    }
+
+    public function getGeoArea(): ?Geometry
+    {
+        return $this->geoArea?->coordinates;
+    }
+
+    public function storeGeoArea(array $coordinates): GeoArea
+    {
+        try {
+            $points = array_map(fn ($coordinate): Point => Point::makeGeodetic($coordinate[0], $coordinate[1]), $coordinates);
+            $polygon = Polygon::make([LineString::make($points)]);
+            $geoArea = $this->geoArea()->updateOrCreate([], ['coordinates' => $polygon]);
+        } catch (Throwable $e) {
+            throw new RuntimeException('Failed to store geo area coordinates: '.$e->getMessage(), $e->getCode(), $e);
+        }
+
+        return $geoArea;
+    }
+
+    public function deleteGeoArea(): int
+    {
+        return $this->geoArea()->delete();
+    }
+}
