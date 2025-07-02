@@ -12,6 +12,7 @@ use App\Traits\HasJsonAttributes;
 use App\Traits\HasOwner;
 use App\Traits\HasTags;
 use App\Traits\HasUploads;
+use Illuminate\Database\Eloquent\Casts\AsArrayObject;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -40,6 +41,7 @@ class Tour extends Model
         'duration',
         'price',
         'seats',
+        'json_attributes',
         'is_active',
     ];
 
@@ -83,5 +85,17 @@ class Tour extends Model
             'id',
             'customer_id',
         );
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'json_attributes' => AsArrayObject::class,
+        ];
     }
 }
