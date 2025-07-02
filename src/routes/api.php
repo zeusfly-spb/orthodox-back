@@ -19,6 +19,8 @@ use Illuminate\Support\Facades\Route;
 use Spatie\Permission\Middleware\RoleMiddleware;
 use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
 
+Route::get('/', fn (Request $request) => ['data' => 'Welcome'])->name('api.home');
+
 Route::group(['prefix' => 'auth', 'throttle:10,1'], function (): void {
     Route::group(['middleware' => ['guest:api']], function (): void {
         Route::post('/register', SignUpController::class)->name('auth.register');
