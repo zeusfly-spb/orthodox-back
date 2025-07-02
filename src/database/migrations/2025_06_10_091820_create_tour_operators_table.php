@@ -14,6 +14,7 @@ return new class extends Migration {
             $table->id();
             $table->uuid('uuid')->nullable();
             $table->string('name');
+            $table->text('description')->nullable();
             $table->string('type')->nullable();
             $table->string('inn')->nullable()->unique();
             $table->string('ogrn')->nullable();

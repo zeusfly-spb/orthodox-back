@@ -20,6 +20,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  *
  * @property int $id
  * @property string $name
+ * @property string $description
  * @property string $type
  * @property string|null $inn
  * @property string|null $ogrn
@@ -54,6 +55,7 @@ class Entity extends Model
      */
     protected $fillable = [
         'name',
+        'description',
         'type',
         'inn',
         'ogrn',

@@ -5,7 +5,7 @@ use App\Models\Tour\Tour;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-use App\Enums\TourBookingStatuses;
+use App\Enums\BookingStatuses;
 
 return new class extends Migration {
     /**
@@ -23,7 +23,7 @@ return new class extends Migration {
                 ->index()
                 ->constrained()
                 ->cascadeOnDelete();
-            $table->string('status')->default(TourBookingStatuses::PENDING_STATUS);
+            $table->string('status')->default(BookingStatuses::PENDING_STATUS);
             $table->text('description')->nullable();
             $table->jsonb('json_attributes')->nullable();
             $table->nullableMorphs('ownerable');

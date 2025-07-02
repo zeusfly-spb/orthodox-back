@@ -13,6 +13,7 @@ return new class extends Migration {
         Schema::create('entities', function (Blueprint $table) {
             $table->id();
             $table->string('name');
+            $table->text('description')->nullable();
             $table->string('type')->nullable();
             $table->string('inn')->nullable()->unique();
             $table->string('ogrn')->nullable();

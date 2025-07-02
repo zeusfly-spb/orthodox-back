@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace App\Enums;
 
-enum TourBookingStatuses: string
+enum BookingStatuses: string
 {
     case PENDING_STATUS = 'pending';
-    case CANCELED_STATUS = 'cancelled';
     case CONFIRMED_STATUS = 'confirmed';
+    case CANCELED_STATUS = 'cancelled';
     case COMPLETED_STATUS = 'completed';
 
     /**
@@ -23,5 +23,18 @@ enum TourBookingStatuses: string
         }
 
         return $arr;
+    }
+
+    /**
+     * @return string[]
+     */
+    public static function getTranslationsList(): array
+    {
+        return [
+            'pending' => 'Новая',
+            'confirmed' => 'В работе',
+            'cancelled' => 'Аннулировано',
+            'completed' => 'Завершено',
+        ];
     }
 }

@@ -28,6 +28,7 @@ class TourOperator extends Model
      */
     public $fillable = [
         'name',
+        'description',
         'type',
         'inn',
         'ogrn',
