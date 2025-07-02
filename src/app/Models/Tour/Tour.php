@@ -15,6 +15,7 @@ use App\Traits\HasUploads;
 use Illuminate\Database\Eloquent\Casts\AsArrayObject;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 
@@ -41,6 +42,10 @@ class Tour extends Model
         'duration',
         'price',
         'seats',
+        'tour_type_id',
+        'tour_transport_id',
+        'tour_category_id',
+        'tour_status_id',
         'json_attributes',
         'is_active',
     ];
@@ -85,6 +90,11 @@ class Tour extends Model
             'id',
             'customer_id',
         );
+    }
+
+    public function tourType(): BelongsTo
+    {
+        return $this->belongsTo(TourType::class);
     }
 
     /**

@@ -23,6 +23,10 @@ use Illuminate\Http\Resources\Json\JsonResource;
  * @property TourDate[] $dates
  * @property TourDay[] $days
  * @property TourPoint[] $points
+ * @property int $tour_type_id
+ * @property int $tour_transport_id
+ * @property int $tour_category_id
+ * @property int $tour_status_id
  * @property bool $is_active
  * @property string $ownerable_type
  * @property int $ownerable_id
@@ -55,6 +59,10 @@ class TourResource extends JsonResource
             'customers' => $this->whenLoaded('customers'),
             'images' => $this->whenLoaded('images'),
             'uploads' => $this->whenLoaded('uploads'),
+            'tour_type_id' => $this->resource->tour_type_id,
+            'tour_transport_id' => $this->resource->tour_transport_id,
+            'tour_category_id' => $this->resource->tour_category_id,
+            'tour_status_id' => $this->resource->tour_status_id,
             'is_active' => $this->resource->is_active,
             'ownerable_type' => $this->resource->ownerable_type,
             'ownerable_id' => $this->resource->ownerable_id,

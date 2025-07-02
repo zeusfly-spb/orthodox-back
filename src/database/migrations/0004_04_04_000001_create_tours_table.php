@@ -1,5 +1,9 @@
 <?php
 
+use App\Models\Tour\TourCategory;
+use App\Models\Tour\TourStatus;
+use App\Models\Tour\TourTransport;
+use App\Models\Tour\TourType;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -19,6 +23,22 @@ return new class extends Migration {
             // $table->decimal('price', 10, 2)->nullable();
             $table->unsignedInteger('price')->nullable()->index();
             $table->unsignedInteger('seats')->nullable()->index();
+            $table->foreignIdFor(TourType::class)
+                ->nullable()
+                ->constrained()
+                ->nullOnDelete();
+            $table->foreignIdFor(TourTransport::class)
+                ->nullable()
+                ->constrained()
+                ->nullOnDelete();
+            $table->foreignIdFor(TourCategory::class)
+                ->nullable()
+                ->constrained()
+                ->nullOnDelete();
+            $table->foreignIdFor(TourStatus::class)
+                ->nullable()
+                ->constrained()
+                ->nullOnDelete();
             $table->jsonb('options')->nullable();
             $table->jsonb('json_attributes')->nullable();
             $table->boolean('is_active')->default(true);
