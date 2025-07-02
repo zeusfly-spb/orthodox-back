@@ -36,7 +36,7 @@ class TourOperator extends Model
         'email',
         'phone',
         'legal_address',
-        'fact_address',
+        'real_address',
         'json_attributes',
         'is_active',
     ];

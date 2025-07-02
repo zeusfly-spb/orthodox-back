@@ -28,7 +28,7 @@ class TourOperatorFactory extends Factory
             'email' => $this->faker->unique()->companyEmail,
             'phone' => $this->faker->phoneNumber,
             'legal_address' => $this->faker->address,
-            'fact_address' => $this->faker->address,
+            'real_address' => $this->faker->address,
             'json_attributes' => [
                 'website' => $this->faker->url,
                 'description' => $this->faker->paragraph,

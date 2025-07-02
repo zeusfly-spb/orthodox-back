@@ -33,7 +33,7 @@ class EntityFactory extends Factory
             'email' => $this->faker->companyEmail,
             'phone' => $this->faker->phoneNumber,
             'legal_address' => $this->faker->address,
-            'fact_address' => $this->faker->address,
+            'real_address' => $this->faker->address,
             'seats' => $this->faker->numberBetween(10, 100),
             'is_active' => $this->faker->boolean(90),
         ];

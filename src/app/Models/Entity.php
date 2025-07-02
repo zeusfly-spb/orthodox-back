@@ -27,7 +27,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string|null $email
  * @property string|null $phone
  * @property string|null $legal_address
- * @property string|null $fact_address
+ * @property string|null $real_address
  * @property string|null $location
  * @property int|null $seats
  * @property bool|null $is_active
@@ -35,11 +35,11 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Entity extends Model
 {
     use HasCategory;
-
     use HasCategory;
 
     /** @use HasFactory<\Database\Factories\EntityFactory> */
     use HasFactory;
+
     use HasGallery;
     use HasGeoArea;
     use HasGeoLocation;
@@ -62,7 +62,7 @@ class Entity extends Model
         'email',
         'phone',
         'legal_address',
-        'fact_address',
+        'real_address',
         'seats',
         'json_attributes',
         'is_active',

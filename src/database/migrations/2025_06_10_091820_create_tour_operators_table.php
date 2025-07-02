@@ -22,7 +22,7 @@ return new class extends Migration {
             $table->string('email')->nullable();
             $table->string('phone')->nullable();
             $table->string('legal_address')->nullable();
-            $table->string('fact_address')->nullable();
+            $table->string('real_address')->nullable();
             $table->jsonb('json_attributes')->nullable();
             $table->boolean('is_active')->default(true);
             $table->nullableMorphs('ownerable');
