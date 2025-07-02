@@ -18,6 +18,7 @@ return new class extends Migration {
             $table->after('name', function ($table) {
                 $table->string('full_name')->nullable();
                 $table->string('phone')->nullable();
+                $table->timestamp('phone_verified_at')->nullable();
                 $table->string('avatar')->nullable();
                 $table->jsonb('settings')->nullable();
                 $table->jsonb('json_attributes')->nullable();
@@ -42,6 +43,7 @@ return new class extends Migration {
             $table->string('name')->change();
             $table->dropColumn('full_name');
             $table->dropColumn('phone');
+            $table->dropColumn('phone_verified_at');
             $table->dropColumn('is_active');
             $table->dropColumn('avatar');
             $table->dropColumn('settings');
