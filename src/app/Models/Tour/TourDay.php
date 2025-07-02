@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models\Tour;
 
+use App\Traits\HasUuid;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -20,6 +21,8 @@ class TourDay extends Model
 {
     /** @use HasFactory<\Database\Factories\Tour\TourDayFactory> */
     use HasFactory;
+
+    use HasUuid;
 
     public $incrementing = false;
 

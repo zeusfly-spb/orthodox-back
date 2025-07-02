@@ -7,6 +7,7 @@ namespace App\Models;
 use App\Traits\HasJsonAttributes;
 use App\Traits\HasOwner;
 use App\Traits\HasTags;
+use App\Traits\HasUuid;
 use Illuminate\Database\Eloquent\Casts\AsArrayObject;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -40,6 +41,7 @@ class Customer extends Model
     use HasJsonAttributes;
     use HasOwner;
     use HasTags;
+    use HasUuid;
 
     /**
      * The attributes that are mass assignable.

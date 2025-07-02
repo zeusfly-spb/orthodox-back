@@ -12,6 +12,7 @@ return new class extends Migration {
     {
         Schema::create('customers', function (Blueprint $table) {
             $table->id();
+            $table->uuid('uuid')->nullable();
             $table->string('name')->nullable();
             $table->text('description')->nullable();
             $table->string('firstname')->nullable();

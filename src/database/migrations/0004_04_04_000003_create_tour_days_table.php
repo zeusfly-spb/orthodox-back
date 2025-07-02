@@ -16,11 +16,11 @@ return new class extends Migration {
                 ->index()
                 ->constrained()
                 ->cascadeOnDelete();
+            $table->uuid('uuid')->nullable();
             $table->string('title');
             $table->text('description')->nullable();
             $table->date('date')->index()->nullable();
             $table->unsignedInteger('order_column')->nullable();
-            //$table->timestamps();
 
             if (\DB::connection()->getName() !== 'sqlite') {
                 $table->fullText(['description', 'title']);

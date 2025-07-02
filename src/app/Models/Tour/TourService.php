@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models\Tour;
 
+use App\Traits\HasUuid;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -12,6 +13,8 @@ class TourService extends Model
 {
     /** @use HasFactory<\Database\Factories\Tour\TourServiceFactory> */
     use HasFactory;
+
+    use HasUuid;
 
     /**
      * The attributes that are mass assignable.

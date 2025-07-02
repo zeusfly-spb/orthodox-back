@@ -10,6 +10,7 @@ use App\Traits\HasGeoArea;
 use App\Traits\HasGeoLocation;
 use App\Traits\HasJsonAttributes;
 use App\Traits\HasUploads;
+use App\Traits\HasUuid;
 use Illuminate\Database\Eloquent\Casts\AsArrayObject;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -46,6 +47,7 @@ class Entity extends Model
     use HasGeoLocation;
     use HasJsonAttributes;
     use HasUploads;
+    use HasUuid;
     use SoftDeletes;
 
     /**

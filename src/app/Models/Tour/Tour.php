@@ -12,6 +12,7 @@ use App\Traits\HasJsonAttributes;
 use App\Traits\HasOwner;
 use App\Traits\HasTags;
 use App\Traits\HasUploads;
+use App\Traits\HasUuid;
 use Illuminate\Database\Eloquent\Casts\AsArrayObject;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -29,6 +30,7 @@ class Tour extends Model
     use HasOwner;
     use HasTags;
     use HasUploads;
+    use HasUuid;
 
     /**
      * The attributes that are mass assignable.

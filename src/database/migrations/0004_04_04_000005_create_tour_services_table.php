@@ -13,6 +13,7 @@ return new class extends Migration {
     {
         Schema::create('tour_services', function (Blueprint $table) {
             $table->id();
+            $table->uuid('uuid')->nullable();
             $table->foreignIdFor(Tour::class)->constrained()->cascadeOnDelete();
             $table->string('title');
             $table->text('description')->nullable();
