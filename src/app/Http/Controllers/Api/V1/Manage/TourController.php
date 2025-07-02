@@ -18,6 +18,10 @@ class TourController extends Controller
     public function index(): AnonymousResourceCollection
     {
         $collection = Tour::with([
+            'tourType:id,name',
+            'tourTransport:id,name',
+            'tourCategory:id,name',
+            'tourStatus:id,name',
             'services',
             'dates',
             'days',
@@ -47,6 +51,10 @@ class TourController extends Controller
     public function show(string $id): TourResource
     {
         $item = Tour::with([
+            'tourType:id,name',
+            'tourTransport:id,name',
+            'tourCategory:id,name',
+            'tourStatus:id,name',
             'services',
             'dates',
             'days',
