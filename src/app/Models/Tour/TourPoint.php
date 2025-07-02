@@ -27,7 +27,7 @@ class TourPoint extends Model
      */
     protected $fillable = [
         'time',
-        'order',
+        'order_column',
     ];
 
     public function entity(): BelongsTo

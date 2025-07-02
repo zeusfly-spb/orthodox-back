@@ -27,7 +27,7 @@ class TourPointFactory extends Factory
             'tour_id' => Tour::factory(),
             'entity_id' => Entity::factory(),
             'time' => $this->faker->time('H:i'),
-            'order' => $this->faker->numberBetween(1, 10),
+            'order_column' => $this->faker->numberBetween(1, 10),
         ];
     }
 }

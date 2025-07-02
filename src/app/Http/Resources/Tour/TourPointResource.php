@@ -13,7 +13,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
  * @property int $tour_id
  * @property Entity $entity
  * @property string $time
- * @property int $order
+ * @property int $order_column
  */
 class TourPointResource extends JsonResource
 {
@@ -28,7 +28,7 @@ class TourPointResource extends JsonResource
             // 'tour_id' => $this->resource->tour_id,
             'entity' => new EntityResource($this->whenLoaded('entity')),
             'time' => $this->resource->time,
-            'order' => $this->resource->order,
+            'order_column' => $this->resource->order,
         ];
     }
 }

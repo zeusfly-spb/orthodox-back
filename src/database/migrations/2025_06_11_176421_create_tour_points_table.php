@@ -22,7 +22,7 @@ return new class extends Migration {
                 ->constrained()
                 ->cascadeOnDelete();
             $table->time('time')->nullable();
-            $table->unsignedInteger('order')->nullable();
+            $table->unsignedInteger('order_column')->nullable();
 
             $table->primary(['tour_id', 'entity_id']);
         });

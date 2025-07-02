@@ -36,7 +36,7 @@ class TourPointSeeder extends Seeder
                     'tour_id' => $item->id,
                     'entity_id' => $entity->id,
                     'time' => now()->setTime(10 + $i * 2, 0)->format('H:i'),
-                    'order' => $i,
+                    'order_column' => $i,
                 ]);
             }
         }
