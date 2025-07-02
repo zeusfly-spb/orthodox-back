@@ -1,0 +1,39 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Database\Factories;
+
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+/**
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\TourOperator>
+ */
+class TourOperatorFactory extends Factory
+{
+    /**
+     * Define the model's default state.
+     *
+     * @return array<string, mixed>
+     */
+    public function definition(): array
+    {
+        return [
+            'name' => $this->faker->company,
+            'type' => $this->faker->randomElement(['TA', 'TO', 'DMC']),
+            'inn' => $this->faker->numerify('##########'),
+            'ogrn' => $this->faker->numerify('############'),
+            'kpp' => $this->faker->numerify('#########'),
+            'okpo' => $this->faker->numerify('########'),
+            'email' => $this->faker->unique()->companyEmail,
+            'phone' => $this->faker->phoneNumber,
+            'legal_address' => $this->faker->address,
+            'fact_address' => $this->faker->address,
+            'json_attributes' => [
+                'website' => $this->faker->url,
+                'description' => $this->faker->paragraph,
+            ],
+            'is_active' => $this->faker->boolean(90),
+        ];
+    }
+}

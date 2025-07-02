@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Database\Seeders;
 
 use App\Models\Tour\Tour;
+use App\Models\TourOperator;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -43,8 +44,8 @@ class TourSeeder extends Seeder
         ]);
 
         Tour::factory(3)->create([
-            'ownerable_type' => User::class,
-            'ownerable_id' => $manager->id,
+            'ownerable_type' => TourOperator::class,
+            'ownerable_id' => 1,
         ]);
     }
 }

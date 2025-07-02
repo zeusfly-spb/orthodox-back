@@ -26,6 +26,7 @@ use Tymon\JWTAuth\Contracts\JWTSubject;
  * @property string|null $email
  * @property string $full_name
  * @property string|null $phone
+ * @property bool $is_active
  */
 class User extends Authenticatable implements JWTSubject, JwtTokenAuthenticatable
 {
@@ -116,6 +117,12 @@ class User extends Authenticatable implements JWTSubject, JwtTokenAuthenticatabl
     public function getJwtType(): string
     {
         return Str::lower(class_basename($this));
+    }
+
+    public function tourOperators()
+    {
+        return $this->belongsToMany(TourOperator::class, TourOperatorManager::TABLE_NAME)
+            ->using(TourOperatorManager::class);
     }
 
     /**

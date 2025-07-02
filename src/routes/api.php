@@ -12,6 +12,7 @@ use App\Http\Controllers\Api\V1\Manage\BookingController;
 use App\Http\Controllers\Api\V1\Manage\CustomerController;
 use App\Http\Controllers\Api\V1\Manage\EntityController;
 use App\Http\Controllers\Api\V1\Manage\TourController;
+use App\Http\Controllers\Api\V1\Manage\TourOperatorController;
 use App\Http\Controllers\Api\V1\Manage\UserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -39,10 +40,11 @@ Route::group([
     'prefix' => 'manage',
     'middleware' => ['jwt', 'throttle:60,1', RoleMiddleware::using(Roles::ADMIN)],
 ], function (): void {
-    Route::apiResource('/bookings', BookingController::class);
-    Route::apiResource('/tours', TourController::class);
-    Route::apiResource('/customers', CustomerController::class);
+    Route::apiResource('/operators', TourOperatorController::class);
     Route::apiResource('/entities', EntityController::class);
+    Route::apiResource('/tours', TourController::class);
+    Route::apiResource('/bookings', BookingController::class);
+    Route::apiResource('/customers', CustomerController::class);
 
     Route::apiResource('/users', UserController::class);
     Route::group(['prefix' => 'users'], function (): void {

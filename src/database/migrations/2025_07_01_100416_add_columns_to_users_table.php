@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\TourOperator;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -21,6 +22,11 @@ return new class extends Migration {
                 $table->jsonb('settings')->nullable();
                 $table->jsonb('json_attributes')->nullable();
             });
+
+            $table->foreignIdFor(TourOperator::class)
+                ->nullable()
+                ->constrained()
+                ->nullOnDelete();
 
             $table->boolean('is_active')->default(true)->after('password');
         });
