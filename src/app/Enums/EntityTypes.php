@@ -12,7 +12,7 @@ enum EntityTypes: string
     case CHURCH = 'church';
     case SHRINE = 'shrine';
     case ACCOMMODATION = 'accommodation';
-    case FOOD = 'food';
+    case MEAL = 'meal';
     case TRANSPORT = 'transport';
     case GUIDE = 'guide';
 
@@ -42,7 +42,7 @@ enum EntityTypes: string
             'church' => 'Храм',
             'shrine' => 'Святыня',
             'accommodation' => 'Объект размещения',
-            'food' => 'Пункт питания',
+            'meal' => 'Пункт питания',
             'transport' => 'Транспортная компания',
             'guide' => 'Гид',
         ];

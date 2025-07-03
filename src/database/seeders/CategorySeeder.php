@@ -20,7 +20,7 @@ class CategorySeeder extends Seeder
         Category::query()->create(['title' => 'Храм', 'slug' => 'church']);
         Category::query()->create(['title' => 'Святыня', 'slug' => 'shrine']);
         Category::query()->create(['title' => 'Объект размещения', 'slug' => 'accommodation']);
-        Category::query()->create(['title' => 'Пункт питания', 'slug' => 'food']);
+        Category::query()->create(['title' => 'Пункт питания', 'slug' => 'meal']);
         Category::query()->create(['title' => 'Транспортная компания', 'slug' => 'transport']);
         Category::query()->create(['title' => 'Гид и экскурсовод', 'slug' => 'guide']);
     }

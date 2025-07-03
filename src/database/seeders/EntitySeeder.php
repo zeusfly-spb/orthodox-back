@@ -34,7 +34,7 @@ class EntitySeeder extends Seeder
 
         $entity2 = Entity::factory()->create([
             'name' => 'Ресторан "Русская кухня"',
-            'type' => 'food',
+            'type' => 'meal',
             'email' => 'ruskuhnya@example.com',
             'phone' => '+79997654321',
             'seats' => 50,
