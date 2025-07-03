@@ -1,0 +1,34 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Middleware;
+
+use App\Enums\Roles;
+use Closure;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+class ToutOperatorMiddleware
+{
+    /**
+     * Handle an incoming request.
+     *
+     * @param  Closure(Request): (Response)  $next
+     */
+    public function handle(Request $request, Closure $next): Response
+    {
+        /** @var \App\Models\User $user */
+        $user = auth()->user();
+
+        if ($user->hasRole(Roles::ADMIN) || $user->currentTourOperator) {
+            if ($user->currentTourOperator) {
+                $request->merge(['operator' => $user->currentTourOperator()->first()]);
+            }
+
+            return $next($request);
+        }
+
+        abort(Response::HTTP_FORBIDDEN, 'Forbidden');
+    }
+}

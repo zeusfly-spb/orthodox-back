@@ -6,7 +6,7 @@ namespace Database\Factories;
 
 use App\Models\Customer;
 use App\Models\Tag;
-use App\Models\User;
+use App\Models\TourOperator;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -31,8 +31,8 @@ class CustomerFactory extends Factory
             'phone' => $this->faker->phoneNumber,
             'passport_series' => $this->faker->numerify('####'),
             'passport_number' => $this->faker->numerify('######'),
-            'ownerable_type' => User::class,
-            'ownerable_id' => User::factory(),
+            'ownerable_type' => TourOperator::class,
+            'ownerable_id' => TourOperator::factory(),
         ];
     }
 

@@ -6,7 +6,7 @@ namespace Database\Factories\Tour;
 
 use App\Models\Tag;
 use App\Models\Tour\Tour;
-use App\Models\User;
+use App\Models\TourOperator;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -30,13 +30,14 @@ class TourFactory extends Factory
             'duration' => $this->faker->numberBetween(1, 7),
             'price' => $this->faker->numberBetween(1000, 10000),
             'seats' => $this->faker->numberBetween(10, 30),
+            'tour_operator_id' => TourOperator::factory(),
             'tour_type_id' => $this->faker->numberBetween(1, 3),
             'tour_transport_id' => $this->faker->numberBetween(1, 5),
             'tour_category_id' => $this->faker->numberBetween(1, 4),
             'tour_status_id' => 1,
             'is_active' => $this->faker->boolean(80),
-            'ownerable_type' => User::class,
-            'ownerable_id' => User::factory(),
+            'ownerable_type' => TourOperator::class,
+            'ownerable_id' => TourOperator::factory(),
         ];
     }
 

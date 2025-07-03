@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use App\Enums\Roles;
 use App\Http\Controllers\Api\V1\Auth\NewPasswordController;
 use App\Http\Controllers\Api\V1\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Api\V1\Auth\SignInController;
@@ -16,7 +15,6 @@ use App\Http\Controllers\Api\V1\Manage\TourOperatorController;
 use App\Http\Controllers\Api\V1\Manage\UserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use Spatie\Permission\Middleware\RoleMiddleware;
 use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
 
 Route::get('/', fn () => ['data' => 'Welcome'])->name('api.home');
@@ -40,7 +38,7 @@ Route::group(['prefix' => 'auth', 'throttle:10,1'], function (): void {
 
 Route::group([
     'prefix' => 'manage',
-    'middleware' => ['jwt', 'throttle:60,1', RoleMiddleware::using(Roles::ADMIN)],
+    'middleware' => ['jwt', 'throttle:60,1', 'operator'],
 ], function (): void {
     Route::apiResource('/operators', TourOperatorController::class);
     Route::apiResource('/entities', EntityController::class);

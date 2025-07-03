@@ -28,8 +28,7 @@ class TourController extends Controller
                 'dates',
                 'days',
                 'points.entity',
-                'bookings',
-                'customers',
+                'bookings.customer',
                 'images',
                 'uploads',
             ])->allowedFilters([
@@ -76,8 +75,7 @@ class TourController extends Controller
             'dates',
             'days',
             'points.entity',
-            'bookings',
-            'customers',
+            'bookings.customer',
             'images',
             'uploads',
         ])->findOrFail($id);

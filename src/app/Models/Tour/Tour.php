@@ -7,7 +7,8 @@ namespace App\Models\Tour;
 use App\Models\Booking;
 use App\Models\Customer;
 use App\Models\Entity;
-use App\Models\Scopes\IsOwnedByScope;
+use App\Models\Scopes\CurrentTourOperatorScope;
+use App\Models\TourOperator;
 use App\Traits\HasGallery;
 use App\Traits\HasJsonAttributes;
 use App\Traits\HasOwner;
@@ -22,7 +23,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 
-#[ScopedBy([IsOwnedByScope::class])]
+#[ScopedBy([CurrentTourOperatorScope::class])]
 class Tour extends Model
 {
     /** @use HasFactory<\Database\Factories\Tour\TourFactory> */
@@ -54,6 +55,14 @@ class Tour extends Model
         'json_attributes',
         'is_active',
     ];
+
+    /**
+     * Tour Operator
+     */
+    public function operator(): BelongsTo
+    {
+        return $this->belongsTo(TourOperator::class);
+    }
 
     public function services(): HasMany
     {

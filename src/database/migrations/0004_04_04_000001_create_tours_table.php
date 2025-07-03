@@ -4,6 +4,7 @@ use App\Models\Tour\TourCategory;
 use App\Models\Tour\TourStatus;
 use App\Models\Tour\TourTransport;
 use App\Models\Tour\TourType;
+use App\Models\TourOperator;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -24,6 +25,10 @@ return new class extends Migration {
             // $table->decimal('price', 10, 2)->nullable();
             $table->unsignedInteger('price')->nullable()->index();
             $table->unsignedInteger('seats')->nullable()->index();
+            $table->foreignIdFor(TourOperator::class)
+                ->index()
+                ->constrained()
+                ->nullOnDelete();
             $table->foreignIdFor(TourType::class)
                 ->nullable()
                 ->constrained()

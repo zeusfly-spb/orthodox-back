@@ -18,7 +18,7 @@ trait HasOwner
             $user = auth()->user();
             $ownerableKey = $user?->currentTourOperatorKey();
 
-            if (! property_exists($model, 'ownerable_type') || $model->ownerable_type === null || isset($ownerableKey)) {
+            if (! isset($model->attributes['ownerable_id']) && isset($ownerableKey)) {
                 $model->attributes['ownerable_type'] = TourOperator::class;
                 $model->attributes['ownerable_id'] = $ownerableKey;
             }
