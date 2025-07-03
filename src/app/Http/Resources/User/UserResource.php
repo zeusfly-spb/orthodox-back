@@ -16,6 +16,9 @@ use Illuminate\Http\Resources\Json\JsonResource;
  * @property string $name
  * @property string $full_name
  * @property string $phone
+ * @property string $avatar
+ * @property array $settings
+ * @property array $json_attributes
  * @property string $created_at
  * @property string $updated_at
  * @property string $deleted_at
@@ -31,11 +34,14 @@ class UserResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'uuid' => $this->uuid,
+            // 'uuid' => $this->uuid,
             'email' => $this->email,
             'name' => $this->name,
             'full_name' => $this->full_name,
             'phone' => $this->phone,
+            'avatar' => $this->avatar,
+            'settings' => $this->settings,
+            'json_attributes' => $this->json_attributes,
             'deleted_at' => $this->deleted_at ? Carbon::parse($this->deleted_at)->format('Y-m-d H:i:s') : null,
             'roles' => RoleResource::collection($this->whenLoaded('roles')),
         ];

@@ -2,8 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Resources;
+namespace App\Http\Resources\Tour;
 
+use App\Http\Resources\Geo\GeoCoordinatesResource;
+use App\Http\Resources\User\UserResource;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -49,8 +51,8 @@ class TourOperatorResource extends JsonResource
             'real_address' => $this->resource->real_address,
             'json_attributes' => $this->resource->json_attributes,
             'is_active' => $this->resource->is_active,
-            'location' => $this->whenLoaded('geoLocation'),
-            'managers' => $this->whenLoaded('managers'),
+            'location' => new GeoCoordinatesResource($this->whenLoaded('geoLocation')),
+            'managers' => UserResource::collection($this->whenLoaded('managers')),
             'categories' => $this->whenLoaded('categories'),
             'uploads' => $this->whenLoaded('uploads'),
             'images' => $this->whenLoaded('images'),

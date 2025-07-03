@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Resources;
 
+use App\Http\Resources\Geo\GeoCoordinatesResource;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -51,8 +52,8 @@ class EntityResource extends JsonResource
             'seats' => $this->resource->seats,
             'json_attributes' => $this->resource->json_attributes,
             'is_active' => $this->resource->is_active,
-            'location' => $this->whenLoaded('geoLocation'),
-            'area' => $this->whenLoaded('geoArea'),
+            'location' => new GeoCoordinatesResource($this->whenLoaded('geoLocation')),
+            'area' => new GeoCoordinatesResource($this->whenLoaded('geoArea')),
             'categories' => $this->whenLoaded('categories'),
             'uploads' => $this->whenLoaded('uploads'),
             'images' => $this->whenLoaded('images'),

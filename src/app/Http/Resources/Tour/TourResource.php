@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Resources\Tour;
 
+use App\Http\Resources\Customer\CustomerResource;
 use App\Models\Tour\TourDate;
 use App\Models\Tour\TourDay;
 use App\Models\Tour\TourPoint;
@@ -59,8 +60,8 @@ class TourResource extends JsonResource
             'dates' => TourDateResource::collection($this->whenLoaded('dates')),
             'days' => TourDayResource::collection($this->whenLoaded('days')),
             'points' => TourPointResource::collection($this->whenLoaded('points')),
-            'bookings' => $this->whenLoaded('bookings'),
-            'customers' => $this->whenLoaded('customers'),
+            'bookings' => TourBookingResource::collection($this->whenLoaded('bookings')),
+            'customers' => CustomerResource::collection($this->whenLoaded('customers')),
             'images' => $this->whenLoaded('images'),
             'uploads' => $this->whenLoaded('uploads'),
             'is_active' => $this->resource->is_active,

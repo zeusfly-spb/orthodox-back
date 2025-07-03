@@ -6,7 +6,7 @@ namespace App\Http\Controllers\Api\V1\Manage;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\PaginatedResourceWrapper;
-use App\Http\Resources\TourOperatorResource;
+use App\Http\Resources\Tour\TourOperatorResource;
 use App\Models\TourOperator;
 use Illuminate\Http\Request;
 use Spatie\QueryBuilder\QueryBuilder;
