@@ -65,8 +65,8 @@ class CustomerResource extends JsonResource
             'passport_birth_place' => $this->passport_birth_place,
             'passport_address' => $this->passport_address,
 
-            'ownerable_type' => $this->ownerable_type,
-            'ownerable_id' => $this->ownerable_id,
+            // 'ownerable_type' => $this->ownerable_type,
+            // 'ownerable_id' => $this->ownerable_id,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
             'deleted_at' => $this->whenNotNull($this->deleted_at),
