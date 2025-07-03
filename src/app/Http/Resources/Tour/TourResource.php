@@ -59,7 +59,7 @@ class TourResource extends JsonResource
             'dates' => TourDateResource::collection($this->whenLoaded('dates')),
             'days' => TourDayResource::collection($this->whenLoaded('days')),
             'points' => TourPointResource::collection($this->whenLoaded('points')),
-            'reservations' => $this->whenLoaded('bookings'),
+            'bookings' => $this->whenLoaded('bookings'),
             'customers' => $this->whenLoaded('customers'),
             'images' => $this->whenLoaded('images'),
             'uploads' => $this->whenLoaded('uploads'),
