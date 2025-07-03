@@ -47,7 +47,7 @@ return new class extends Migration {
             $table->timestamps();
 
             if (\DB::connection()->getName() !== 'sqlite') {
-                $table->fullText(['title', 'route']);
+                $table->fullText(['title', 'route', 'description']);
             }
         });
     }

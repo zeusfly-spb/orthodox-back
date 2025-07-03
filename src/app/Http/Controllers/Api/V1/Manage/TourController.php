@@ -5,36 +5,39 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Api\V1\Manage;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\PaginatedResourceWrapper;
 use App\Http\Resources\Tour\TourResource;
 use App\Models\Tour\Tour;
 use Illuminate\Http\Request;
-use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Spatie\QueryBuilder\QueryBuilder;
 
 class TourController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index(): AnonymousResourceCollection
+    public function index(Request $request): PaginatedResourceWrapper
     {
-        $collection = Tour::with([
-            'tourType:id,name',
-            'tourTransport:id,name',
-            'tourCategory:id,name',
-            'tourStatus:id,name',
-            'services',
-            'dates',
-            'days',
-            'points.entity',
-            'bookings',
-            'customers',
-            'images',
-            'uploads',
-        ])
-            ->orderByDesc('id')
-            ->paginate(config('app.pagination.per_page'));
+        $collection = QueryBuilder::for(Tour::class)
+            ->with([
+                'tourType:id,name',
+                'tourTransport:id,name',
+                'tourCategory:id,name',
+                'tourStatus:id,name',
+                'services',
+                'dates',
+                'days',
+                'points.entity',
+                'bookings',
+                'customers',
+                'images',
+                'uploads',
+            ])
+            ->allowedSorts('id')
+            ->defaultSort('-id')
+            ->paginate($request->query('per_page', 15));
 
-        return TourResource::collection($collection);
+        return new PaginatedResourceWrapper(TourResource::collection($collection));
     }
 
     /**
