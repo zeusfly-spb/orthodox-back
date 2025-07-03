@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Api\V1\Manage;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Manage\Entity\EntityStoreRequest;
 use App\Http\Resources\EntityResource;
 use App\Http\Resources\PaginatedResourceWrapper;
 use App\Models\Entity;
@@ -31,7 +32,7 @@ class EntityController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request): void
+    public function store(EntityStoreRequest $request): void
     {
         //
     }
@@ -49,7 +50,7 @@ class EntityController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id): void
+    public function update(EntityStoreRequest $request, string $id): void
     {
         //
     }

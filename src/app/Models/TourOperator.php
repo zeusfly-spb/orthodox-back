@@ -47,7 +47,6 @@ class TourOperator extends Model
      */
     public $fillable = [
         'name',
-        'description',
         'type',
         'inn',
         'ogrn',
@@ -55,6 +54,7 @@ class TourOperator extends Model
         'okpo',
         'email',
         'phone',
+        'description',
         'legal_address',
         'real_address',
         'json_attributes',

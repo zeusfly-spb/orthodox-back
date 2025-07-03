@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Api\V1\Manage;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Manage\Tour\TourOperatorStoreRequest;
 use App\Http\Resources\PaginatedResourceWrapper;
 use App\Http\Resources\Tour\TourOperatorResource;
 use App\Models\TourOperator;
@@ -31,7 +32,7 @@ class TourOperatorController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request): void
+    public function store(TourOperatorStoreRequest $request): void
     {
         //
     }
@@ -49,7 +50,7 @@ class TourOperatorController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id): void
+    public function update(TourOperatorStoreRequest $request, string $id): void
     {
         //
     }

@@ -14,7 +14,6 @@ return new class extends Migration {
             $table->id();
             $table->uuid('uuid')->nullable();
             $table->string('name');
-            $table->text('description')->nullable();
             $table->string('type')->nullable();
             $table->string('inn')->nullable()->unique();
             $table->string('ogrn')->nullable();
@@ -22,6 +21,7 @@ return new class extends Migration {
             $table->string('okpo')->nullable();
             $table->string('email')->nullable();
             $table->string('phone')->nullable();
+            $table->text('description')->nullable();
             $table->string('legal_address')->nullable();
             $table->string('real_address')->nullable();
             $table->jsonb('json_attributes')->nullable();
