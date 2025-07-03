@@ -44,9 +44,9 @@ class CustomerController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request): CustomerResource
+    public function store(CustomerStoreRequest $request): CustomerResource
     {
-        $item = Customer::query()->create($request->all());
+        $item = Customer::query()->create($request->validated());
 
         return new CustomerResource($item);
     }
