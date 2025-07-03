@@ -125,6 +125,11 @@ class User extends Authenticatable implements JWTSubject, JwtTokenAuthenticatabl
             ->using(TourOperatorManager::class);
     }
 
+    public function currentOperatorKey(): int
+    {
+        return $this->getAttribute('tour_operator_id');
+    }
+
     /**
      * Get the attributes that should be cast.
      *

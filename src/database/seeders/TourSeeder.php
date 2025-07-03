@@ -6,7 +6,6 @@ namespace Database\Seeders;
 
 use App\Models\Tour\Tour;
 use App\Models\TourOperator;
-use App\Models\User;
 use Illuminate\Database\Seeder;
 
 class TourSeeder extends Seeder
@@ -16,8 +15,7 @@ class TourSeeder extends Seeder
      */
     public function run(): void
     {
-        $admin = User::query()->where('email', 'admin@example.com')->first();
-        $manager = User::query()->where('email', 'contributor@example.com')->first();
+        $operatorFirst = TourOperator::query()->first();
 
         Tour::factory()->create([
             'title' => 'Экскурсия по историческому центру',
@@ -31,8 +29,8 @@ class TourSeeder extends Seeder
             'tour_category_id' => 1,
             'tour_status_id' => 1,
             'is_active' => true,
-            'ownerable_type' => User::class,
-            'ownerable_id' => $admin->id,
+            'ownerable_type' => TourOperator::class,
+            'ownerable_id' => $operatorFirst->getKey(),
         ]);
 
         Tour::factory()->create([
@@ -47,13 +45,13 @@ class TourSeeder extends Seeder
             'tour_category_id' => 1,
             'tour_status_id' => 1,
             'is_active' => true,
-            'ownerable_type' => User::class,
-            'ownerable_id' => $manager->id,
+            'ownerable_type' => TourOperator::class,
+            'ownerable_id' => $operatorFirst->getKey(),
         ]);
 
         Tour::factory(3)->create([
             'ownerable_type' => TourOperator::class,
-            'ownerable_id' => 1,
+            'ownerable_id' => $operatorFirst->getKey(),
         ]);
     }
 }

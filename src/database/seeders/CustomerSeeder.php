@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Database\Seeders;
 
 use App\Models\Customer;
-use App\Models\User;
+use App\Models\TourOperator;
 use Illuminate\Database\Seeder;
 
 class CustomerSeeder extends Seeder
@@ -15,7 +15,7 @@ class CustomerSeeder extends Seeder
      */
     public function run(): void
     {
-        $admin = User::query()->where('email', 'admin@example.com')->first();
+        $owner = TourOperator::query()->first();
 
         Customer::factory()->create([
             'firstname' => 'Иван',
@@ -25,8 +25,8 @@ class CustomerSeeder extends Seeder
             'phone' => '+79991112233',
             'passport_series' => '1234',
             'passport_number' => '567890',
-            'ownerable_type' => User::class,
-            'ownerable_id' => $admin->id,
+            'ownerable_type' => TourOperator::class,
+            'ownerable_id' => $owner->getKey(),
         ]);
 
         Customer::factory()->create([
@@ -37,8 +37,8 @@ class CustomerSeeder extends Seeder
             'phone' => '+79994445566',
             'passport_series' => '9876',
             'passport_number' => '543210',
-            'ownerable_type' => User::class,
-            'ownerable_id' => $admin->id,
+            'ownerable_type' => TourOperator::class,
+            'ownerable_id' => $owner->getKey(),
         ]);
 
         Customer::factory(10)->create();
