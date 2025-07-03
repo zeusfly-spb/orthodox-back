@@ -16,6 +16,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        $middleware->append(App\Http\Middleware\PaginationMiddleware::class);
         $middleware->alias([
             'jwt' => App\Http\Middleware\JwtMiddleware::class,
             'role' => Spatie\Permission\Middleware\RoleMiddleware::class,

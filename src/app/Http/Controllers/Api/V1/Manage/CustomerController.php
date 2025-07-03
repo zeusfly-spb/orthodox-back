@@ -7,21 +7,25 @@ namespace App\Http\Controllers\Api\V1\Manage;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Manage\Customer\CustomerStoreRequest;
 use App\Http\Resources\Customer\CustomerResource;
+use App\Http\Resources\PaginatedResourceWrapper;
 use App\Models\Customer;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Spatie\QueryBuilder\QueryBuilder;
 
 class CustomerController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index(): AnonymousResourceCollection
+    public function index(Request $request): PaginatedResourceWrapper
     {
-        $collection = Customer::query()
-            ->orderByDesc('id')
-            ->paginate(config('app.pagination.per_page'));
+        $collection = QueryBuilder::for(Customer::class)
+            ->allowedIncludes('bookings')
+            ->allowedFilters('firstname', 'lastname', 'email', 'phone')
+            ->allowedSorts('id')
+            ->defaultSort('-id')
+            ->paginate($request->query('per_page', 15));
 
         $collection->makeVisible([
             'passport_series',
@@ -34,7 +38,7 @@ class CustomerController extends Controller
             'passport_address',
         ]);
 
-        return CustomerResource::collection($collection);
+        return new PaginatedResourceWrapper(CustomerResource::collection($collection));
     }
 
     /**
