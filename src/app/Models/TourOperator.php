@@ -70,10 +70,21 @@ class TourOperator extends Model
         'geoLocation',
     ];
 
+    /**
+     * Get all the users that belong to the Tour Operator.
+     */
     public function managers(): BelongsToMany
     {
         return $this->belongsToMany(User::class, TourOperatorManager::TABLE_NAME)
             ->using(TourOperatorManager::class);
+    }
+
+    /**
+     * Determine if the given user belongs to the Tour Operator.
+     */
+    public function hasManager(User $user): bool
+    {
+        return $this->managers->contains($user);
     }
 
     /**

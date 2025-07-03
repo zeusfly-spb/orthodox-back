@@ -11,6 +11,8 @@ use App\Traits\HasJsonAttributes;
 use App\Traits\HasUuid;
 use Illuminate\Database\Eloquent\Casts\AsArrayObject;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -119,13 +121,27 @@ class User extends Authenticatable implements JWTSubject, JwtTokenAuthenticatabl
         return Str::lower(class_basename($this));
     }
 
-    public function tourOperators()
+    /**
+     * Get all the Tour Operators the user belongs to.
+     */
+    public function tourOperators(): BelongsToMany
     {
         return $this->belongsToMany(TourOperator::class, TourOperatorManager::TABLE_NAME)
             ->using(TourOperatorManager::class);
     }
 
-    public function currentOperatorKey(): int
+    /**
+     * Get the current Tour Operator of the user's context.
+     */
+    public function currentTourOperator(): BelongsTo
+    {
+        return $this->belongsTo(TourOperator::class, 'tour_operator_id');
+    }
+
+    /**
+     * Get the current Tour Operator id.
+     */
+    public function currentTourOperatorKey(): ?int
     {
         return $this->getAttribute('tour_operator_id');
     }
