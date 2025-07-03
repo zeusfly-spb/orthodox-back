@@ -29,6 +29,7 @@ use Tymon\JWTAuth\Contracts\JWTSubject;
  * @property string $full_name
  * @property string|null $phone
  * @property bool $is_active
+ * @property-read TourOperator|null $currentTourOperator
  */
 class User extends Authenticatable implements JWTSubject, JwtTokenAuthenticatable
 {
