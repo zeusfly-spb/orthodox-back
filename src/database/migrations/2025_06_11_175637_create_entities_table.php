@@ -30,6 +30,10 @@ return new class extends Migration {
             $table->nullableMorphs('ownerable');
             $table->timestamps();
             $table->softDeletes();
+
+            if (\DB::connection()->getName() !== 'sqlite') {
+                $table->fullText(['name', 'type', 'inn', 'ogrn', 'kpp', 'okpo', 'email', 'phone', 'legal_address', 'real_address']);
+            }
         });
     }
 

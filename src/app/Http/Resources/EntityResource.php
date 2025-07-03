@@ -17,6 +17,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
  * @property string|null $kpp
  * @property string|null $email
  * @property string|null $phone
+ * @property string $description
  * @property string|null $legal_address
  * @property string|null $real_address
  * @property string|null $location
@@ -44,9 +45,11 @@ class EntityResource extends JsonResource
             'kpp' => $this->resource->kpp,
             'email' => $this->resource->email,
             'phone' => $this->resource->phone,
+            'description' => $this->resource->description,
             'legal_address' => $this->resource->legal_address,
             'real_address' => $this->resource->real_address,
             'seats' => $this->resource->seats,
+            'json_attributes' => $this->resource->json_attributes,
             'is_active' => $this->resource->is_active,
             'location' => $this->whenLoaded('geoLocation'),
             'area' => $this->whenLoaded('geoArea'),

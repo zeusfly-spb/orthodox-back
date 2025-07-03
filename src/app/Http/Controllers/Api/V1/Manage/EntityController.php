@@ -5,20 +5,27 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Api\V1\Manage;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\EntityResource;
+use App\Http\Resources\PaginatedResourceWrapper;
 use App\Models\Entity;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Spatie\QueryBuilder\QueryBuilder;
 
 class EntityController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index(): JsonResponse
+    public function index(Request $request): PaginatedResourceWrapper
     {
-        $collection = Entity::query()->with(['geoLocation', 'geoArea', 'categories', 'uploads', 'images'])->get();
+        $collection = QueryBuilder::for(Entity::class)
+            ->with(['geoLocation', 'geoArea', 'categories', 'uploads', 'images'])
+            ->allowedFilters(['name', 'type', 'inn', 'ogrn', 'kpp', 'okpo', 'email', 'phone', 'legal_address', 'real_address'])
+            ->allowedSorts('id')
+            ->defaultSort('-id')
+            ->paginate($request->query('per_page', 15));
 
-        return response()->json($collection);
+        return new PaginatedResourceWrapper(EntityResource::collection($collection));
     }
 
     /**
@@ -32,11 +39,11 @@ class EntityController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id): JsonResponse
+    public function show(string $id): EntityResource
     {
         $item = Entity::query()->with(['geoLocation', 'geoArea', 'categories', 'uploads', 'images'])->findOrFail($id);
 
-        return response()->json($item);
+        return new EntityResource($item);
     }
 
     /**

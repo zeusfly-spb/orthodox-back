@@ -5,21 +5,27 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Api\V1\Manage;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\PaginatedResourceWrapper;
+use App\Http\Resources\TourOperatorResource;
 use App\Models\TourOperator;
 use Illuminate\Http\Request;
+use Spatie\QueryBuilder\QueryBuilder;
 
 class TourOperatorController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index(): \Illuminate\Http\JsonResponse
+    public function index(Request $request): PaginatedResourceWrapper
     {
-        $collection = TourOperator::with(['managers'])
-            ->orderByDesc('id')
-            ->paginate(config('app.pagination.per_page'));
+        $collection = QueryBuilder::for(TourOperator::class)
+            ->with(['managers'])
+            ->allowedFilters(['name', 'type', 'inn', 'ogrn', 'kpp', 'okpo', 'email', 'phone', 'legal_address', 'real_address'])
+            ->allowedSorts('id')
+            ->defaultSort('-id')
+            ->paginate($request->query('per_page', 15));
 
-        return response()->json(['data' => $collection]);
+        return new PaginatedResourceWrapper(TourOperatorResource::collection($collection));
     }
 
     /**
@@ -33,11 +39,11 @@ class TourOperatorController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id): \Illuminate\Http\JsonResponse
+    public function show(string $id): TourOperatorResource
     {
         $item = TourOperator::with(['managers'])->findOrFail($id);
 
-        return response()->json(['data' => $item]);
+        return new TourOperatorResource($item);
     }
 
     /**

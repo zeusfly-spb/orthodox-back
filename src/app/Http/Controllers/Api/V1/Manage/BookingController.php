@@ -5,24 +5,26 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Api\V1\Manage;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\PaginatedResourceWrapper;
 use App\Http\Resources\Tour\TourBookingResource;
 use App\Models\Booking;
 use Illuminate\Http\Request;
-use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Spatie\QueryBuilder\QueryBuilder;
 
 class BookingController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index(): AnonymousResourceCollection
+    public function index(Request $request): PaginatedResourceWrapper
     {
-        $collection = Booking::query()
+        $collection = QueryBuilder::for(Booking::class)
             ->with(['tour', 'customer'])
-            ->orderByDesc('id')
-            ->paginate(config('app.pagination.per_page'));
+            ->allowedSorts('id')
+            ->defaultSort('-id')
+            ->paginate($request->query('per_page', 15));
 
-        return TourBookingResource::collection($collection);
+        return new PaginatedResourceWrapper(TourBookingResource::collection($collection));
     }
 
     /**

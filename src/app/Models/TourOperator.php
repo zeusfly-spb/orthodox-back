@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Traits\HasGeoLocation;
 use App\Traits\HasJsonAttributes;
 use App\Traits\HasUuid;
 use Illuminate\Database\Eloquent\Casts\AsArrayObject;
@@ -12,11 +13,29 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
+/**
+ * App\Models\TourOperator
+ *
+ * @property int $id
+ * @property string $name
+ * @property string $type
+ * @property string|null $inn
+ * @property string|null $ogrn
+ * @property string|null $kpp
+ * @property string|null $email
+ * @property string|null $phone
+ * @property string $description
+ * @property string|null $legal_address
+ * @property string|null $real_address
+ * @property string|null $location
+ * @property bool|null $is_active
+ */
 class TourOperator extends Model
 {
     /** @use HasFactory<\Database\Factories\TourOperatorFactory> */
     use HasFactory;
 
+    use HasGeoLocation;
     use HasJsonAttributes;
     use HasUuid;
     use SoftDeletes;
@@ -40,6 +59,15 @@ class TourOperator extends Model
         'real_address',
         'json_attributes',
         'is_active',
+    ];
+
+    /**
+     * Always return model with listed relations
+     *
+     * @var list<string>
+     */
+    protected $with = [
+        'geoLocation',
     ];
 
     public function managers(): BelongsToMany
