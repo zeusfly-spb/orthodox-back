@@ -32,7 +32,7 @@ class TourController extends Controller
                 'customers',
                 'images',
                 'uploads',
-            ])
+            ])->allowedFilters(['title', 'route', 'duration', 'price', 'seats'])
             ->allowedSorts('id')
             ->defaultSort('-id')
             ->paginate($request->query('per_page', 15));
