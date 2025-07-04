@@ -19,19 +19,19 @@ use Illuminate\Support\Facades\Route;
 use Spatie\Permission\Middleware\RoleMiddleware;
 use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
 
-Route::get('/', fn () => ['data' => 'Welcome'])->name('api.home');
+Route::get('/', static fn () => ['data' => 'Welcome'])->name('api.home');
 
-Route::group(['prefix' => 'auth', 'throttle:10,1'], function (): void {
-    Route::group(['middleware' => ['guest:api']], function (): void {
+Route::group(['prefix' => 'auth', 'throttle:10,1'], static function (): void {
+    Route::group(['middleware' => ['guest:api']], static function (): void {
         Route::post('/register', SignUpController::class)->name('auth.register');
         Route::post('/login', SignInController::class)->name('auth.login');
         Route::post('/forgot-password', PasswordResetLinkController::class)->name('auth.password.email');
         Route::post('/reset-password', NewPasswordController::class)->name('auth.password.store');
     });
 
-    Route::middleware(['jwt'])->group(function (): void {
+    Route::middleware(['jwt'])->group(static function (): void {
         // TODO: user profile
-        Route::get('/user', function (Request $request) {
+        Route::get('/user', static function (Request $request) {
             return ['data' => $request->user()];
         })->name('auth.user');
         Route::post('/logout', SignOutController::class)->name('auth.logout');
@@ -41,7 +41,7 @@ Route::group(['prefix' => 'auth', 'throttle:10,1'], function (): void {
 Route::group([
     'prefix' => 'manage',
     'middleware' => ['jwt', 'throttle:60,1', 'tour_operator'],
-], function (): void {
+], static function (): void {
     Route::apiResource('/tours', TourController::class);
     Route::apiResource('/bookings', BookingController::class);
     Route::apiResource('/customers', CustomerController::class);
@@ -51,10 +51,10 @@ Route::group([
 Route::group([
     'prefix' => 'manage',
     'middleware' => ['jwt', 'throttle:60,1', RoleMiddleware::using(Roles::ADMIN)],
-], function (): void {
+], static function (): void {
     Route::apiResource('/operators', TourOperatorController::class);
     Route::apiResource('/users', UserController::class);
-    Route::group(['prefix' => 'users'], function (): void {
+    Route::group(['prefix' => 'users'], static function (): void {
         Route::match([SymfonyRequest::METHOD_PUT, SymfonyRequest::METHOD_PATCH], '/{user}/restore', [UserController::class, 'restore'])->name('users.restore');
         Route::delete('/{user}/force', [UserController::class, 'delete'])->name('users.delete');
     });
