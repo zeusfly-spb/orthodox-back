@@ -32,9 +32,11 @@ class EntityController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(EntityStoreRequest $request): void
+    public function store(EntityStoreRequest $request): EntityResource
     {
-        //
+        $item = Entity::query()->create($request->validated());
+
+        return new EntityResource($item);
     }
 
     /**
@@ -50,9 +52,13 @@ class EntityController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(EntityStoreRequest $request, string $id): void
+    public function update(EntityStoreRequest $request, string $id): EntityResource
     {
-        //
+        $item = Entity::query()->findOrFail($id);
+
+        $item->update($request->validated());
+
+        return new EntityResource($item);
     }
 
     /**
