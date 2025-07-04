@@ -19,7 +19,10 @@ trait HasOwner
             $user = auth()->user();
             $ownerableKey = $user?->currentTourOperatorKey();
 
-            if ($model->getConnection()->getSchemaBuilder()->hasColumn($model->getTable(), 'ownerable_id') && (! isset($model->attributes['ownerable_id']) && isset($ownerableKey))) {
+            if (
+                $model->getConnection()->getSchemaBuilder()->hasColumn($model->getTable(), 'ownerable_id')
+                && (! isset($model->attributes['ownerable_id']) && isset($ownerableKey))
+            ) {
                 $model->attributes['ownerable_type'] = TourOperator::class;
                 $model->attributes['ownerable_id'] = $ownerableKey;
             }

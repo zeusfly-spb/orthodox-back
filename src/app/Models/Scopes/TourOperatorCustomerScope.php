@@ -21,7 +21,10 @@ class TourOperatorCustomerScope implements Scope
         $user = Auth::user();
 
         if (Auth::check() && $operatorId = $user->currentTourOperatorKey()) {
-            $builder->whereHas('bookings.tour', fn ($q) => $q->where('tour_operator_id', $operatorId));
+            $builder->where(fn (Builder $builder) => $builder
+                ->where('tour_operator_id', $operatorId)
+                ->orWhereHas('bookings.tour', fn (Builder $q) => $q->where('tour_operator_id', $operatorId))
+            );
         }
     }
 }
