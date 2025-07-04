@@ -24,7 +24,7 @@ class ToutOperatorMiddleware
 
         if ($user->hasRole(Roles::ADMIN) || $user->currentTourOperator) {
             if ($user->currentTourOperator) {
-                $request->merge(['operator' => $user->currentTourOperator()->first()]);
+                $request->merge(['tour_operator' => $user->currentTourOperator()->first()]);
             }
 
             return $next($request);

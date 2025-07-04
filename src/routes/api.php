@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\Roles;
 use App\Http\Controllers\Api\V1\Auth\NewPasswordController;
 use App\Http\Controllers\Api\V1\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Api\V1\Auth\SignInController;
@@ -15,6 +16,7 @@ use App\Http\Controllers\Api\V1\Manage\TourOperatorController;
 use App\Http\Controllers\Api\V1\Manage\UserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use Spatie\Permission\Middleware\RoleMiddleware;
 use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
 
 Route::get('/', fn () => ['data' => 'Welcome'])->name('api.home');
@@ -38,14 +40,19 @@ Route::group(['prefix' => 'auth', 'throttle:10,1'], function (): void {
 
 Route::group([
     'prefix' => 'manage',
-    'middleware' => ['jwt', 'throttle:60,1', 'operator'],
+    'middleware' => ['jwt', 'throttle:60,1', 'tour_operator'],
 ], function (): void {
-    Route::apiResource('/operators', TourOperatorController::class);
-    Route::apiResource('/entities', EntityController::class);
     Route::apiResource('/tours', TourController::class);
     Route::apiResource('/bookings', BookingController::class);
     Route::apiResource('/customers', CustomerController::class);
+    Route::apiResource('/entities', EntityController::class);
+});
 
+Route::group([
+    'prefix' => 'manage',
+    'middleware' => ['jwt', 'throttle:60,1', RoleMiddleware::using(Roles::ADMIN)],
+], function (): void {
+    Route::apiResource('/operators', TourOperatorController::class);
     Route::apiResource('/users', UserController::class);
     Route::group(['prefix' => 'users'], function (): void {
         Route::match([SymfonyRequest::METHOD_PUT, SymfonyRequest::METHOD_PATCH], '/{user}/restore', [UserController::class, 'restore'])->name('users.restore');
