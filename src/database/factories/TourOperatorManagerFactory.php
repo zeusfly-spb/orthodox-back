@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Database\Factories;
 
 use App\Models\TourOperator;
+use App\Models\TourOperatorManager;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -13,6 +14,8 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class TourOperatorManagerFactory extends Factory
 {
+    protected $model = TourOperatorManager::class;
+
     /**
      * Define the model's default state.
      *

@@ -37,6 +37,6 @@ class TourDaySeeder extends Seeder
             }
         }
 
-        TourDay::factory(5)->create();
+        // TourDay::factory(5)->create();
     }
 }

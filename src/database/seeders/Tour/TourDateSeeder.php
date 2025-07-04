@@ -37,6 +37,6 @@ class TourDateSeeder extends Seeder
             ]);
         }
 
-        TourDate::factory(10)->create();
+        // TourDate::factory(10)->create();
     }
 }

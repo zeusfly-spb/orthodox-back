@@ -18,8 +18,8 @@ return new class extends Migration {
         Schema::create('tours', function (Blueprint $table) {
             $table->id();
             $table->uuid('uuid')->nullable();
-            $table->string('title');
-            $table->string('route')->nullable();
+            $table->string('title', 350);
+            $table->string('route', 350)->nullable();
             $table->text('description')->nullable();
             $table->unsignedInteger('duration')->nullable()->index();
             // $table->decimal('price', 10, 2)->nullable();

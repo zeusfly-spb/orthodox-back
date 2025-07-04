@@ -26,8 +26,6 @@ class CustomerSeeder extends Seeder
             'passport_series' => '1234',
             'passport_number' => '567890',
             'tour_operator_id' => $owner->getKey(),
-            // 'ownerable_type' => TourOperator::class,
-            // 'ownerable_id' => $owner->getKey(),
         ]);
 
         Customer::factory()->create([
@@ -39,10 +37,19 @@ class CustomerSeeder extends Seeder
             'passport_series' => '9876',
             'passport_number' => '543210',
             'tour_operator_id' => $owner->getKey(),
-            // 'ownerable_type' => TourOperator::class,
-            // 'ownerable_id' => $owner->getKey(),
         ]);
 
-        Customer::factory(10)->create();
+        Customer::factory()->create([
+            'firstname' => 'Алексей',
+            'lastname' => 'Смирнов',
+            'patronymic' => 'Олегович',
+            'email' => 'al.smirnoff@example.com',
+            'phone' => '+79995552233',
+            'passport_series' => '1934',
+            'passport_number' => '727890',
+            'tour_operator_id' => $owner->getKey(),
+        ]);
+
+        // Customer::factory(10)->create();
     }
 }

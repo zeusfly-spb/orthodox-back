@@ -35,6 +35,6 @@ class TourServiceSeeder extends Seeder
             ]);
         }
 
-        TourService::factory(5)->create();
+        // TourService::factory(5)->create();
     }
 }

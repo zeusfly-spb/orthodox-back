@@ -41,6 +41,6 @@ class TourPointSeeder extends Seeder
             }
         }
 
-        TourPoint::factory(10)->create();
+        // TourPoint::factory(10)->create();
     }
 }

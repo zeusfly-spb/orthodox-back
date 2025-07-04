@@ -13,7 +13,7 @@ return new class extends Migration {
         Schema::create('tour_operators', function (Blueprint $table) {
             $table->id();
             $table->uuid('uuid')->nullable();
-            $table->string('name');
+            $table->string('name', 350);
             $table->string('type')->nullable();
             $table->string('inn')->nullable()->unique();
             $table->string('ogrn')->nullable();
