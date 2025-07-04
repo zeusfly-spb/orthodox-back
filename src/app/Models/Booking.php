@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-use App\Models\Scopes\CurrentTourOperatorScope;
+use App\Models\Scopes\TourOperatorScope;
 use App\Models\Tour\Tour;
 use App\Traits\HasJsonAttributes;
 use App\Traits\HasUuid;
@@ -14,7 +14,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[ScopedBy([CurrentTourOperatorScope::class])]
+#[ScopedBy([TourOperatorScope::class])]
 class Booking extends Model
 {
     /** @use HasFactory<\Database\Factories\BookingFactory> */

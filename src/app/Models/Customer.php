@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-use App\Models\Scopes\CurrentTourOperatorCustomerScope;
+use App\Models\Scopes\TourOperatorCustomerScope;
 use App\Traits\HasJsonAttributes;
 use App\Traits\HasOwner;
 use App\Traits\HasTags;
@@ -35,7 +35,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string|null $passport_birth_place
  * @property string|null $passport_address
  */
-#[ScopedBy([CurrentTourOperatorCustomerScope::class])]
+#[ScopedBy([TourOperatorCustomerScope::class])]
 class Customer extends Model
 {
     /** @use HasFactory<\Database\Factories\CustomerFactory> */
