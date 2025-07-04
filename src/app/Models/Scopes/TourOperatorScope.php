@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Scope;
 use Illuminate\Support\Facades\Auth;
+use Symfony\Component\HttpFoundation\Response;
 
 class TourOperatorScope implements Scope
 {
@@ -25,16 +26,21 @@ class TourOperatorScope implements Scope
             return;
         }
 
-        if (Auth::check() && $operatorId = $user->currentTourOperatorKey()) {
-            if ($model->getConnection()->getSchemaBuilder()->hasColumn($model->getTable(), 'tour_operator_id')) {
-                $builder->where(fn (Builder $builder) => $builder->where('tour_operator_id', $operatorId));
-            } elseif (method_exists($model, 'tour')) {
-                $builder->whereHas('tour', fn (Builder $q) => $q->where('tour_operator_id', $operatorId));
-            }
+        if (! Auth::check() || ! $user->currentTourOperator) {
+            abort(Response::HTTP_FORBIDDEN, 'Forbidden');
+        }
+
+        $operatorId = $user->currentTourOperator->getKey();
+
+        if ($model->getConnection()->getSchemaBuilder()->hasColumn($model->getTable(), 'tour_operator_id')) {
+            $builder->where('tour_operator_id', $operatorId);
+            // $builder->where(fn (Builder $builder) => $builder->where('tour_operator_id', $operatorId));
+        } elseif (method_exists($model, 'tour')) {
+            $builder->whereHas('tour', fn (Builder $q) => $q->where('tour_operator_id', $operatorId));
         }
     }
 
-    public function scopeWithoutCurrentOperator(Builder $query): Builder
+    public function scopeWithoutTourOperator(Builder $query): Builder
     {
         return $query->withoutGlobalScope(self::class);
     }
