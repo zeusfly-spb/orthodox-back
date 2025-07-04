@@ -59,7 +59,7 @@ class EntityController extends Controller
 
         $item->update($request->validated());
 
-        return new EntityResource($item);
+        return new EntityResource($item->fresh());
     }
 
     /**
