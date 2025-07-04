@@ -21,7 +21,6 @@ trait HasUuid
 
     public function initializeHasUuid(): void
     {
-        $this->fillable[] = 'uuid';
-        $this->attributes['uuid'] = Str::uuid()->toString();
+        $this->forceFill(['uuid' => Str::uuid()->toString()]);
     }
 }

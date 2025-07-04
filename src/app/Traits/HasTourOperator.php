@@ -17,8 +17,7 @@ trait HasTourOperator
 
     public function initializeHasTourOperator(): void
     {
-        $this->fillable[] = 'tour_operator_id';
-        $this->attributes['tour_operator_id'] = static::getAttributeKey();
+        $this->forceFill(['tour_operator_id' => static::getAttributeKey()]);
     }
 
     protected static function getAttributeKey(): int|string|null
