@@ -17,8 +17,8 @@ class BookingSeeder extends Seeder
      */
     public function run(): void
     {
-        $tours = Tour::all();
-        $customers = Customer::all();
+        $tours = $tours = Tour::query()->withoutGlobalScopes()->get();
+        $customers = Customer::query()->withoutGlobalScopes()->get();
 
         foreach ($tours as $tour) {
             $selectedCustomers = $customers->random(rand(1, 3));

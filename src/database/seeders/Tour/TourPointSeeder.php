@@ -16,7 +16,7 @@ class TourPointSeeder extends Seeder
      */
     public function run(): void
     {
-        $collection = Tour::all();
+        $collection = $tours = Tour::query()->withoutGlobalScopes()->get();
         $entities = Entity::all()->shuffle();
 
         foreach ($collection as $item) {

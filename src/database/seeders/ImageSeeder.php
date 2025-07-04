@@ -25,7 +25,7 @@ class ImageSeeder extends Seeder
         ];
 
         if (class_exists('App\Models\Entity')) {
-            $model = \App\Models\Entity::first();
+            $model = \App\Models\Entity::query()->first();
             if ($model) {
                 foreach ($images as $image) {
                     $photo = $model->addImage($image, 'photos');
@@ -38,7 +38,7 @@ class ImageSeeder extends Seeder
         }
 
         if (class_exists('App\Models\Tour\Tour')) {
-            $model = \App\Models\Tour\Tour::first();
+            $model = \App\Models\Tour\Tour::query()->withoutGlobalScopes()->first();
             if ($model) {
                 foreach ($images as $image) {
                     $photo = $model->addImage($image, 'places');

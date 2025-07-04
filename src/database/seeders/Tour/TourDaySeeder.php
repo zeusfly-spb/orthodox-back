@@ -15,7 +15,7 @@ class TourDaySeeder extends Seeder
      */
     public function run(): void
     {
-        $tours = Tour::all();
+        $tours = Tour::query()->withoutGlobalScopes()->get();
 
         foreach ($tours as $tour) {
             TourDay::factory()->create([
