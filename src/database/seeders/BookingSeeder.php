@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
+use App\Enums\BookingStatuses;
 use App\Models\Booking;
 use App\Models\Customer;
 use App\Models\Tour\Tour;
@@ -26,7 +27,7 @@ class BookingSeeder extends Seeder
                 Booking::query()->create([
                     'tour_id' => $tour->id,
                     'customer_id' => $customer->id,
-                    'status' => ['pending', 'confirmed'][rand(0, 1)],
+                    'status' => [BookingStatuses::PENDING_STATUS, BookingStatuses::CONFIRMED_STATUS][rand(0, 1)],
                 ]);
             }
         }
