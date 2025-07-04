@@ -31,8 +31,9 @@ class CustomerFactory extends Factory
             'phone' => $this->faker->phoneNumber,
             'passport_series' => $this->faker->numerify('####'),
             'passport_number' => $this->faker->numerify('######'),
-            'ownerable_type' => TourOperator::class,
-            'ownerable_id' => TourOperator::factory(),
+            'tour_operator_id' => TourOperator::factory(),
+            // 'ownerable_type' => TourOperator::class,
+            // 'ownerable_id' => TourOperator::factory(),
         ];
     }
 

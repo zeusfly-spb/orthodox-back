@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\TourOperator;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -13,6 +14,11 @@ return new class extends Migration {
         Schema::create('customers', function (Blueprint $table) {
             $table->id();
             $table->uuid('uuid')->nullable();
+            $table->foreignIdFor(TourOperator::class)
+                ->nullable()
+                ->index()
+                ->constrained()
+                ->nullOnDelete();
             $table->string('name')->nullable();
             $table->text('description')->nullable();
             $table->string('firstname')->nullable();

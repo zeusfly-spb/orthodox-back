@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Resources\Tour;
 
+use App\Http\Resources\Customer\CustomerResource;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -29,8 +30,8 @@ class TourBookingResource extends JsonResource
             'id' => $this->resource->id,
             'status' => $this->resource->status,
             'description' => $this->resource->description,
-            'customer' => $this->whenLoaded('customer'),
-            'tour' => $this->whenLoaded('tour'),
+            'customer' => new CustomerResource($this->whenLoaded('customer')),
+            'tour' => new TourResource($this->whenLoaded('tour')),
             'created_at' => Carbon::parse($this->resource->created_at)->format('Y-m-d'),
         ];
     }
