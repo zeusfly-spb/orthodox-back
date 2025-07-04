@@ -9,6 +9,7 @@ use App\Http\Requests\Manage\Tour\TourOperatorStoreRequest;
 use App\Http\Resources\PaginatedResourceWrapper;
 use App\Http\Resources\Tour\TourOperatorResource;
 use App\Models\TourOperator;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Spatie\QueryBuilder\QueryBuilder;
 
@@ -32,9 +33,11 @@ class TourOperatorController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(TourOperatorStoreRequest $request): void
+    public function store(TourOperatorStoreRequest $request): TourOperatorResource
     {
-        //
+        $item = TourOperator::query()->create($request->validated());
+
+        return new TourOperatorResource($item);
     }
 
     /**
@@ -50,16 +53,24 @@ class TourOperatorController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(TourOperatorStoreRequest $request, string $id): void
+    public function update(TourOperatorStoreRequest $request, string $id): TourOperatorResource
     {
-        //
+        $item = TourOperator::query()->findOrFail($id);
+
+        $item->update($request->validated());
+
+        return new TourOperatorResource($item->fresh());
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id): void
+    public function destroy(string $id): JsonResponse
     {
-        //
+        $item = TourOperator::query()->findOrFail($id);
+
+        $item->delete();
+
+        return response()->json(['message' => 'Deleted']);
     }
 }
