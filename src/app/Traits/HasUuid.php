@@ -18,4 +18,10 @@ trait HasUuid
     {
         return static::query()->where('uuid', $uuid)->first();
     }
+
+    public function initializeHasUuid(): void
+    {
+        $this->fillable[] = 'uuid';
+        $this->attributes['uuid'] = Str::uuid()->toString();
+    }
 }
