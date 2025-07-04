@@ -6,8 +6,8 @@ namespace App\Models;
 
 use App\Models\Scopes\TourOperatorCustomerScope;
 use App\Traits\HasJsonAttributes;
-use App\Traits\HasOwner;
 use App\Traits\HasTags;
+use App\Traits\HasTourOperator;
 use App\Traits\HasUuid;
 use Illuminate\Database\Eloquent\Attributes\ScopedBy;
 use Illuminate\Database\Eloquent\Casts\AsArrayObject;
@@ -42,8 +42,8 @@ class Customer extends Model
     use HasFactory;
 
     use HasJsonAttributes;
-    use HasOwner;
     use HasTags;
+    use HasTourOperator;
     use HasUuid;
 
     /**

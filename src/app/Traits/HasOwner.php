@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Traits;
 
-use App\Models\TourOperator;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -17,14 +16,16 @@ trait HasOwner
         static::creating(function (Model $model): void {
             /** @var User $user */
             $user = auth()->user();
-            $ownerableKey = $user?->currentTourOperatorKey();
+
+            $owner = $user?->currentTourOperator ?? $user;
+            $ownerKey = $owner?->getKey();
 
             if (
                 $model->getConnection()->getSchemaBuilder()->hasColumn($model->getTable(), 'ownerable_id')
-                && (! isset($model->attributes['ownerable_id']) && isset($ownerableKey))
+                && (! isset($model->attributes['ownerable_id']) && isset($ownerKey))
             ) {
-                $model->attributes['ownerable_type'] = TourOperator::class;
-                $model->attributes['ownerable_id'] = $ownerableKey;
+                $model->attributes['ownerable_type'] = $owner::class;
+                $model->attributes['ownerable_id'] = $ownerKey;
             }
         });
     }
