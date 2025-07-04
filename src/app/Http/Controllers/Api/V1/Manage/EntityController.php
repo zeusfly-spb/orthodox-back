@@ -9,6 +9,7 @@ use App\Http\Requests\Manage\Entity\EntityStoreRequest;
 use App\Http\Resources\EntityResource;
 use App\Http\Resources\PaginatedResourceWrapper;
 use App\Models\Entity;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Spatie\QueryBuilder\QueryBuilder;
 
@@ -64,8 +65,12 @@ class EntityController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id): void
+    public function destroy(string $id): JsonResponse
     {
-        //
+        $item = Entity::query()->findOrFail($id);
+
+        $item->delete();
+
+        return response()->json(['message' => 'Deleted']);
     }
 }
