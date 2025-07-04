@@ -11,7 +11,6 @@ use App\Models\Scopes\CurrentTourOperatorScope;
 use App\Models\TourOperator;
 use App\Traits\HasGallery;
 use App\Traits\HasJsonAttributes;
-use App\Traits\HasOwner;
 use App\Traits\HasTags;
 use App\Traits\HasUploads;
 use App\Traits\HasUuid;
@@ -31,7 +30,6 @@ class Tour extends Model
 
     use HasGallery;
     use HasJsonAttributes;
-    use HasOwner;
     use HasTags;
     use HasUploads;
     use HasUuid;

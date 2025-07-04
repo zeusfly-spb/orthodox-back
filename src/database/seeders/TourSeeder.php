@@ -24,13 +24,12 @@ class TourSeeder extends Seeder
             'duration' => 3,
             'price' => 1500,
             'seats' => 20,
+            'tour_operator_id' => $operatorFirst->getKey(),
             'tour_type_id' => 1,
             'tour_transport_id' => 1,
             'tour_category_id' => 1,
             'tour_status_id' => 1,
             'is_active' => true,
-            'ownerable_type' => TourOperator::class,
-            'ownerable_id' => $operatorFirst->getKey(),
         ]);
 
         Tour::factory()->create([
@@ -40,18 +39,16 @@ class TourSeeder extends Seeder
             'duration' => 4,
             'price' => 3500,
             'seats' => 30,
+            'tour_operator_id' => $operatorFirst->getKey(),
             'tour_type_id' => 1,
             'tour_transport_id' => 1,
             'tour_category_id' => 1,
             'tour_status_id' => 1,
             'is_active' => true,
-            'ownerable_type' => TourOperator::class,
-            'ownerable_id' => $operatorFirst->getKey(),
         ]);
 
         Tour::factory(3)->create([
-            'ownerable_type' => TourOperator::class,
-            'ownerable_id' => $operatorFirst->getKey(),
+            'tour_operator_id' => $operatorFirst->getKey(),
         ]);
     }
 }

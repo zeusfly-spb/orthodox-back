@@ -7,6 +7,7 @@ namespace App\Models;
 use App\Models\Scopes\CurrentTourOperatorScope;
 use App\Models\Tour\Tour;
 use App\Traits\HasJsonAttributes;
+use App\Traits\HasUuid;
 use Illuminate\Database\Eloquent\Attributes\ScopedBy;
 use Illuminate\Database\Eloquent\Casts\AsArrayObject;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -20,6 +21,7 @@ class Booking extends Model
     use HasFactory;
 
     use HasJsonAttributes;
+    use HasUuid;
 
     /**
      * The attributes that are mass assignable.

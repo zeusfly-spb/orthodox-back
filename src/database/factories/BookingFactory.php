@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Database\Factories;
 
+use App\Enums\BookingStatuses;
 use App\Models\Booking;
 use App\Models\Customer;
 use App\Models\Tour\Tour;
@@ -26,7 +27,7 @@ class BookingFactory extends Factory
         return [
             'tour_id' => Tour::factory(),
             'customer_id' => Customer::factory(),
-            'status' => $this->faker->randomElement(['pending', 'confirmed', 'cancelled']),
+            'status' => $this->faker->randomElement(array_keys(BookingStatuses::toArray())),
             'description' => $this->faker->optional()->sentence(),
         ];
     }

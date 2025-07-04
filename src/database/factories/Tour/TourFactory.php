@@ -36,8 +36,6 @@ class TourFactory extends Factory
             'tour_category_id' => $this->faker->numberBetween(1, 4),
             'tour_status_id' => 1,
             'is_active' => $this->faker->boolean(80),
-            'ownerable_type' => TourOperator::class,
-            'ownerable_id' => TourOperator::factory(),
         ];
     }
 

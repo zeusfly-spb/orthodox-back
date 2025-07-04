@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Http\Resources\Tour;
 
-use App\Http\Resources\Customer\CustomerResource;
 use App\Models\Tour\TourDate;
 use App\Models\Tour\TourDay;
 use App\Models\Tour\TourPoint;
@@ -29,8 +28,6 @@ use Illuminate\Http\Resources\Json\JsonResource;
  * @property int $tour_category_id
  * @property int $tour_status_id
  * @property bool $is_active
- * @property string $ownerable_type
- * @property int $ownerable_id
  * @property string $created_at
  * @property string $updated_at
  * @property string $deleted_at
@@ -61,12 +58,9 @@ class TourResource extends JsonResource
             'days' => TourDayResource::collection($this->whenLoaded('days')),
             'points' => TourPointResource::collection($this->whenLoaded('points')),
             'bookings' => TourBookingResource::collection($this->whenLoaded('bookings')),
-            // 'customers' => CustomerResource::collection($this->whenLoaded('customers')),
             'images' => $this->whenLoaded('images'),
             'uploads' => $this->whenLoaded('uploads'),
             'is_active' => $this->resource->is_active,
-            // 'ownerable_type' => $this->resource->ownerable_type,
-            // 'ownerable_id' => $this->resource->ownerable_id,
             'created_at' => $this->resource->created_at,
             'updated_at' => $this->resource->updated_at,
         ];

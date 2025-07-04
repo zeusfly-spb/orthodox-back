@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Database\Seeders;
 
 use App\Enums\Roles;
+use App\Models\TourOperator;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -14,6 +15,8 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         $this->call([RoleSeeder::class]);
+
+        $operatorFirst = TourOperator::query()->first();
 
         $admin = User::factory()->create([
             'name' => 'admin',
@@ -28,6 +31,7 @@ class UserSeeder extends Seeder
             'email' => 'contributor@example.com',
             'full_name' => 'Менеджер Турфирмы',
             'password' => Hash::make('password'),
+            'tour_operator_id' => $operatorFirst->getKey(),
         ]);
         $contributor->assignRole(Roles::CONTRIBUTOR->value);
 
@@ -36,6 +40,7 @@ class UserSeeder extends Seeder
             'email' => 'editor@example.com',
             'full_name' => 'Экскурсовод Иванов',
             'password' => Hash::make('password'),
+            'tour_operator_id' => $operatorFirst->getKey(),
         ]);
         $editor->assignRole(Roles::EDITOR->value);
 

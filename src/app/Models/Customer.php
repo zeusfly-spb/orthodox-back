@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Models\Scopes\CurrentTourOperatorCustomerScope;
 use App\Traits\HasJsonAttributes;
 use App\Traits\HasOwner;
 use App\Traits\HasTags;
 use App\Traits\HasUuid;
+use Illuminate\Database\Eloquent\Attributes\ScopedBy;
 use Illuminate\Database\Eloquent\Casts\AsArrayObject;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -33,6 +35,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string|null $passport_birth_place
  * @property string|null $passport_address
  */
+#[ScopedBy([CurrentTourOperatorCustomerScope::class])]
 class Customer extends Model
 {
     /** @use HasFactory<\Database\Factories\CustomerFactory> */

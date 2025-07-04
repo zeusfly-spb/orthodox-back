@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Traits;
 
 use App\Models\TourOperator;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -14,11 +15,11 @@ trait HasOwner
     public static function bootHasOwner(): void
     {
         static::creating(function (Model $model): void {
-            /** @var \App\Models\User $user */
+            /** @var User $user */
             $user = auth()->user();
             $ownerableKey = $user?->currentTourOperatorKey();
 
-            if (! isset($model->attributes['ownerable_id']) && isset($ownerableKey)) {
+            if ($model->getConnection()->getSchemaBuilder()->hasColumn($model->getTable(), 'ownerable_id') && (! isset($model->attributes['ownerable_id']) && isset($ownerableKey))) {
                 $model->attributes['ownerable_type'] = TourOperator::class;
                 $model->attributes['ownerable_id'] = $ownerableKey;
             }

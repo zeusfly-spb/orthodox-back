@@ -15,6 +15,7 @@ return new class extends Migration {
     {
         Schema::create('bookings', function (Blueprint $table) {
             $table->id();
+            $table->uuid('uuid')->nullable();
             $table->foreignIdFor(Tour::class)
                 ->index()
                 ->constrained()

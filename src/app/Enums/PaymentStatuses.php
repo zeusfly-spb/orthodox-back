@@ -28,7 +28,7 @@ enum PaymentStatuses: string
     /**
      * @return string[]
      */
-    public static function getTranslationsList(): array
+    public static function toArray(): array
     {
         return [
             'pending' => 'Не оплачено',

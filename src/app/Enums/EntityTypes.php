@@ -33,7 +33,7 @@ enum EntityTypes: string
     /**
      * @return string[]
      */
-    public static function getTranslationsList(): array
+    public static function toArray(): array
     {
         return [
             'metropolitanate' => 'Митрополия',
