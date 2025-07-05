@@ -37,6 +37,15 @@ trait HasSlug
         return static::query()->where('slug', $slug)->firstOrFail();
     }
 
+    public function initializeHasSlug(): void
+    {
+        $source = static::slugSourceAttribute();
+
+        if (empty($this->attributes['slug']) && ! empty($this->attributes[$source])) {
+            $this->forceFill(['slug' => $this->generateUniqueSlug($this->attributes[$source])]);
+        }
+    }
+
     public function slug(): string
     {
         return (string) $this->attributes['slug'];
