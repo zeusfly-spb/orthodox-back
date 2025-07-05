@@ -28,6 +28,7 @@ class CustomerController extends Controller
             ->paginate($request->query('per_page', 15));
 
         $collection->makeVisible([
+            'snils',
             'passport_series',
             'passport_number',
             'passport_issue_date',

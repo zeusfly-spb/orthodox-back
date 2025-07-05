@@ -20,11 +20,11 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * App\Models\User
  *
  * @property int $id
- * @property string $name
- * @property string $description
  * @property string $firstname
  * @property string $lastname
  * @property string $patronymic
+ * @property string|null $gender
+ * @property string|null $snils
  * @property string|null $email
  * @property string|null $phone
  * @property string|null $passport_series
@@ -35,6 +35,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string|null $passport_birth_date
  * @property string|null $passport_birth_place
  * @property string|null $passport_address
+ * @property string $description
  */
 #[ScopedBy([TourOperatorCustomerScope::class])]
 class Customer extends Model
@@ -54,14 +55,13 @@ class Customer extends Model
      * @var list<string>
      */
     protected $fillable = [
-        'name',
-        'description',
         'firstname',
         'lastname',
         'patronymic',
+        'gender',
+        'snils',
         'email',
         'phone',
-        'json_attributes',
         'passport_series',
         'passport_number',
         'passport_issue_date',
@@ -70,6 +70,8 @@ class Customer extends Model
         'passport_birth_date',
         'passport_birth_place',
         'passport_address',
+        'description',
+        'json_attributes',
     ];
 
     /**
@@ -78,6 +80,7 @@ class Customer extends Model
      * @var list<string>
      */
     protected $hidden = [
+        'snils',
         'passport_series',
         'passport_number',
         'passport_issue_date',

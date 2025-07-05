@@ -19,11 +19,11 @@ return new class extends Migration {
                 ->index()
                 ->constrained()
                 ->nullOnDelete();
-            $table->string('name')->nullable();
-            $table->text('description')->nullable();
             $table->string('firstname')->nullable();
             $table->string('lastname')->nullable();
             $table->string('patronymic')->nullable();
+            $table->enum('gender', ['male', 'female'])->nullable();
+            $table->string('snils')->nullable();
             $table->string('email')->nullable();
             $table->string('phone')->nullable();
             $table->string('passport_series')->nullable()->index();
@@ -34,13 +34,14 @@ return new class extends Migration {
             $table->string('passport_birth_date')->nullable();
             $table->string('passport_birth_place')->nullable();
             $table->string('passport_address')->nullable();
+            $table->text('description')->nullable();
             $table->jsonb('json_attributes')->nullable();
             $table->nullableMorphs('ownerable');
             $table->timestamps();
             $table->softDeletes();
 
             if (\DB::connection()->getName() !== 'sqlite') {
-                $table->fullText(['lastname', 'firstname', 'patronymic', 'email', 'phone', 'passport_series', 'passport_number']);
+                $table->fullText(['lastname', 'firstname', 'patronymic', 'email', 'phone', 'snils', 'passport_series', 'passport_number']);
             }
         });
     }
