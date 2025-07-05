@@ -20,10 +20,10 @@ return new class extends Migration {
                 ->nullable()
                 ->constrained()
                 ->nullOnDelete();
-            $table->string('inn')->nullable()->unique();
-            $table->string('ogrn')->nullable();
-            $table->string('kpp')->nullable();
-            $table->string('okpo')->nullable();
+            $table->string('inn', 20)->nullable()->unique();
+            $table->string('ogrn', 20)->nullable();
+            $table->string('kpp', 20)->nullable();
+            $table->string('okpo', 20)->nullable();
             $table->string('email')->nullable();
             $table->string('phone')->nullable();
             $table->string('legal_address')->nullable();
