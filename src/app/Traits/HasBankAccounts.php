@@ -5,30 +5,28 @@ declare(strict_types=1);
 namespace App\Traits;
 
 use App\Models\BankAccount;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 
-class HasBankAccount
+trait HasBankAccounts
 {
-    /**
-     * Boot the trait.
-     */
-    public static function bootCommentable(): void
+    public static function bootHasBankAccounts(): void
     {
-        static::deleting(function ($model): void {
-            if (method_exists($model, 'isForceDeleting') && $model->isForceDeleting()) {
-                $this->bank_accounts()->delete();
+        static::deleting(function (Model $model): void {
+            if ($model->bankAccounts()->exists() && (! method_exists($model, 'isForceDeleting') || $model->isForceDeleting())) {
+                $model->bankAccounts()->delete();
             }
         });
     }
 
-    public function bank_accounts(): MorphMany
+    public function bankAccounts(): MorphMany
     {
         return $this->morphMany(BankAccount::class, 'accountable');
     }
 
     public function addAccount(array $data): BankAccount
     {
-        return $this->bank_accounts()->create([
+        return $this->bankAccounts()->create([
             'account_holder' => data_get($data, 'account_holder'),
             'account_number' => data_get($data, 'account_number'),
             'bank_name' => data_get($data, 'bank_name'),
@@ -49,11 +47,11 @@ class HasBankAccount
 
     public function hasAccount(): bool
     {
-        return $this->bank_accounts()->exists();
+        return $this->bankAccounts()->exists();
     }
 
     public function accountsCount(): int
     {
-        return $this->bank_accounts()->count();
+        return $this->bankAccounts()->count();
     }
 }

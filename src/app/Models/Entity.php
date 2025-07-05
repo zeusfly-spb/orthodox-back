@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-use App\Traits\HasCategory;
+use App\Traits\HasCategories;
 use App\Traits\HasGallery;
 use App\Traits\HasGeoArea;
 use App\Traits\HasGeoLocation;
@@ -37,12 +37,10 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  */
 class Entity extends Model
 {
-    use HasCategory;
-    use HasCategory;
+    use HasCategories;
 
     /** @use HasFactory<\Database\Factories\EntityFactory> */
     use HasFactory;
-
     use HasGallery;
     use HasGeoArea;
     use HasGeoLocation;

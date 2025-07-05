@@ -10,12 +10,22 @@ use Clickbar\Magellan\Data\Geometries\Geometry;
 use Clickbar\Magellan\Data\Geometries\LineString;
 use Clickbar\Magellan\Data\Geometries\Point;
 use Clickbar\Magellan\Data\Geometries\Polygon;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
 use RuntimeException;
 use Throwable;
 
 trait HasGeoArea
 {
+    public static function bootHasGeoArea(): void
+    {
+        static::deleting(function (Model $model): void {
+            if ($model->geoArea()->exists() && (! method_exists($model, 'isForceDeleting') || $model->isForceDeleting())) {
+                $model->geoArea()->delete();
+            }
+        });
+    }
+
     public function geoArea(): MorphOne
     {
         return $this->morphOne(GeoArea::class, GeoTypes::AREA_RELATION->value);
