@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
+use App\Enums\EntityTypes;
 use App\Models\Entity;
 use Illuminate\Database\Seeder;
 
@@ -22,7 +23,7 @@ class EntitySeeder extends Seeder
 
         $entity = Entity::factory()->create([
             'name' => 'Гостиница "Волга"',
-            'type' => 'accommodation',
+            'type' => EntityTypes::ACCOMMODATION,
             'email' => 'hotel-volga@example.com',
             'phone' => '+79991234567',
             'seats' => 100,
@@ -34,7 +35,7 @@ class EntitySeeder extends Seeder
 
         $entity2 = Entity::factory()->create([
             'name' => 'Ресторан "Русская кухня"',
-            'type' => 'meal',
+            'type' => EntityTypes::MEAL,
             'email' => 'ruskuhnya@example.com',
             'phone' => '+79997654321',
             'seats' => 50,
@@ -45,7 +46,7 @@ class EntitySeeder extends Seeder
 
         $entity3 = Entity::factory()->create([
             'name' => 'Музей истории',
-            'type' => 'museum',
+            'type' => EntityTypes::GUIDE,
             'email' => 'museum-history@example.com',
             'phone' => '+79994567890',
             'seats' => 30,

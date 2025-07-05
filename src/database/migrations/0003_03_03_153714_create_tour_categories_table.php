@@ -18,6 +18,10 @@ return new class extends Migration {
             $table->boolean('is_active')->default(true);
             $table->nullableMorphs('ownerable');
             $table->timestamps();
+
+            if (\DB::connection()->getName() !== 'sqlite') {
+                $table->fullText(['title']);
+            }
         });
     }
 

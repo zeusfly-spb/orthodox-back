@@ -23,6 +23,7 @@ class TourCategoryFactory extends Factory
     {
         return [
             'title' => $this->faker->word(),
+            'slug' => $this->faker->slug(),
             'description' => $this->faker->paragraph(2),
             'is_active' => true,
         ];

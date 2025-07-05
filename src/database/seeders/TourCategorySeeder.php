@@ -25,7 +25,7 @@ class TourCategorySeeder extends Seeder
         ];
 
         foreach ($values as $value) {
-            TourCategory::query()->create(['name' => $value]);
+            TourCategory::query()->create(['title' => $value]);
         }
     }
 }

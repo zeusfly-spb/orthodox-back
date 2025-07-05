@@ -25,7 +25,7 @@ class TourTransportSeeder extends Seeder
         ];
 
         foreach ($values as $value) {
-            TourTransport::query()->create(['name' => $value]);
+            TourTransport::query()->create(['title' => $value]);
         }
     }
 }

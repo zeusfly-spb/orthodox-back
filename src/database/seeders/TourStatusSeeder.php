@@ -22,7 +22,7 @@ class TourStatusSeeder extends Seeder
         ];
 
         foreach ($values as $value) {
-            TourStatus::query()->create(['name' => $value]);
+            TourStatus::query()->create(['title' => $value]);
         }
     }
 }

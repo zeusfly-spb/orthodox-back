@@ -30,7 +30,7 @@ class TourTypeSeeder extends Seeder
         ];
 
         foreach ($values as $value) {
-            TourType::query()->create(['name' => $value]);
+            TourType::query()->create(['title' => $value]);
         }
     }
 }
