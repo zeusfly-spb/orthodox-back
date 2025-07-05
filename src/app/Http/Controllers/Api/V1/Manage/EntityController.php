@@ -25,7 +25,6 @@ class EntityController extends Controller
                 'entity_type:id,title,slug',
                 'geoLocation',
                 'geoArea',
-                'categories',
                 'uploads',
                 'images',
             ]
@@ -71,7 +70,6 @@ class EntityController extends Controller
             'entity_type:id,title,slug',
             'geoLocation',
             'geoArea',
-            'categories',
             'uploads',
             'images',
         ])->findOrFail($id);

@@ -54,7 +54,6 @@ class EntityResource extends JsonResource
             'is_active' => $this->resource->is_active,
             'location' => new GeoCoordinatesResource($this->whenLoaded('geoLocation')),
             'area' => new GeoCoordinatesResource($this->whenLoaded('geoArea')),
-            'categories' => $this->whenLoaded('categories'),
             'uploads' => $this->whenLoaded('uploads'),
             'images' => $this->whenLoaded('images'),
             'created_at' => $this->resource->created_at?->toDateTimeString(),
