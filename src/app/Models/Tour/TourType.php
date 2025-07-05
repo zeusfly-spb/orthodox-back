@@ -26,9 +26,4 @@ class TourType extends Model
         'description',
         'is_active',
     ];
-
-    protected static function slugSourceAttribute(): ?string
-    {
-        return 'description';
-    }
 }
