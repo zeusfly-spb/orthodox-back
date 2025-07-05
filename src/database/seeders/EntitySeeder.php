@@ -34,7 +34,6 @@ class EntitySeeder extends Seeder
         ]);
         $entity->storeGeoLocation(56.3287, 44.0020);
         $entity->storeGeoArea($polygonArr);
-        $entity->syncCategories([6]);
 
         $entity2 = Entity::factory()->create([
             'name' => 'Ресторан "Русская кухня"',
@@ -45,7 +44,6 @@ class EntitySeeder extends Seeder
             'is_active' => true,
         ]);
         $entity2->storeGeoLocation(56.3265, 44.0053);
-        $entity2->syncCategories([7]);
 
         $entity3 = Entity::factory()->create([
             'name' => 'Музей истории',
@@ -56,7 +54,6 @@ class EntitySeeder extends Seeder
             'is_active' => true,
         ]);
         $entity3->storeGeoLocation(56.3241, 44.0012);
-        $entity3->syncCategories([9]);
 
         Entity::factory(5)->create();
     }
