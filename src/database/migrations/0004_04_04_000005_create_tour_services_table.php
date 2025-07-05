@@ -17,6 +17,7 @@ return new class extends Migration {
             $table->foreignIdFor(Tour::class)->constrained()->cascadeOnDelete();
             $table->string('title');
             $table->text('description')->nullable();
+            $table->jsonb('json_attributes')->nullable();
             // $table->decimal('price', 10, 2)->nullable();
             $table->unsignedInteger('price')->nullable()->index();
             $table->boolean('is_active')->default(true);

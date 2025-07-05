@@ -24,6 +24,7 @@ class TourService extends Model
     protected $fillable = [
         'title',
         'description',
+        'json_attributes',
         'price',
         'is_active',
     ];

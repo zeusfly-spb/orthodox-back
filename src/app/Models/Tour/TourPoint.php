@@ -26,7 +26,11 @@ class TourPoint extends Model
      * @var list<string>
      */
     protected $fillable = [
+        'title',
+        'description',
         'time',
+        'date',
+        'json_attributes',
         'order_column',
     ];
 

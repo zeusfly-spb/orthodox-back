@@ -19,6 +19,7 @@ class TourStatus extends Model
      */
     protected $fillable = [
         'title',
+        'slug',
         'description',
         'is_active',
     ];

@@ -17,13 +17,14 @@ return new class extends Migration {
                 ->constrained()
                 ->cascadeOnDelete();
             $table->uuid('uuid')->nullable();
-            $table->string('title');
+            $table->string('title', 350);
             $table->text('description')->nullable();
+            $table->jsonb('json_attributes')->nullable();
             $table->date('date')->index()->nullable();
             $table->unsignedInteger('order_column')->nullable();
 
             if (\DB::connection()->getName() !== 'sqlite') {
-                $table->fullText(['description', 'title']);
+                $table->fullText(['title', 'description']);
             }
         });
     }

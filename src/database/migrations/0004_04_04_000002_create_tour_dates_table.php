@@ -16,6 +16,7 @@ return new class extends Migration {
                 ->index()
                 ->constrained()
                 ->cascadeOnDelete();
+            $table->string('title')->nullable();
             $table->date('date')->index();
             $table->unsignedInteger('seats')->nullable();
 

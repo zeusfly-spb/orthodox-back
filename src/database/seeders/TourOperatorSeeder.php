@@ -39,7 +39,7 @@ class TourOperatorSeeder extends Seeder
 
     protected function getJsonDataSet(): array
     {
-        $filePath = database_path('seeders/data/output_centers.json');
+        $filePath = database_path('seeders/data/tour_centers.json');
 
         if (! file_exists($filePath)) {
             dump('File not found');

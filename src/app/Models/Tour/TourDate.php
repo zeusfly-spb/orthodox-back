@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * App\Models\TourDate
  *
  * @property int $tour_id
+ * @property string $title
  * @property string $date
  * @property ?int $seats
  */
@@ -32,6 +33,7 @@ class TourDate extends Model
      * @var list<string>
      */
     protected $fillable = [
+        'title',
         'date',
         'seats',
     ];

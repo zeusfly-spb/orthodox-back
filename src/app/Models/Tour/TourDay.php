@@ -38,6 +38,7 @@ class TourDay extends Model
     protected $fillable = [
         'title',
         'description',
+        'json_attributes',
         'date',
         'order_column',
     ];
