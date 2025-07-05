@@ -6,6 +6,7 @@ namespace Database\Seeders;
 
 use App\Enums\EntityTypes;
 use App\Models\Entity;
+use App\Models\EntityType;
 use Illuminate\Database\Seeder;
 
 class EntitySeeder extends Seeder
@@ -21,9 +22,11 @@ class EntitySeeder extends Seeder
             [56.3285, 44.0015],
         ];
 
+        $dbEntityTypes = EntityType::query()->get()->pluck('id', 'slug')->toArray();
+
         $entity = Entity::factory()->create([
             'name' => 'Гостиница "Волга"',
-            'type' => EntityTypes::ACCOMMODATION,
+            'entity_type_id' => $dbEntityTypes[EntityTypes::ACCOMMODATION->value],
             'email' => 'hotel-volga@example.com',
             'phone' => '+79991234567',
             'seats' => 100,
@@ -35,7 +38,7 @@ class EntitySeeder extends Seeder
 
         $entity2 = Entity::factory()->create([
             'name' => 'Ресторан "Русская кухня"',
-            'type' => EntityTypes::MEAL,
+            'entity_type_id' => $dbEntityTypes[EntityTypes::MEAL->value],
             'email' => 'ruskuhnya@example.com',
             'phone' => '+79997654321',
             'seats' => 50,
@@ -46,7 +49,7 @@ class EntitySeeder extends Seeder
 
         $entity3 = Entity::factory()->create([
             'name' => 'Музей истории',
-            'type' => EntityTypes::GUIDE,
+            'entity_type_id' => $dbEntityTypes[EntityTypes::GUIDE->value],
             'email' => 'museum-history@example.com',
             'phone' => '+79994567890',
             'seats' => 30,

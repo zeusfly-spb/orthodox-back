@@ -14,6 +14,7 @@ use App\Traits\HasUuid;
 use Illuminate\Database\Eloquent\Casts\AsArrayObject;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
@@ -58,6 +59,7 @@ class Entity extends Model
     protected $fillable = [
         'name',
         'type',
+        'entity_type_id',
         'inn',
         'ogrn',
         'kpp',
@@ -90,4 +92,9 @@ class Entity extends Model
     protected $casts = [
         'json_attributes' => AsArrayObject::class,
     ];
+
+    public function entity_type(): BelongsTo
+    {
+        return $this->belongsTo(EntityType::class);
+    }
 }

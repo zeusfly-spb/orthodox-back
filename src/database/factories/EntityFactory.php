@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Database\Factories;
 
 use App\Models\Entity;
+use App\Models\EntityType;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -26,6 +27,7 @@ class EntityFactory extends Factory
         return [
             'name' => $this->faker->company,
             'type' => $this->faker->randomElement($types),
+            'entity_type_id' => EntityType::factory(),
             'inn' => $this->faker->numerify('##########'),
             'ogrn' => $this->faker->numerify('############'),
             'kpp' => $this->faker->numerify('#########'),

@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\EntityType;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -14,8 +15,11 @@ return new class extends Migration {
             $table->id();
             $table->uuid('uuid')->nullable();
             $table->string('name', 350);
-            $table->text('description')->nullable();
             $table->string('type')->nullable();
+            $table->foreignIdFor(EntityType::class)
+                ->nullable()
+                ->constrained()
+                ->nullOnDelete();
             $table->string('inn')->nullable()->unique();
             $table->string('ogrn')->nullable();
             $table->string('kpp')->nullable();
@@ -25,6 +29,7 @@ return new class extends Migration {
             $table->string('legal_address')->nullable();
             $table->string('real_address')->nullable();
             $table->unsignedInteger('seats')->nullable();
+            $table->text('description')->nullable();
             $table->jsonb('json_attributes')->nullable();
             $table->boolean('is_active')->default(true);
             $table->nullableMorphs('ownerable');
