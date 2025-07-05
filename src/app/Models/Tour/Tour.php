@@ -104,22 +104,22 @@ class Tour extends Model
         );
     }
 
-    public function tour_type(): BelongsTo
+    public function tourType(): BelongsTo
     {
         return $this->belongsTo(TourType::class);
     }
 
-    public function tour_transport(): BelongsTo
+    public function tourTransport(): BelongsTo
     {
         return $this->belongsTo(TourTransport::class);
     }
 
-    public function tour_status(): BelongsTo
+    public function tourStatus(): BelongsTo
     {
         return $this->belongsTo(TourStatus::class);
     }
 
-    public function tour_category(): BelongsTo
+    public function tourCategory(): BelongsTo
     {
         return $this->belongsTo(TourCategory::class);
     }

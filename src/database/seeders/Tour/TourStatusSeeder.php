@@ -16,9 +16,9 @@ class TourStatusSeeder extends Seeder
     {
         $values = [
             'Опубликовано',
+            'Не опубликовано',
             'Базовый',
             'По заявке',
-            'Не опубликовано',
         ];
 
         foreach ($values as $value) {
