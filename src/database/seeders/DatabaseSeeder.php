@@ -4,10 +4,14 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
+use Database\Seeders\Tour\TourCategorySeeder;
 use Database\Seeders\Tour\TourDateSeeder;
 use Database\Seeders\Tour\TourDaySeeder;
 use Database\Seeders\Tour\TourPointSeeder;
 use Database\Seeders\Tour\TourServiceSeeder;
+use Database\Seeders\Tour\TourStatusSeeder;
+use Database\Seeders\Tour\TourTransportSeeder;
+use Database\Seeders\Tour\TourTypeSeeder;
 use Illuminate\Database\Seeder;
 
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;

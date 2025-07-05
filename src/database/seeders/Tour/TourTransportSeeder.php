@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Database\Seeders;
+namespace Database\Seeders\Tour;
 
 use App\Models\Tour\TourTransport;
 use Illuminate\Database\Seeder;
