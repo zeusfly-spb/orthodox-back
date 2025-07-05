@@ -5,10 +5,20 @@ declare(strict_types=1);
 namespace App\Traits;
 
 use App\Models\Tag;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 trait HasTags
 {
+    public static function bootHasTags(): void
+    {
+        static::deleting(function (Model $model): void {
+            if ($model->tags()->exists() && (! method_exists($model, 'isForceDeleting') || $model->isForceDeleting())) {
+                $model->tags()->delete();
+            }
+        });
+    }
+
     public function tags(): MorphToMany
     {
         return $this->morphToMany(Tag::class, 'taggable');
