@@ -4,11 +4,33 @@ declare(strict_types=1);
 
 namespace App\Traits;
 
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
 trait HasSlug
 {
-    protected string $slug;
+    public static function bootHasSlug(): void
+    {
+        static::creating(function (Model $model): void {
+            if (empty($model->attributes['slug'])) {
+                $source = static::slugSourceAttribute();
+
+                if (! empty($model->attributes[$source])) {
+                    $model->attributes['slug'] = $model->generateUniqueSlug($model->attributes[$source]);
+                }
+            }
+        });
+
+        static::updating(function (Model $model): void {
+            if ($model->isDirty('slug') && empty($model->attributes['slug'])) {
+                $source = static::slugSourceAttribute();
+
+                if (! empty($model->attributes[$source])) {
+                    $model->attributes['slug'] = $model->generateUniqueSlug($model->attributes[$source]);
+                }
+            }
+        });
+    }
 
     public static function findBySlug(string $slug): static
     {
@@ -17,7 +39,7 @@ trait HasSlug
 
     public function slug(): string
     {
-        return $this->slug;
+        return (string) $this->attributes['slug'];
     }
 
     public function setSlugAttribute(string $slug): void
@@ -25,12 +47,17 @@ trait HasSlug
         $this->attributes['slug'] = $this->generateUniqueSlug($slug);
     }
 
+    protected static function slugSourceAttribute(): string
+    {
+        return 'title';
+    }
+
     protected function generateUniqueSlug(string $value, int $maxCount = 10): string
     {
         $slug = $originalSlug = Str::slug($value) ?: Str::random(5);
         $counter = 0;
 
-        while (static::slugExists($slug, $this->exists ? $this->getAttribute('id') : null)) {
+        while ($this->slugExists($slug)) {
             $counter++;
             $slug = $originalSlug.'-'.$counter;
 
@@ -42,18 +69,16 @@ trait HasSlug
         return $slug;
     }
 
-    private static function slugExists(string $slug, ?int $ignoreId = null): bool
+    protected function slugExists(string $slug): bool
     {
-        $query = static::query();
+        $query = static::query()->where('slug', $slug);
 
-        if (method_exists($query->getModel(), 'bootSoftDeletes')) {
+        if (method_exists(static::class, 'bootSoftDeletes')) {
             $query->withTrashed();
         }
 
-        $query->where('slug', $slug);
-
-        if ($ignoreId !== null) {
-            $query->where('id', '!=', $ignoreId);
+        if ($this->exists) {
+            $query->where($this->getKeyName(), '!=', $this->getKey());
         }
 
         return $query->exists();

@@ -21,8 +21,30 @@ class EntityController extends Controller
     public function index(Request $request): PaginatedResourceWrapper
     {
         $collection = QueryBuilder::for(Entity::class)
-            ->with(['geoLocation', 'geoArea', 'categories', 'uploads', 'images'])
-            ->allowedFilters(['name', 'type', 'inn', 'ogrn', 'kpp', 'okpo', 'email', 'phone', 'legal_address', 'real_address'])
+            ->with([
+                'entity_type:id,title,slug',
+                'geoLocation',
+                'geoArea',
+                'categories',
+                'uploads',
+                'images',
+            ]
+            )
+            ->allowedFilters([
+                'entity_type.id',
+                'entity_type.title',
+                'entity_type.slug',
+                'name',
+                'type',
+                'inn',
+                'ogrn',
+                'kpp',
+                'okpo',
+                'email',
+                'phone',
+                'legal_address',
+                'real_address',
+            ])
             ->allowedSorts('id')
             ->defaultSort('-id')
             ->paginate($request->query('per_page', 15));
@@ -45,7 +67,14 @@ class EntityController extends Controller
      */
     public function show(string $id): EntityResource
     {
-        $item = Entity::query()->with(['geoLocation', 'geoArea', 'categories', 'uploads', 'images'])->findOrFail($id);
+        $item = Entity::query()->with([
+            'entity_type:id,title,slug',
+            'geoLocation',
+            'geoArea',
+            'categories',
+            'uploads',
+            'images',
+        ])->findOrFail($id);
 
         return new EntityResource($item);
     }

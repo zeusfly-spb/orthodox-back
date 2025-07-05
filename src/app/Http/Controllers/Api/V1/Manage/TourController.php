@@ -20,10 +20,10 @@ class TourController extends Controller
     {
         $collection = QueryBuilder::for(Tour::class)
             ->with([
-                'tour_type:id,title',
-                'tour_transport:id,title',
-                'tour_category:id,title',
-                'tour_status:id,title',
+                'tour_type:id,title,slug',
+                'tour_transport:id,title,slug',
+                'tour_category:id,title,slug',
+                'tour_status:id,title,slug',
                 'services',
                 'dates',
                 'days',
@@ -34,12 +34,16 @@ class TourController extends Controller
             ])->allowedFilters([
                 'tour_type.id',
                 'tour_type.title',
+                'tour_type.slug',
                 'tour_transport.id',
                 'tour_transport.title',
+                'tour_transport.slug',
                 'tour_category.id',
                 'tour_category.title',
+                'tour_category.slug',
                 'tour_status.id',
                 'tour_status.title',
+                'tour_status.slug',
                 'title',
                 'route',
                 'duration',
@@ -67,10 +71,10 @@ class TourController extends Controller
     public function show(string $id): TourResource
     {
         $item = Tour::with([
-            'tour_type:id,title',
-            'tour_transport:id,title',
-            'tour_category:id,title',
-            'tour_status:id,title',
+            'tour_type:id,title,slug',
+            'tour_transport:id,title,slug',
+            'tour_category:id,title,slug',
+            'tour_status:id,title,slug',
             'services',
             'dates',
             'days',
