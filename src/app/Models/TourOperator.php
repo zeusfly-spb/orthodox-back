@@ -24,15 +24,10 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property int $id
  * @property string $name
  * @property string $type
- * @property string|null $inn
- * @property string|null $ogrn
- * @property string|null $kpp
  * @property string|null $email
  * @property string|null $phone
  * @property string $description
- * @property string|null $legal_address
- * @property string|null $real_address
- * @property string|null $location
+ * @property array $json_attributes
  * @property bool|null $is_active
  */
 class TourOperator extends Model

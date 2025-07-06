@@ -11,6 +11,18 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * App\Models\CounterParty
+ *
+ * @property int $id
+ * @property string $name
+ * @property string $type
+ * @property string|null $email
+ * @property string|null $phone
+ * @property string $description
+ * @property array $json_attributes
+ * @property bool|null $is_active
+ */
 class CounterParty extends Model
 {
     use HasBankAccounts;
@@ -34,12 +46,6 @@ class CounterParty extends Model
         'description',
         'json_attributes',
         'is_active',
-        'inn',
-        'ogrn',
-        'kpp',
-        'okpo',
-        'legal_address',
-        'real_address',
     ];
 
     /**
