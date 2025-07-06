@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Resources\Tour;
 
 use App\Http\Resources\Geo\GeoCoordinatesResource;
+use App\Http\Resources\LegalRequisiteResource;
 use App\Http\Resources\User\UserResource;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -14,14 +15,9 @@ use Illuminate\Http\Resources\Json\JsonResource;
  * @property int $id
  * @property string $name
  * @property string $type
- * @property string|null $inn
- * @property string|null $ogrn
- * @property string|null $kpp
  * @property string|null $email
  * @property string|null $phone
  * @property string $description
- * @property string|null $legal_address
- * @property string|null $real_address
  * @property string|null $location
  * @property bool|null $is_active
  * @property string $created_at
@@ -41,16 +37,12 @@ class TourOperatorResource extends JsonResource
             'id' => $this->resource->id,
             'name' => $this->resource->name,
             'type' => $this->resource->type,
-            'inn' => $this->resource->inn,
-            'ogrn' => $this->resource->ogrn,
-            'kpp' => $this->resource->kpp,
             'email' => $this->resource->email,
             'phone' => $this->resource->phone,
             'description' => $this->resource->description,
-            'legal_address' => $this->resource->legal_address,
-            'real_address' => $this->resource->real_address,
             'json_attributes' => $this->resource->json_attributes,
             'is_active' => $this->resource->is_active,
+            'requisite' => new LegalRequisiteResource($this->whenLoaded('legalRequisite')),
             'location' => new GeoCoordinatesResource($this->whenLoaded('geoLocation')),
             'managers' => UserResource::collection($this->whenLoaded('managers')),
             'categories' => $this->whenLoaded('categories'),

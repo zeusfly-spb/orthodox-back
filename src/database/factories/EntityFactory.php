@@ -32,12 +32,6 @@ class EntityFactory extends Factory
             'entity_type_id' => EntityType::factory(),
             'seats' => $this->faker->numberBetween(10, 100),
             'is_active' => $this->faker->boolean(90),
-            //            'inn' => $this->faker->numerify('##########'),
-            //            'ogrn' => $this->faker->numerify('############'),
-            //            'kpp' => $this->faker->numerify('#########'),
-            //            'okpo' => $this->faker->numerify('##########'),
-            //            'legal_address' => $this->faker->address,
-            //            'real_address' => $this->faker->address,
         ];
     }
 

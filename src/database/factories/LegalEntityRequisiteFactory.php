@@ -19,7 +19,14 @@ class LegalEntityRequisiteFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'legal_name' => $this->faker->name(),
+            'inn' => $this->faker->numerify('##########'),
+            'ogrn' => $this->faker->numerify('############'),
+            'kpp' => $this->faker->numerify('#########'),
+            'okpo' => $this->faker->numerify('##########'),
+            'okpo_date' => $this->faker->date(),
+            'legal_address' => $this->faker->address,
+            'real_address' => $this->faker->address,
         ];
     }
 }

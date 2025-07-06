@@ -21,8 +21,8 @@ class TourOperatorController extends Controller
     public function index(Request $request): PaginatedResourceWrapper
     {
         $collection = QueryBuilder::for(TourOperator::class)
-            ->with(['managers'])
-            ->allowedFilters(['name', 'type', 'inn', 'ogrn', 'kpp', 'okpo', 'email', 'phone', 'legal_address', 'real_address'])
+            ->with(['legalRequisite', 'managers'])
+            ->allowedFilters(['name', 'type', 'email', 'phone'])
             ->allowedSorts('id')
             ->defaultSort('-id')
             ->paginate($request->query('per_page', 15));
@@ -45,7 +45,7 @@ class TourOperatorController extends Controller
      */
     public function show(string $id): TourOperatorResource
     {
-        $item = TourOperator::with(['managers'])->findOrFail($id);
+        $item = TourOperator::with(['legalRequisite', 'managers'])->findOrFail($id);
 
         return new TourOperatorResource($item);
     }

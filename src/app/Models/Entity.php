@@ -85,7 +85,7 @@ class Entity extends Model
         'json_attributes' => AsArrayObject::class,
     ];
 
-    public function entity_type(): BelongsTo
+    public function entityType(): BelongsTo
     {
         return $this->belongsTo(EntityType::class);
     }
