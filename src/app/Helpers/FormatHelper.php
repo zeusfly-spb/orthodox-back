@@ -29,4 +29,9 @@ class FormatHelper
     {
         return preg_replace('/[\p{P}\p{S}]+/u', '', $string);
     }
+
+    protected static function onlyDigits(?string $number): array|string|null
+    {
+        return preg_replace('/\D/', '', (string) $number);
+    }
 }
