@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Models\Tour\Tour;
+use App\Traits\HasBankAccounts;
 use App\Traits\HasGeoLocation;
 use App\Traits\HasJsonAttributes;
 use App\Traits\HasLegalRequisite;
+use App\Traits\HasUploads;
 use App\Traits\HasUuid;
 use Illuminate\Database\Eloquent\Casts\AsArrayObject;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -35,12 +37,15 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  */
 class TourOperator extends Model
 {
+    use HasBankAccounts;
+
     /** @use HasFactory<\Database\Factories\TourOperatorFactory> */
     use HasFactory;
 
     use HasGeoLocation;
     use HasJsonAttributes;
     use HasLegalRequisite;
+    use HasUploads;
     use HasUuid;
     use SoftDeletes;
 

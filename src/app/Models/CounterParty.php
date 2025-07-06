@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Traits\HasBankAccounts;
 use App\Traits\HasJsonAttributes;
 use App\Traits\HasLegalRequisite;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -12,6 +13,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class CounterParty extends Model
 {
+    use HasBankAccounts;
+
     /** @use HasFactory<\Database\Factories\CounterPartyFactory> */
     use HasFactory;
 

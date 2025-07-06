@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models\Tour;
 
+use App\Traits\HasGallery;
 use App\Traits\HasUuid;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -22,6 +23,7 @@ class TourDay extends Model
     /** @use HasFactory<\Database\Factories\Tour\TourDayFactory> */
     use HasFactory;
 
+    use HasGallery;
     use HasUuid;
 
     public $incrementing = false;

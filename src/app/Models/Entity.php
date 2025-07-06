@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Traits\HasBankAccounts;
 use App\Traits\HasGallery;
 use App\Traits\HasGeoArea;
 use App\Traits\HasGeoLocation;
@@ -37,6 +38,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  */
 class Entity extends Model
 {
+    use HasBankAccounts;
+
     /** @use HasFactory<\Database\Factories\EntityFactory> */
     use HasFactory;
 
