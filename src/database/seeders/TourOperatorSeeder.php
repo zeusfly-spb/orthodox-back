@@ -33,7 +33,7 @@ class TourOperatorSeeder extends Seeder
                 ]);
 
                 $operator->legalRequisite()->create([
-                    'title' => 'КонтрАгент',
+                    'title' => 'Реквизиты',
                     'legal_name' => $item['name'],
                     'legal_address' => $item['legal_address'] ?? null,
                     'real_address' => $item['real_address'] ?? null,
