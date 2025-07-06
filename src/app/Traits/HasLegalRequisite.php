@@ -13,7 +13,9 @@ trait HasLegalRequisite
     public static function bootHasLegalRequisite(): void
     {
         static::deleting(function (Model $model): void {
-            if ($model->legalRequisite()->exists() && (! method_exists($model, 'isForceDeleting') || $model->isForceDeleting())) {
+            if (method_exists($model, 'legalRequisite') && $model->legalRequisite()->exists()
+                && (! method_exists($model, 'isForceDeleting') || $model->isForceDeleting())
+            ) {
                 $model->legalRequisite()->delete();
             }
         });

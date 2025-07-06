@@ -13,7 +13,9 @@ trait HasTags
     public static function bootHasTags(): void
     {
         static::deleting(function (Model $model): void {
-            if ($model->tags()->exists() && (! method_exists($model, 'isForceDeleting') || $model->isForceDeleting())) {
+            if (method_exists($model, 'tags') && $model->tags()->exists()
+                && (! method_exists($model, 'isForceDeleting') || $model->isForceDeleting())
+            ) {
                 $model->tags()->delete();
             }
         });

@@ -20,7 +20,9 @@ trait HasGeoArea
     public static function bootHasGeoArea(): void
     {
         static::deleting(function (Model $model): void {
-            if ($model->geoArea()->exists() && (! method_exists($model, 'isForceDeleting') || $model->isForceDeleting())) {
+            if (method_exists($model, 'geoArea') && $model->geoArea()->exists()
+                && (! method_exists($model, 'isForceDeleting') || $model->isForceDeleting())
+            ) {
                 $model->geoArea()->delete();
             }
         });

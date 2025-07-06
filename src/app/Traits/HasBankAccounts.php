@@ -13,7 +13,9 @@ trait HasBankAccounts
     public static function bootHasBankAccounts(): void
     {
         static::deleting(function (Model $model): void {
-            if ($model->bankAccounts()->exists() && (! method_exists($model, 'isForceDeleting') || $model->isForceDeleting())) {
+            if (method_exists($model, 'bankAccounts') && $model->bankAccounts()->exists()
+                && (! method_exists($model, 'isForceDeleting') || $model->isForceDeleting())
+            ) {
                 $model->bankAccounts()->delete();
             }
         });

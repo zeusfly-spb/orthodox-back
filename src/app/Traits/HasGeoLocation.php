@@ -17,7 +17,9 @@ trait HasGeoLocation
     public static function bootHasGeoLocation(): void
     {
         static::deleting(function (Model $model): void {
-            if ($model->geoLocation()->exists() && (! method_exists($model, 'isForceDeleting') || $model->isForceDeleting())) {
+            if (method_exists($model, 'geoLocation') && $model->geoLocation()->exists()
+                && (! method_exists($model, 'isForceDeleting') || $model->isForceDeleting())
+            ) {
                 $model->geoLocation()->delete();
             }
         });
