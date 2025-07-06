@@ -8,14 +8,15 @@ use App\Traits\HasJsonAttributes;
 use App\Traits\HasLegalRequisite;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class CounterParty extends Model
 {
     /** @use HasFactory<\Database\Factories\CounterPartyFactory> */
     use HasFactory;
 
-    use HasLegalRequisite;
     use HasJsonAttributes;
+    use HasLegalRequisite;
 
     /**
      * The attributes that are mass assignable.
@@ -37,4 +38,12 @@ class CounterParty extends Model
         'legal_address',
         'real_address',
     ];
+
+    /**
+     * Get the Tour Operator
+     */
+    public function tourOperator(): BelongsTo
+    {
+        return $this->belongsTo(TourOperator::class);
+    }
 }
