@@ -38,6 +38,7 @@ class CustomerStoreRequest extends FormRequest
             'passport_birth_date' => ['nullable', 'date'],
             'passport_birth_place' => ['nullable', 'string', 'max:255'],
             'passport_address' => ['nullable', 'string', 'max:255'],
+            'gender' => ['nullable', 'string', 'max:255'],
         ];
     }
 
@@ -63,7 +64,7 @@ class CustomerStoreRequest extends FormRequest
             'email.email' => 'Недействительный email',
             'email.max' => 'Email не должен превышать 100 символов',
             'phone.required' => 'Не указан телефон',
-            'phone.max' => 'Email не должен превышать 100 символов',
+            'phone.max' => 'Телефон не должен превышать 100 символов',
             'passport_series.digits' => 'Поле должно содержать 4 цифры',
             'passport_number.digits' => 'Поле должно содержать 6 цифр',
             'passport_unit_name.required' => 'Не указано кем выдан',
@@ -72,6 +73,8 @@ class CustomerStoreRequest extends FormRequest
             'passport_birth_date.required' => 'Не указана дата рождения',
             'passport_birth_place.required' => 'Не указано место рождения',
             'passport_address.required' => 'Не указан адрес',
+            'gender.required' => 'Не указан пол',
+            'gender.max' => 'Поле не должно превышать 255 символов',
             'string' => 'Поле должно быть строкой',
             'date' => 'Поле должно быть датой',
         ];
