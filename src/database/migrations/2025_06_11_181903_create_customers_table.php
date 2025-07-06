@@ -41,7 +41,7 @@ return new class extends Migration {
             $table->softDeletes();
 
             if (\DB::connection()->getName() !== 'sqlite') {
-                $table->fullText(['lastname', 'firstname', 'patronymic', 'email', 'phone', 'snils', 'passport_series', 'passport_number']);
+                $table->fullText(['lastname', 'firstname', 'patronymic', 'email', 'phone']);
             }
         });
     }
