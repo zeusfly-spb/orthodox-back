@@ -58,10 +58,10 @@ class Customer extends Model
         'firstname',
         'lastname',
         'patronymic',
-        'gender',
-        'snils',
         'email',
         'phone',
+        'description',
+        'json_attributes',
         'passport_series',
         'passport_number',
         'passport_issue_date',
@@ -70,8 +70,8 @@ class Customer extends Model
         'passport_birth_date',
         'passport_birth_place',
         'passport_address',
-        'description',
-        'json_attributes',
+        'gender',
+        'snils',
     ];
 
     /**
@@ -80,7 +80,6 @@ class Customer extends Model
      * @var list<string>
      */
     protected $hidden = [
-        'snils',
         'passport_series',
         'passport_number',
         'passport_issue_date',
@@ -89,6 +88,7 @@ class Customer extends Model
         'passport_birth_date',
         'passport_birth_place',
         'passport_address',
+        'snils',
     ];
 
     /**

@@ -13,19 +13,19 @@ return new class extends Migration {
     {
         Schema::create('customers', function (Blueprint $table) {
             $table->id();
-            $table->uuid('uuid')->nullable();
             $table->foreignIdFor(TourOperator::class)
                 ->nullable()
                 ->index()
                 ->constrained()
                 ->nullOnDelete();
+            $table->uuid('uuid')->nullable();
             $table->string('firstname')->nullable();
             $table->string('lastname')->nullable();
             $table->string('patronymic')->nullable();
-            $table->enum('gender', ['male', 'female'])->nullable();
-            $table->string('snils')->nullable();
             $table->string('email')->nullable();
             $table->string('phone')->nullable();
+            $table->text('description')->nullable();
+            $table->jsonb('json_attributes')->nullable();
             $table->string('passport_series')->nullable()->index();
             $table->string('passport_number')->nullable();
             $table->string('passport_issue_date')->nullable();
@@ -34,8 +34,8 @@ return new class extends Migration {
             $table->string('passport_birth_date')->nullable();
             $table->string('passport_birth_place')->nullable();
             $table->string('passport_address')->nullable();
-            $table->text('description')->nullable();
-            $table->jsonb('json_attributes')->nullable();
+            $table->enum('gender', ['male', 'female'])->nullable();
+            $table->string('snils')->nullable();
             $table->nullableMorphs('ownerable');
             $table->timestamps();
             $table->softDeletes();

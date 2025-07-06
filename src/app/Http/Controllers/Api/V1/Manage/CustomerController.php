@@ -21,23 +21,11 @@ class CustomerController extends Controller
     public function index(Request $request): PaginatedResourceWrapper
     {
         $collection = QueryBuilder::for(Customer::class)
-            ->with(['bookings'])
+            // ->with(['bookings'])
             ->allowedFilters(['firstname', 'lastname', 'email', 'phone'])
             ->allowedSorts('id')
             ->defaultSort('-id')
             ->paginate($request->query('per_page', 15));
-
-        $collection->makeVisible([
-            'snils',
-            'passport_series',
-            'passport_number',
-            'passport_issue_date',
-            'passport_unit_name',
-            'passport_unit_code',
-            'passport_birth_date',
-            'passport_birth_place',
-            'passport_address',
-        ]);
 
         return new PaginatedResourceWrapper(CustomerResource::collection($collection));
     }
