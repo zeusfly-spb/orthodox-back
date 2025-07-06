@@ -14,7 +14,7 @@ final class AssignRoleAction
     {
         $actor = Auth::user();
 
-        if ($actor instanceof User && $actor->hasRole(Roles::ADMIN->value)) {
+        if ($actor instanceof User && $actor->hasRole(Roles::SYSTEM_ADMIN->value)) {
             $user->assignRole($role);
 
             return true;

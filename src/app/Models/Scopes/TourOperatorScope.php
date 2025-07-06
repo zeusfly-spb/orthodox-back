@@ -22,7 +22,7 @@ class TourOperatorScope implements Scope
         /** @var User $user */
         $user = Auth::user();
 
-        if (Auth::check() && $user->hasRole(Roles::ADMIN->value)) {
+        if (Auth::check() && $user->hasRole(Roles::SYSTEM_ADMIN->value)) {
             return;
         }
 

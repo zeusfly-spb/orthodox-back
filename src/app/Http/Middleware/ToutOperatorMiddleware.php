@@ -22,7 +22,7 @@ class ToutOperatorMiddleware
         /** @var User $user */
         $user = auth()->user();
 
-        if ($user->hasRole(Roles::ADMIN) || $user->currentTourOperator) {
+        if ($user->hasRole(Roles::SYSTEM_ADMIN) || $user->currentTourOperator) {
             if ($user->currentTourOperator) {
                 $request->merge(['tour_operator' => $user->currentTourOperator()->first()]);
             }

@@ -14,7 +14,7 @@ final class RemoveRoleAction
     {
         $actor = Auth::user();
 
-        if ($actor instanceof User && $actor->hasRole(Roles::ADMIN->value)) {
+        if ($actor instanceof User && $actor->hasRole(Roles::SYSTEM_ADMIN->value)) {
             $user->removeRole($role);
 
             return true;

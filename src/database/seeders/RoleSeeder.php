@@ -15,11 +15,10 @@ class RoleSeeder extends Seeder
      */
     public function run(): void
     {
-        $admin = Role::create(['name' => Roles::ADMIN->value]);
-        $member = Role::create(['name' => Roles::MEMBER->value]);
-        $contributor = Role::create(['name' => Roles::CONTRIBUTOR->value]);
-        $seller = Role::create(['name' => Roles::SELLER->value]);
-        $editor = Role::create(['name' => Roles::EDITOR->value]);
+        $admin = Role::create(['name' => Roles::SYSTEM_ADMIN->value]);
+        $editor = Role::create(['name' => Roles::SYSTEM_EDITOR->value]);
+        $tourAdmin = Role::create(['name' => Roles::TOUR_ADMIN->value]);
+        $tourManager = Role::create(['name' => Roles::TOUR_MANAGER->value]);
         $user = Role::create(['name' => Roles::USER->value]);
     }
 }

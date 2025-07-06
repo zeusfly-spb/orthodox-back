@@ -16,33 +16,41 @@ class UserSeeder extends Seeder
     {
         $this->call([RoleSeeder::class]);
 
-        $operatorFirst = TourOperator::query()->first();
+        $tourOperator = TourOperator::query()->first();
 
         $admin = User::factory()->create([
-            'name' => 'admin',
+            'name' => 'SystemAdmin',
             'email' => 'admin@example.com',
             'full_name' => 'Администратор Системы',
             'password' => Hash::make('password'),
         ]);
-        $admin->assignRole(Roles::ADMIN->value);
-
-        $contributor = User::factory()->create([
-            'name' => 'contributor',
-            'email' => 'contributor@example.com',
-            'full_name' => 'Менеджер Турфирмы',
-            'password' => Hash::make('password'),
-            'tour_operator_id' => $operatorFirst->getKey(),
-        ]);
-        $contributor->assignRole(Roles::CONTRIBUTOR->value);
+        $admin->assignRole(Roles::SYSTEM_ADMIN->value);
 
         $editor = User::factory()->create([
-            'name' => 'editor',
+            'name' => 'SystemEditor',
             'email' => 'editor@example.com',
-            'full_name' => 'Экскурсовод Иванов',
+            'full_name' => 'Менеджер системы',
             'password' => Hash::make('password'),
-            'tour_operator_id' => $operatorFirst->getKey(),
         ]);
-        $editor->assignRole(Roles::EDITOR->value);
+        $editor->assignRole(Roles::SYSTEM_EDITOR->value);
+
+        $tour_admin = User::factory()->create([
+            'name' => 'TourAdmin',
+            'email' => 'tour-admin@example.com',
+            'full_name' => 'Администратор Турфирмы',
+            'password' => Hash::make('password'),
+            'tour_operator_id' => $tourOperator->getKey(),
+        ]);
+        $tour_admin->assignRole(Roles::TOUR_ADMIN->value);
+
+        $tour_manager = User::factory()->create([
+            'name' => 'TourManager',
+            'email' => 'tour-manager@example.com',
+            'full_name' => 'Менеджер Турфирмы',
+            'password' => Hash::make('password'),
+            'tour_operator_id' => $tourOperator->getKey(),
+        ]);
+        $tour_manager->assignRole(Roles::TOUR_MANAGER->value);
 
         User::factory(5)->create()->each(function ($user) {
             $user->assignRole(Roles::USER->value);

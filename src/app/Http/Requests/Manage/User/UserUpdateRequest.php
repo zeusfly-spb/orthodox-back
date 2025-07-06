@@ -15,7 +15,7 @@ class UserUpdateRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return (bool) auth()->user()?->hasRole(Roles::ADMIN);
+        return (bool) auth()->user()?->hasRole(Roles::SYSTEM_ADMIN);
     }
 
     /**

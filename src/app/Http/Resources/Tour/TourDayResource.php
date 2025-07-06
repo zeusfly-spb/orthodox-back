@@ -26,6 +26,7 @@ class TourDayResource extends JsonResource
             // 'tour_id' => $this->tour_id,
             'title' => $this->resource->title,
             'description' => $this->resource->description,
+            'images' => $this->whenLoaded('images'),
             'order_column' => $this->resource->order_column,
         ];
     }

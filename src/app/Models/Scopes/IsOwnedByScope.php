@@ -25,7 +25,7 @@ class IsOwnedByScope implements Scope
         /** @var User $user */
         $user = Auth::user();
 
-        if ($user->hasRole(Roles::ADMIN->value)) {
+        if ($user->hasRole(Roles::SYSTEM_ADMIN->value)) {
             return;
         }
 

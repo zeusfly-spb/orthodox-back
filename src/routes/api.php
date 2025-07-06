@@ -50,7 +50,7 @@ Route::group([
 
 Route::group([
     'prefix' => 'manage',
-    'middleware' => ['jwt', 'throttle:60,1', RoleMiddleware::using(Roles::ADMIN)],
+    'middleware' => ['jwt', 'throttle:60,1', RoleMiddleware::using(Roles::SYSTEM_ADMIN)],
 ], static function (): void {
     Route::apiResource('/operators', TourOperatorController::class);
     Route::apiResource('/users', UserController::class);

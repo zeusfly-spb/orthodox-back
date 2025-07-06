@@ -15,7 +15,7 @@ use function Pest\Laravel\putJson;
 describe('UserController', function (): void {
     beforeEach(function (): void {
         $this->artisan('migrate:fresh --seed --seeder=RoleSeeder');
-        $this->admin = User::factory()->create()->assignRole(Roles::ADMIN);
+        $this->admin = User::factory()->create()->assignRole(Roles::SYSTEM_ADMIN);
         $this->token = auth()->login($this->admin); // Получаем JWT токен
     });
 

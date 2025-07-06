@@ -90,7 +90,7 @@ class CreateAdminUser extends Command
                     'name' => $name,
                     'email' => $email,
                     'password' => $password,
-                ], setRole: Roles::ADMIN->value
+                ], setRole: Roles::SYSTEM_ADMIN->value
             );
 
             info('User created successfully!');

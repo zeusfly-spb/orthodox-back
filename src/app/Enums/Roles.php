@@ -6,11 +6,10 @@ namespace App\Enums;
 
 enum Roles: string
 {
-    case ADMIN = 'admin';
-    case MEMBER = 'member';
-    case CONTRIBUTOR = 'contributor';
-    case SELLER = 'seller';
-    case EDITOR = 'editor';
+    case SYSTEM_ADMIN = 'system_admin';
+    case SYSTEM_EDITOR = 'system_editor';
+    case TOUR_ADMIN = 'tour_admin';
+    case TOUR_MANAGER = 'tour_manager';
     case USER = 'user';
 
     /**
