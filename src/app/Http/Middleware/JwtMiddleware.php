@@ -6,7 +6,10 @@ namespace App\Http\Middleware;
 
 use App\Actions\Token\RefreshTokenAction;
 use Closure;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Context;
+use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 use Throwable;
 use Tymon\JWTAuth\Exceptions\JWTException;
@@ -31,7 +34,8 @@ readonly class JwtMiddleware
         $response = $next($request);
 
         try {
-            JWTAuth::parseToken()->authenticate();
+            /** @var Authenticatable $authenticatable */
+            $authenticatable = JWTAuth::parseToken()->authenticate();
         } catch (TokenBlacklistedException|TokenInvalidException) {
             abort(Response::HTTP_UNAUTHORIZED, 'Token invalid');
         } catch (TokenExpiredException) {
@@ -39,6 +43,11 @@ readonly class JwtMiddleware
         } catch (JWTException|Throwable $e) {
             abort(Response::HTTP_UNAUTHORIZED, $e->getMessage());
         }
+
+        Context::add([
+            'trace_id' => Str::uuid()->toString(),
+            'authenticatable' => $authenticatable->toArray(),
+        ]);
 
         return $response;
     }
