@@ -1,0 +1,47 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+class LegalEntityRequisite extends Model
+{
+    /** @use HasFactory<\Database\Factories\LegalEntityRequisiteFactory> */
+    use HasFactory;
+
+    use SoftDeletes;
+
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var list<string>
+     */
+    protected $fillable = [
+        'title',
+        'type',
+        'description',
+        'json_attributes',
+        'legal_name',
+        'opf_short',
+        'inn',
+        'ogrn',
+        'ogrn_date',
+        'kpp',
+        'okpo',
+        'legal_address',
+        'real_address',
+        'postal_address',
+        'email',
+        'phone',
+    ];
+
+    public function requisitable(): MorphTo
+    {
+        return $this->morphTo();
+    }
+}

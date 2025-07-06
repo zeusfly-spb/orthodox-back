@@ -26,7 +26,7 @@ return new class extends Migration {
             $table->string('bank_address', 350)->nullable();
             $table->boolean('is_default')->default(false);
             $table->string('currency', 3)->default('RUB');
-            $table->text('description')->nullable();
+            $table->string('description', 500)->nullable();
             $table->morphs('accountable');
             $table->timestamps();
             $table->softDeletes();
