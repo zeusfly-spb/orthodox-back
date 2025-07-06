@@ -8,6 +8,7 @@ use App\Traits\HasGallery;
 use App\Traits\HasGeoArea;
 use App\Traits\HasGeoLocation;
 use App\Traits\HasJsonAttributes;
+use App\Traits\HasLegalRequisite;
 use App\Traits\HasUploads;
 use App\Traits\HasUuid;
 use Illuminate\Database\Eloquent\Casts\AsArrayObject;
@@ -43,6 +44,7 @@ class Entity extends Model
     use HasGeoArea;
     use HasGeoLocation;
     use HasJsonAttributes;
+    use HasLegalRequisite;
     use HasUploads;
     use HasUuid;
     use SoftDeletes;
@@ -55,19 +57,13 @@ class Entity extends Model
     protected $fillable = [
         'name',
         'type',
-        'entity_type_id',
-        'inn',
-        'ogrn',
-        'kpp',
-        'okpo',
         'email',
         'phone',
         'description',
-        'legal_address',
-        'real_address',
-        'seats',
         'json_attributes',
         'is_active',
+        'entity_type_id',
+        'seats',
     ];
 
     /**

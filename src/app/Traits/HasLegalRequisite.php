@@ -23,4 +23,9 @@ trait HasLegalRequisite
     {
         return $this->morphOne(LegalEntityRequisite::class, 'requisitable');
     }
+
+    public function hasLegalRequisite(): bool
+    {
+        return $this->legalRequisite()->exists();
+    }
 }

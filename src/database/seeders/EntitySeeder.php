@@ -34,6 +34,12 @@ class EntitySeeder extends Seeder
         ]);
         $entity->storeGeoLocation(56.3287, 44.0020);
         $entity->storeGeoArea($polygonArr);
+        $entity->legalRequisite()->create([
+            'title' => $entity->name,
+            'legal_name' => $entity->name,
+            'email' => $entity->email,
+            'phone' => $entity->phone,
+        ]);
 
         $entity2 = Entity::factory()->create([
             'name' => 'Ресторан "Русская кухня"',
@@ -44,6 +50,12 @@ class EntitySeeder extends Seeder
             'is_active' => true,
         ]);
         $entity2->storeGeoLocation(56.3265, 44.0053);
+        $entity2->legalRequisite()->create([
+            'title' => $entity2->name,
+            'legal_name' => $entity2->name,
+            'email' => $entity2->email,
+            'phone' => $entity2->phone,
+        ]);
 
         $entity3 = Entity::factory()->create([
             'name' => 'Музей истории',
@@ -54,6 +66,12 @@ class EntitySeeder extends Seeder
             'is_active' => true,
         ]);
         $entity3->storeGeoLocation(56.3241, 44.0012);
+        $entity3->legalRequisite()->create([
+            'title' => $entity3->name,
+            'legal_name' => $entity3->name,
+            'email' => $entity3->email,
+            'phone' => $entity3->phone,
+        ]);
 
         Entity::factory(5)->create();
     }

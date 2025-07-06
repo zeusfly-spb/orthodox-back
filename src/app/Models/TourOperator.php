@@ -7,6 +7,7 @@ namespace App\Models;
 use App\Models\Tour\Tour;
 use App\Traits\HasGeoLocation;
 use App\Traits\HasJsonAttributes;
+use App\Traits\HasLegalRequisite;
 use App\Traits\HasUuid;
 use Illuminate\Database\Eloquent\Casts\AsArrayObject;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -39,6 +40,7 @@ class TourOperator extends Model
 
     use HasGeoLocation;
     use HasJsonAttributes;
+    use HasLegalRequisite;
     use HasUuid;
     use SoftDeletes;
 
@@ -55,12 +57,6 @@ class TourOperator extends Model
         'description',
         'json_attributes',
         'is_active',
-        'inn',
-        'ogrn',
-        'kpp',
-        'okpo',
-        'legal_address',
-        'real_address',
     ];
 
     /**

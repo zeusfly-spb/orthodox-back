@@ -23,9 +23,18 @@ class TourOperatorSeeder extends Seeder
                 ->create();
         } else {
             foreach ($collection as $item) {
-                TourOperator::query()->create([
+                $operator = TourOperator::query()->create([
                     'name' => $item['name'] ?? null,
                     'type' => 'ПЦ',
+                    'json_attributes' => [
+                        'number' => $item['number'] ?? null,
+                        'date' => $item['date'] ?? null,
+                    ],
+                ]);
+
+                $operator->legalRequisite()->create([
+                    'title' => 'КонтрАгент',
+                    'legal_name' => $item['name'],
                     'legal_address' => $item['legal_address'] ?? null,
                     'real_address' => $item['real_address'] ?? null,
                     'json_attributes' => [

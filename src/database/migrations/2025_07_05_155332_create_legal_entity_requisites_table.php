@@ -32,8 +32,10 @@ return new class extends Migration {
             $table->timestamps();
             $table->softDeletes();
 
+            $table->unique(['requisitable_id', 'requisitable_type']);
+
             if (\DB::connection()->getName() !== 'sqlite') {
-                $table->fullText(['legal_name', 'inn', 'ogrn', 'email', 'phone']);
+                $table->fullText(['legal_name', 'legal_address', 'inn', 'ogrn', 'email', 'phone']);
             }
         });
     }
