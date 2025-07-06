@@ -50,17 +50,17 @@ class TourOperator extends Model
     public $fillable = [
         'name',
         'type',
+        'email',
+        'phone',
+        'description',
+        'json_attributes',
+        'is_active',
         'inn',
         'ogrn',
         'kpp',
         'okpo',
-        'email',
-        'phone',
-        'description',
         'legal_address',
         'real_address',
-        'json_attributes',
-        'is_active',
     ];
 
     /**
@@ -78,6 +78,14 @@ class TourOperator extends Model
     public function tours(): HasMany
     {
         return $this->hasMany(Tour::class);
+    }
+
+    /**
+     * All ContrAgents of Tour Operator
+     */
+    public function counterparties(): HasMany
+    {
+        return $this->hasMany(Counterparty::class);
     }
 
     /**
