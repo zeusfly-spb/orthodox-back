@@ -17,15 +17,18 @@ class CounterPartySeeder extends Seeder
     {
         $collection = TourOperator::query()->limit(3)->get();
 
+        $counter = 1;
         foreach ($collection as $item) {
             for ($i = 1; $i <= 30; $i++) {
                 $counterParty = CounterParty::factory()->create([
-                    'name' => 'Контр-Агент '.mb_str_pad("$i", 3, '0', STR_PAD_LEFT),
+                    'name' => 'Контр-Агент '.mb_str_pad("$counter", 3, '0', STR_PAD_LEFT),
                     'email' => 'email@example.com',
                     'phone' => '+79991234567',
                     'is_active' => true,
                     'tour_operator_id' => $item->id,
                 ]);
+
+                $counter++;
             }
         }
     }

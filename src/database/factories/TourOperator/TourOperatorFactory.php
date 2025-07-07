@@ -39,4 +39,17 @@ class TourOperatorFactory extends Factory
             'is_active' => $this->faker->boolean(90),
         ];
     }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function configure(): Factory|self
+    {
+        return $this->afterCreating(function (TourOperator $model) {
+            $model->storeGeoLocation(
+                $this->faker->latitude(56.32, 56.33),
+                $this->faker->longitude(44.00, 44.01)
+            );
+        });
+    }
 }
