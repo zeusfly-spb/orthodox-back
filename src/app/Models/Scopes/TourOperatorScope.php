@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models\Scopes;
 
 use App\Enums\Roles;
+use App\Models\Customer;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -36,7 +37,7 @@ class TourOperatorScope implements Scope
             $builder->where('tour_operator_id', $operatorId);
         } elseif (method_exists($model, 'tour')) {
             $builder->whereHas('tour', fn (Builder $q) => $q->where('tour_operator_id', $operatorId));
-        } elseif ($model instanceof \App\Models\Customer) {
+        } elseif ($model instanceof Customer) {
             $builder->where(function (Builder $builder) use ($operatorId): void {
                 $builder->where('tour_operator_id', $operatorId)
                     ->orWhereHas('bookings.tour', fn (Builder $q) => $q->where('tour_operator_id', $operatorId));
