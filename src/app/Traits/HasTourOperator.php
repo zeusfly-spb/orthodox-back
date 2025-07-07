@@ -12,7 +12,7 @@ trait HasTourOperator
 {
     public static function bootHasTourOperator(): void
     {
-        static::creating(fn (Model $model): int|string|null => $model->attributes['tour_operator_id'] = static::getAttributeKey());
+        static::creating(fn (Model $model): int|string|null => $model->attributes['tour_operator_id'] ??= static::getAttributeKey());
     }
 
     public function initializeHasTourOperator(): void

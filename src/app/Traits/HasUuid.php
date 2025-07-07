@@ -11,7 +11,7 @@ trait HasUuid
 {
     public static function bootHasUuid(): void
     {
-        static::creating(fn (Model $model): string => $model->attributes['uuid'] = Str::uuid()->toString());
+        static::creating(fn (Model $model): string => $model->attributes['uuid'] ??= Str::uuid()->toString());
     }
 
     public static function findByUuid(string $uuid): ?Model

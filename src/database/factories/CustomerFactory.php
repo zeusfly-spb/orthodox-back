@@ -45,4 +45,11 @@ class CustomerFactory extends Factory
             $model->addTags($tags);
         });
     }
+
+    public function forTourOperator(TourOperator|int $operator): static
+    {
+        return $this->state([
+            'tour_operator_id' => $operator instanceof TourOperator ? $operator->id : $operator,
+        ]);
+    }
 }

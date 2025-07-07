@@ -24,14 +24,8 @@ class TourOperatorFactory extends Factory
         return [
             'name' => $this->faker->company,
             'type' => $this->faker->randomElement(['TA', 'TO', 'DMC']),
-            'inn' => $this->faker->numerify('##########'),
-            'ogrn' => $this->faker->numerify('############'),
-            'kpp' => $this->faker->numerify('#########'),
-            'okpo' => $this->faker->numerify('########'),
             'email' => $this->faker->unique()->companyEmail,
             'phone' => $this->faker->phoneNumber,
-            'legal_address' => $this->faker->address,
-            'real_address' => $this->faker->address,
             'json_attributes' => [
                 'website' => $this->faker->url,
                 'description' => $this->faker->paragraph,

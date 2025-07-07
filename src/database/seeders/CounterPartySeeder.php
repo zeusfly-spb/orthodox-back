@@ -25,7 +25,7 @@ class CounterPartySeeder extends Seeder
                     'email' => 'email@example.com',
                     'phone' => '+79991234567',
                     'is_active' => true,
-                    'tour_operator_id' => $item->id,
+                    'tour_operator_id' => $item->getKey(),
                 ]);
 
                 $counter++;

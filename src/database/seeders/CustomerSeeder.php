@@ -15,7 +15,7 @@ class CustomerSeeder extends Seeder
      */
     public function run(): void
     {
-        $owner = TourOperator::query()->first();
+        $operator = TourOperator::query()->first();
 
         Customer::factory()->create([
             'firstname' => 'Иван',
@@ -25,7 +25,7 @@ class CustomerSeeder extends Seeder
             'phone' => '+79991112233',
             'passport_series' => '1234',
             'passport_number' => '567890',
-            'tour_operator_id' => $owner->getKey(),
+            'tour_operator_id' => $operator->getKey(),
         ]);
 
         Customer::factory()->create([
@@ -36,7 +36,7 @@ class CustomerSeeder extends Seeder
             'phone' => '+79994445566',
             'passport_series' => '9876',
             'passport_number' => '543210',
-            'tour_operator_id' => $owner->getKey(),
+            'tour_operator_id' => $operator->getKey(),
         ]);
 
         Customer::factory()->create([
@@ -47,7 +47,7 @@ class CustomerSeeder extends Seeder
             'phone' => '+79995552233',
             'passport_series' => '1934',
             'passport_number' => '727890',
-            'tour_operator_id' => $owner->getKey(),
+            'tour_operator_id' => $operator->getKey(),
         ]);
 
         // Customer::factory(10)->create();
