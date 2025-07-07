@@ -15,6 +15,11 @@ return new class extends Migration {
             $table->uuid('uuid')->nullable();
             $table->string('name', 350);
             $table->string('type')->nullable();
+            $table->string('diocese', 350)->nullable();
+            $table->string('country')->nullable();
+            $table->string('region')->nullable();
+            $table->string('city')->nullable();
+            $table->string('settlement')->nullable();
             $table->string('email')->nullable();
             $table->string('phone')->nullable();
             $table->text('description')->nullable();

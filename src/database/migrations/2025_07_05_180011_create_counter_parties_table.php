@@ -26,6 +26,8 @@ return new class extends Migration {
             $table->text('description')->nullable();
             $table->jsonb('json_attributes')->nullable();
             $table->boolean('is_active')->default(true);
+            $table->date('agreement_valid_from')->nullable();
+            $table->date('agreement_valid_to')->nullable();
             $table->nullableMorphs('ownerable');
             $table->timestamps();
             $table->softDeletes();

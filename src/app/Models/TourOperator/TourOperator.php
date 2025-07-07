@@ -27,6 +27,11 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property int $id
  * @property string $name
  * @property string $type
+ * @property string $diocese
+ * @property string $country
+ * @property string $region
+ * @property string $city
+ * @property string $settlement
  * @property string|null $email
  * @property string|null $phone
  * @property string $description
@@ -56,6 +61,11 @@ class TourOperator extends Model
     public $fillable = [
         'name',
         'type',
+        'diocese',
+        'country',
+        'region',
+        'city',
+        'settlement',
         'email',
         'phone',
         'description',

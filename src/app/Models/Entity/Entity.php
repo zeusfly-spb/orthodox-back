@@ -29,6 +29,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string $description
  * @property array $json_attributes
  * @property int|null $seats
+ * @property string|null agreement_valid_from
+ * @property string|null agreement_valid_to
  * @property bool|null $is_active
  */
 class Entity extends Model
@@ -62,6 +64,8 @@ class Entity extends Model
         'is_active',
         'entity_type_id',
         'seats',
+        'agreement_valid_from',
+        'agreement_valid_to',
     ];
 
     /**

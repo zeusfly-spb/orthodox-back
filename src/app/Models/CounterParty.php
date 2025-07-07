@@ -25,6 +25,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $description
  * @property array $json_attributes
  * @property bool|null $is_active
+ * @property string|null agreement_valid_from
+ * @property string|null agreement_valid_to
  */
 #[ScopedBy([BelongsToTourOperatorScope::class])]
 class CounterParty extends Model
@@ -50,6 +52,8 @@ class CounterParty extends Model
         'description',
         'json_attributes',
         'is_active',
+        'agreement_valid_from',
+        'agreement_valid_to',
     ];
 
     /**
