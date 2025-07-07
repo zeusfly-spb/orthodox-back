@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\V1\Auth\SignInController;
 use App\Http\Controllers\Api\V1\Auth\SignOutController;
 use App\Http\Controllers\Api\V1\Auth\SignUpController;
 use App\Http\Controllers\Api\V1\Manage\BookingController;
+use App\Http\Controllers\Api\V1\Manage\CounterPartyController;
 use App\Http\Controllers\Api\V1\Manage\CustomerController;
 use App\Http\Controllers\Api\V1\Manage\EntityController;
 use App\Http\Controllers\Api\V1\Manage\TourController;
@@ -45,6 +46,7 @@ Route::group([
     Route::apiResource('/tours', TourController::class);
     Route::apiResource('/bookings', BookingController::class);
     Route::apiResource('/customers', CustomerController::class);
+    Route::apiResource('/partners', CounterPartyController::class);
     Route::apiResource('/entities', EntityController::class);
 });
 

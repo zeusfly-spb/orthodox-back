@@ -39,6 +39,7 @@ class CustomerStoreRequest extends FormRequest
             'passport_birth_place' => ['nullable', 'string', 'max:255'],
             'passport_address' => ['nullable', 'string', 'max:255'],
             'gender' => ['nullable', 'string', 'max:255'],
+            'snils' => ['nullable', 'digits:11'],
         ];
     }
 
@@ -75,6 +76,7 @@ class CustomerStoreRequest extends FormRequest
             'passport_address.required' => 'Не указан адрес',
             'gender.required' => 'Не указан пол',
             'gender.max' => 'Поле не должно превышать 255 символов',
+            'snils.digits' => 'Поле должно содержать 11 цифр',
             'string' => 'Поле должно быть строкой',
             'date' => 'Поле должно быть датой',
         ];

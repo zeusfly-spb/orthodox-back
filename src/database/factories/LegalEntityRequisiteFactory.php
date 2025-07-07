@@ -22,9 +22,9 @@ class LegalEntityRequisiteFactory extends Factory
             'legal_name' => $this->faker->name(),
             'inn' => $this->faker->numerify('##########'),
             'ogrn' => $this->faker->numerify('############'),
+            'ogrn_date' => $this->faker->date(),
             'kpp' => $this->faker->numerify('#########'),
             'okpo' => $this->faker->numerify('##########'),
-            'okpo_date' => $this->faker->date(),
             'legal_address' => $this->faker->address,
             'real_address' => $this->faker->address,
         ];

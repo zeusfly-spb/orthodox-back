@@ -13,14 +13,9 @@ use Illuminate\Http\Resources\Json\JsonResource;
  * @property int $id
  * @property string $name
  * @property string $type
- * @property string|null $inn
- * @property string|null $ogrn
- * @property string|null $kpp
  * @property string|null $email
  * @property string|null $phone
  * @property string $description
- * @property string|null $legal_address
- * @property string|null $real_address
  * @property string|null $location
  * @property int|null $seats
  * @property bool|null $is_active
@@ -48,13 +43,14 @@ class EntityResource extends JsonResource
             'json_attributes' => $this->resource->json_attributes,
             'is_active' => $this->resource->is_active,
             'requisite' => new LegalRequisiteResource($this->whenLoaded('legalRequisite')),
+            'accounts' => BankAccountResource::collection($this->whenLoaded('bankAccounts')),
             'location' => new GeoCoordinatesResource($this->whenLoaded('geoLocation')),
             'area' => new GeoCoordinatesResource($this->whenLoaded('geoArea')),
             'uploads' => $this->whenLoaded('uploads'),
             'images' => $this->whenLoaded('images'),
             'created_at' => $this->resource->created_at?->toDateTimeString(),
             'updated_at' => $this->resource->updated_at?->toDateTimeString(),
-            'deleted_at' => $this->resource->deleted_at ? Carbon::parse($this->resource->deleted_at)->format('Y-m-d H:i:s') : null,
+            'deleted_at' => $this->resource->deleted_at ? Carbon::parse($this->deleted_at)->format('Y-m-d H:i:s') : null,
         ];
     }
 }

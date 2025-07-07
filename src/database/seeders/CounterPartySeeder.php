@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
+use App\Models\CounterParty;
+use App\Models\TourOperator;
 use Illuminate\Database\Seeder;
 
 class CounterPartySeeder extends Seeder
@@ -13,6 +15,18 @@ class CounterPartySeeder extends Seeder
      */
     public function run(): void
     {
-        //
+        $collection = TourOperator::query()->limit(3)->get();
+
+        foreach ($collection as $item) {
+            for ($i = 1; $i <= 30; $i++) {
+                $counterParty = CounterParty::factory()->create([
+                    'name' => 'Контр-Агент '.mb_str_pad("$i", 3, '0', STR_PAD_LEFT),
+                    'email' => 'email@example.com',
+                    'phone' => '+79991234567',
+                    'is_active' => true,
+                    'tour_operator_id' => $item->id,
+                ]);
+            }
+        }
     }
 }

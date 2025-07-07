@@ -42,6 +42,7 @@ class DatabaseSeeder extends Seeder
             TourDateSeeder::class,
             CustomerSeeder::class,
             BookingSeeder::class,
+            CounterPartySeeder::class,
             UploadSeeder::class,
             ImageSeeder::class,
         ]);

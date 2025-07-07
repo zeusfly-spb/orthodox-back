@@ -57,9 +57,9 @@ class LegalRequisiteResource extends JsonResource
             'postal_address' => $this->resource->postal_address,
             'email' => $this->resource->email,
             'phone' => $this->resource->phone,
-            'created_at' => $this->resource->created_at?->toDateTimeString(),
-            'updated_at' => $this->resource->updated_at?->toDateTimeString(),
-            'deleted_at' => $this->resource->deleted_at ? Carbon::parse($this->resource->deleted_at)->format('Y-m-d H:i:s') : null,
+            // 'created_at' => $this->resource->created_at?->toDateTimeString(),
+            // 'updated_at' => $this->resource->updated_at?->toDateTimeString(),
+            // 'deleted_at' => $this->resource->deleted_at ? Carbon::parse($this->resource->deleted_at)->format('Y-m-d H:i:s') : null,
         ];
     }
 }

@@ -81,7 +81,7 @@ class TourOperator extends Model
      */
     public function counterparties(): HasMany
     {
-        return $this->hasMany(Counterparty::class);
+        return $this->hasMany(CounterParty::class);
     }
 
     /**

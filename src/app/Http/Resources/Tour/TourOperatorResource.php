@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Resources\Tour;
 
+use App\Http\Resources\BankAccountResource;
+use App\Http\Resources\CounterPartyResource;
 use App\Http\Resources\Geo\GeoCoordinatesResource;
 use App\Http\Resources\LegalRequisiteResource;
 use App\Http\Resources\User\UserResource;
@@ -43,9 +45,10 @@ class TourOperatorResource extends JsonResource
             'json_attributes' => $this->resource->json_attributes,
             'is_active' => $this->resource->is_active,
             'requisite' => new LegalRequisiteResource($this->whenLoaded('legalRequisite')),
+            'accounts' => BankAccountResource::collection($this->whenLoaded('bankAccounts')),
             'location' => new GeoCoordinatesResource($this->whenLoaded('geoLocation')),
             'managers' => UserResource::collection($this->whenLoaded('managers')),
-            'categories' => $this->whenLoaded('categories'),
+            'counterparties' => CounterPartyResource::collection($this->whenLoaded('counterparties')),
             'uploads' => $this->whenLoaded('uploads'),
             'images' => $this->whenLoaded('images'),
             'created_at' => $this->resource->created_at?->toDateTimeString(),
