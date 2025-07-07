@@ -34,9 +34,13 @@ class TourOperatorScope implements Scope
 
         if ($model->getConnection()->getSchemaBuilder()->hasColumn($model->getTable(), 'tour_operator_id')) {
             $builder->where('tour_operator_id', $operatorId);
-            // $builder->where(fn (Builder $builder) => $builder->where('tour_operator_id', $operatorId));
         } elseif (method_exists($model, 'tour')) {
             $builder->whereHas('tour', fn (Builder $q) => $q->where('tour_operator_id', $operatorId));
+        } elseif ($model instanceof \App\Models\Customer) {
+            $builder->where(function (Builder $builder) use ($operatorId): void {
+                $builder->where('tour_operator_id', $operatorId)
+                    ->orWhereHas('bookings.tour', fn (Builder $q) => $q->where('tour_operator_id', $operatorId));
+            });
         }
     }
 

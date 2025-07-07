@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-use App\Models\Scopes\TourOperatorCustomerScope;
+use App\Models\Scopes\TourOperatorScope;
 use App\Traits\HasJsonAttributes;
 use App\Traits\HasTags;
 use App\Traits\HasTourOperator;
@@ -37,7 +37,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string|null $passport_address
  * @property string $description
  */
-#[ScopedBy([TourOperatorCustomerScope::class])]
+#[ScopedBy([TourOperatorScope::class])]
 class Customer extends Model
 {
     /** @use HasFactory<\Database\Factories\CustomerFactory> */
