@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Database\Seeders;
 
 use App\Enums\EntityTypes;
-use App\Models\Entity;
-use App\Models\EntityType;
+use App\Models\Entity\Entity;
+use App\Models\Entity\EntityType;
 use Illuminate\Database\Seeder;
 
 class EntitySeeder extends Seeder

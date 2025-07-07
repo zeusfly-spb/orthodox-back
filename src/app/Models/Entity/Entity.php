@@ -2,10 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Models;
+namespace App\Models\Entity;
 
-use App\Models\Tour\Tour;
 use App\Traits\HasBankAccounts;
+use App\Traits\HasGallery;
+use App\Traits\HasGeoArea;
 use App\Traits\HasGeoLocation;
 use App\Traits\HasJsonAttributes;
 use App\Traits\HasLegalRequisite;
@@ -14,12 +15,11 @@ use App\Traits\HasUuid;
 use Illuminate\Database\Eloquent\Casts\AsArrayObject;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
- * App\Models\TourOperator
+ * App\Models\Entity
  *
  * @property int $id
  * @property string $name
@@ -28,15 +28,18 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string|null $phone
  * @property string $description
  * @property array $json_attributes
+ * @property int|null $seats
  * @property bool|null $is_active
  */
-class TourOperator extends Model
+class Entity extends Model
 {
     use HasBankAccounts;
 
-    /** @use HasFactory<\Database\Factories\TourOperatorFactory> */
+    /** @use HasFactory<\Database\Factories\Entity\EntityFactory> */
     use HasFactory;
 
+    use HasGallery;
+    use HasGeoArea;
     use HasGeoLocation;
     use HasJsonAttributes;
     use HasLegalRequisite;
@@ -49,7 +52,7 @@ class TourOperator extends Model
      *
      * @var list<string>
      */
-    public $fillable = [
+    protected $fillable = [
         'name',
         'type',
         'email',
@@ -57,6 +60,8 @@ class TourOperator extends Model
         'description',
         'json_attributes',
         'is_active',
+        'entity_type_id',
+        'seats',
     ];
 
     /**
@@ -65,51 +70,21 @@ class TourOperator extends Model
      * @var list<string>
      */
     protected $with = [
-        'geoLocation',
+        // 'geoLocation',
+        // 'geoArea',
     ];
-
-    /**
-     * All Tour Operator tours
-     */
-    public function tours(): HasMany
-    {
-        return $this->hasMany(Tour::class);
-    }
-
-    /**
-     * All ContrAgents of Tour Operator
-     */
-    public function counterparties(): HasMany
-    {
-        return $this->hasMany(CounterParty::class);
-    }
-
-    /**
-     * Get all the users that belong to the Tour Operator.
-     */
-    public function managers(): BelongsToMany
-    {
-        return $this->belongsToMany(User::class, TourOperatorManager::TABLE_NAME)
-            ->using(TourOperatorManager::class);
-    }
-
-    /**
-     * Determine if the given user belongs to the Tour Operator.
-     */
-    public function hasManager(User $user): bool
-    {
-        return $this->managers->contains($user);
-    }
 
     /**
      * Get the attributes that should be cast.
      *
      * @return array<string, string>
      */
-    protected function casts(): array
+    protected $casts = [
+        'json_attributes' => AsArrayObject::class,
+    ];
+
+    public function entityType(): BelongsTo
     {
-        return [
-            'json_attributes' => AsArrayObject::class,
-        ];
+        return $this->belongsTo(EntityType::class);
     }
 }

@@ -4,7 +4,7 @@ use App\Models\Tour\TourCategory;
 use App\Models\Tour\TourStatus;
 use App\Models\Tour\TourTransport;
 use App\Models\Tour\TourType;
-use App\Models\TourOperator;
+use App\Models\TourOperator\TourOperator;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;

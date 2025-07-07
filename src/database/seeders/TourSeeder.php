@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Database\Seeders;
 
 use App\Models\Tour\Tour;
-use App\Models\TourOperator;
+use App\Models\TourOperator\TourOperator;
 use Illuminate\Database\Seeder;
 
 class TourSeeder extends Seeder

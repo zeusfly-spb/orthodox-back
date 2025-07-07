@@ -24,8 +24,8 @@ class ImageSeeder extends Seeder
             UploadedFile::fake()->image('square.jpg', 800, 800),
         ];
 
-        if (class_exists('App\Models\Entity')) {
-            $model = \App\Models\Entity::query()->first();
+        if (class_exists('App\Models\Entity\Entity')) {
+            $model = \App\Models\Entity\Entity::query()->first();
             if ($model) {
                 foreach ($images as $image) {
                     $photo = $model->addImage($image, 'photos');

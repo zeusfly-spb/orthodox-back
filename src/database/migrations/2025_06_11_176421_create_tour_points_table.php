@@ -1,6 +1,6 @@
 <?php
 
-use App\Models\Entity;
+use App\Models\Entity\Entity;
 use App\Models\Tour\Tour;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;

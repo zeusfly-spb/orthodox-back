@@ -6,7 +6,7 @@ namespace Database\Factories;
 
 use App\Models\Customer;
 use App\Models\Tag;
-use App\Models\TourOperator;
+use App\Models\TourOperator\TourOperator;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**

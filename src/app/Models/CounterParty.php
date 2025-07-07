@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Models\TourOperator\TourOperator;
 use App\Traits\HasBankAccounts;
 use App\Traits\HasJsonAttributes;
 use App\Traits\HasLegalRequisite;

@@ -6,9 +6,9 @@ namespace App\Models\Tour;
 
 use App\Models\Booking;
 use App\Models\Customer;
-use App\Models\Entity;
+use App\Models\Entity\Entity;
 use App\Models\Scopes\TourOperatorScope;
-use App\Models\TourOperator;
+use App\Models\TourOperator\TourOperator;
 use App\Traits\HasGallery;
 use App\Traits\HasJsonAttributes;
 use App\Traits\HasTags;

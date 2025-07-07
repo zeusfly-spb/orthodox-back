@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Database\Factories;
+namespace Database\Factories\TourOperator;
 
-use App\Models\TourOperator;
+use App\Models\TourOperator\TourOperator;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\TourOperator>
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\TourOperator\TourOperator>
  */
 class TourOperatorFactory extends Factory
 {

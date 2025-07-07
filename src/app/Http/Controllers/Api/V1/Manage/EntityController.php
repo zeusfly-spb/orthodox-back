@@ -8,7 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Manage\Entity\EntityStoreRequest;
 use App\Http\Resources\EntityResource;
 use App\Http\Resources\PaginatedResourceWrapper;
-use App\Models\Entity;
+use App\Models\Entity\Entity;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Spatie\QueryBuilder\QueryBuilder;
@@ -24,6 +24,7 @@ class EntityController extends Controller
             ->with([
                 'entityType:id,title,slug',
                 'legalRequisite',
+                'bankAccounts',
                 'geoLocation',
                 'geoArea',
                 'uploads',
@@ -70,6 +71,7 @@ class EntityController extends Controller
         $item = Entity::query()->with([
             'entityType:id,title,slug',
             'legalRequisite',
+            'bankAccounts',
             'geoLocation',
             'geoArea',
             'uploads',

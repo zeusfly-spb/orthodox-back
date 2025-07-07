@@ -1,6 +1,6 @@
 <?php
 
-use App\Models\EntityType;
+use App\Models\Entity\EntityType;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;

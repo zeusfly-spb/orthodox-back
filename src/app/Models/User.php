@@ -6,6 +6,8 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use App\Contracts\JwtTokenAuthenticatable;
+use App\Models\TourOperator\TourOperator;
+use App\Models\TourOperator\TourOperatorManager;
 use App\Notifications\Auth\SendResetPasswordNotification;
 use App\Traits\HasJsonAttributes;
 use App\Traits\HasUuid;

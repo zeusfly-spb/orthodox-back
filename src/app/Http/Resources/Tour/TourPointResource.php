@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Resources\Tour;
 
 use App\Http\Resources\EntityResource;
-use App\Models\Entity;
+use App\Models\Entity\Entity;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 

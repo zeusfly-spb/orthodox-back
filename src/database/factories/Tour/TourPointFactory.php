@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Database\Factories\Tour;
 
-use App\Models\Entity;
+use App\Models\Entity\Entity;
 use App\Models\Tour\Tour;
 use App\Models\Tour\TourPoint;
 use Illuminate\Database\Eloquent\Factories\Factory;

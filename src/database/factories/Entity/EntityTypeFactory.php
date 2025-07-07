@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Database\Factories;
+namespace Database\Factories\Entity;
 
-use App\Models\EntityType;
+use App\Models\Entity\EntityType;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\EntityType>
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Entity\EntityType>
  */
 class EntityTypeFactory extends Factory
 {

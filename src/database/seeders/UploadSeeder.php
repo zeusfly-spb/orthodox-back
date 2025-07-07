@@ -24,8 +24,8 @@ class UploadSeeder extends Seeder
             UploadedFile::fake()->create('document.pdf', 500),
         ];
 
-        if (class_exists('App\Models\Entity')) {
-            $model = \App\Models\Entity::query()->first();
+        if (class_exists('App\Models\Entity\Entity')) {
+            $model = \App\Models\Entity\Entity::query()->first();
             if ($model) {
                 foreach ($files as $file) {
                     $model->storeUpload($file, 'avatars', ['collection' => 'avatars']);
