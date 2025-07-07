@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Resources\User;
 
 use App\Http\Resources\Role\RoleResource;
+use App\Http\Resources\Tour\TourOperatorResource;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -44,6 +45,7 @@ class UserResource extends JsonResource
             'json_attributes' => $this->json_attributes,
             'deleted_at' => $this->deleted_at ? Carbon::parse($this->deleted_at)->format('Y-m-d H:i:s') : null,
             'roles' => RoleResource::collection($this->whenLoaded('roles')),
+            'tour_operator' => new TourOperatorResource($this->whenLoaded('tourOperator')),
         ];
     }
 }

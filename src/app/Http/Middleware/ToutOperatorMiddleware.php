@@ -22,9 +22,9 @@ class ToutOperatorMiddleware
         /** @var User $user */
         $user = auth()->user();
 
-        if ($user->hasRole(Roles::SYSTEM_ADMIN) || $user->currentTourOperator) {
-            if ($user->currentTourOperator) {
-                $request->merge(['tour_operator' => $user->currentTourOperator()->first()]);
+        if ($user->hasRole(Roles::SYSTEM_ADMIN) || $user->tourOperator) {
+            if ($user->tourOperator) {
+                $user->load('tourOperator');
             }
 
             return $next($request);

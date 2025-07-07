@@ -26,11 +26,11 @@ class TourOperatorScope implements Scope
             return;
         }
 
-        if (! Auth::check() || ! $user->currentTourOperator) {
+        if (! Auth::check() || ! $user->tourOperator) {
             abort(Response::HTTP_FORBIDDEN, 'Forbidden');
         }
 
-        $operatorId = $user->currentTourOperator->getKey();
+        $operatorId = $user->tourOperator->getKey();
 
         if ($model->getConnection()->getSchemaBuilder()->hasColumn($model->getTable(), 'tour_operator_id')) {
             $builder->where('tour_operator_id', $operatorId);

@@ -14,6 +14,7 @@ use App\Traits\HasLegalRequisite;
 use App\Traits\HasUploads;
 use App\Traits\HasUuid;
 use Illuminate\Database\Eloquent\Casts\AsArrayObject;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -31,6 +32,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string $description
  * @property array $json_attributes
  * @property bool|null $is_active
+ * @property-read Collection $managers
  */
 class TourOperator extends Model
 {

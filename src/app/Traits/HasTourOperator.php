@@ -25,6 +25,6 @@ trait HasTourOperator
         /** @var User $user */
         $user = Auth::user();
 
-        return $user?->currentTourOperator?->getKey();
+        return $user?->tourOperator?->getKey();
     }
 }

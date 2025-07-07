@@ -31,7 +31,7 @@ use Tymon\JWTAuth\Contracts\JWTSubject;
  * @property string $full_name
  * @property string|null $phone
  * @property bool $is_active
- * @property-read TourOperator|null $currentTourOperator
+ * @property-read TourOperator|null $tourOperator
  */
 class User extends Authenticatable implements JWTSubject, JwtTokenAuthenticatable
 {
@@ -69,6 +69,7 @@ class User extends Authenticatable implements JWTSubject, JwtTokenAuthenticatabl
     protected $hidden = [
         'password',
         'remember_token',
+        'tour_operator_id',
     ];
 
     /**
@@ -136,9 +137,9 @@ class User extends Authenticatable implements JWTSubject, JwtTokenAuthenticatabl
     /**
      * Get the current Tour Operator of the user's context.
      */
-    public function currentTourOperator(): BelongsTo
+    public function tourOperator(): BelongsTo
     {
-        return $this->belongsTo(TourOperator::class, 'tour_operator_id');
+        return $this->belongsTo(TourOperator::class);
     }
 
     /**

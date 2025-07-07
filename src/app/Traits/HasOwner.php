@@ -17,7 +17,7 @@ trait HasOwner
             /** @var User $user */
             $user = auth()->user();
 
-            $owner = $user?->currentTourOperator ?? $user;
+            $owner = $user?->tourOperator ?? $user;
             $ownerKey = $owner?->getKey();
 
             if (
