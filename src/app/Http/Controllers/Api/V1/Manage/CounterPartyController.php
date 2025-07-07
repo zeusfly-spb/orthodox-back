@@ -21,7 +21,7 @@ class CounterPartyController extends Controller
     public function index(Request $request): PaginatedResourceWrapper
     {
         $collection = QueryBuilder::for(CounterParty::class)
-            ->with(['legalRequisite', 'bankAccounts', 'tourOperator'])
+            ->with(['legalRequisite', 'bankAccounts', 'tourOperator.legalRequisite'])
             ->allowedFilters(['name', 'email', 'phone'])
             ->allowedSorts('id')
             ->defaultSort('-id')
@@ -45,7 +45,7 @@ class CounterPartyController extends Controller
      */
     public function show(string $id): CounterPartyResource
     {
-        $item = CounterParty::query()->with(['legalRequisite', 'bankAccounts', 'tourOperator'])->findOrFail($id);
+        $item = CounterParty::query()->with(['legalRequisite', 'bankAccounts', 'tourOperator.legalRequisite'])->findOrFail($id);
 
         return new CounterPartyResource($item);
     }
