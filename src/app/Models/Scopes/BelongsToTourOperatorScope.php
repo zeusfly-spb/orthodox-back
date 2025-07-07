@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Scope;
 use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
-class TourOperatorScope implements Scope
+class BelongsToTourOperatorScope implements Scope
 {
     /**
      * Apply the scope to a given Eloquent query builder.

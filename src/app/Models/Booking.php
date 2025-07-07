@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-use App\Models\Scopes\TourOperatorScope;
+use App\Models\Scopes\BelongsToTourOperatorScope;
 use App\Models\Tour\Tour;
 use App\Observers\BookingObserver;
 use App\Traits\HasJsonAttributes;
@@ -17,7 +17,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[ObservedBy([BookingObserver::class])]
-#[ScopedBy([TourOperatorScope::class])]
+#[ScopedBy([BelongsToTourOperatorScope::class])]
 class Booking extends Model
 {
     /** @use HasFactory<\Database\Factories\BookingFactory> */

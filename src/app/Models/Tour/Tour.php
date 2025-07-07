@@ -7,7 +7,7 @@ namespace App\Models\Tour;
 use App\Models\Booking;
 use App\Models\Customer;
 use App\Models\Entity\Entity;
-use App\Models\Scopes\TourOperatorScope;
+use App\Models\Scopes\BelongsToTourOperatorScope;
 use App\Models\TourOperator\TourOperator;
 use App\Traits\HasGallery;
 use App\Traits\HasJsonAttributes;
@@ -22,7 +22,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 
-#[ScopedBy([TourOperatorScope::class])]
+#[ScopedBy([BelongsToTourOperatorScope::class])]
 class Tour extends Model
 {
     /** @use HasFactory<\Database\Factories\Tour\TourFactory> */
