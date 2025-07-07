@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Resources\Tour;
 
 use App\Http\Resources\BankAccountResource;
-use App\Http\Resources\CounterPartyResource;
+use App\Http\Resources\CounterParty\CounterPartyResource;
 use App\Http\Resources\Geo\GeoCoordinatesResource;
 use App\Http\Resources\LegalRequisiteResource;
 use App\Http\Resources\User\UserResource;

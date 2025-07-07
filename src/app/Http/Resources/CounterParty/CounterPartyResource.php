@@ -2,8 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Resources;
+namespace App\Http\Resources\CounterParty;
 
+use App\Http\Resources\BankAccountResource;
+use App\Http\Resources\LegalRequisiteResource;
 use App\Http\Resources\Tour\TourOperatorResource;
 use Carbon\Carbon;
 use Illuminate\Http\Request;

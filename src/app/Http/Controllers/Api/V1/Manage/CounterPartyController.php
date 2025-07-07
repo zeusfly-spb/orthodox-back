@@ -6,7 +6,7 @@ namespace App\Http\Controllers\Api\V1\Manage;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Manage\CounterParty\CounterPartyStoreRequest;
-use App\Http\Resources\CounterPartyResource;
+use App\Http\Resources\CounterParty\CounterPartyResource;
 use App\Http\Resources\PaginatedResourceWrapper;
 use App\Models\CounterParty;
 use Illuminate\Http\JsonResponse;
