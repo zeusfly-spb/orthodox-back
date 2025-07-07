@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Resources\Customer;
 
 use App\Http\Resources\Tour\TourBookingResource;
+use App\Http\Resources\Tour\TourOperatorResource;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -61,22 +62,12 @@ class CustomerResource extends JsonResource
             'gender' => $this->gender,
             'snils' => $this->snils,
 
+            'tour_operator' => new TourOperatorResource($this->whenLoaded('tourOperator')),
             'bookings' => TourBookingResource::collection($this->whenLoaded('bookings')),
 
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
             'deleted_at' => $this->whenNotNull($this->deleted_at),
-
-            //            'passport' => [
-            //                'series' => $this->passport_series,
-            //                'number' => $this->passport_number,
-            //                'issue_date' => $this->passport_issue_date,
-            //                'unit_name' => $this->passport_unit_name,
-            //                'unit_code' => $this->passport_unit_code,
-            //                'birth_date' => $this->passport_birth_date,
-            //                'birth_place' => $this->passport_birth_place,
-            //                'address' => $this->passport_address,
-            //            ],
         ];
     }
 }

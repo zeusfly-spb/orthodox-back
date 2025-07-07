@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Models\Scopes\TourOperatorScope;
+use App\Models\TourOperator\TourOperator;
 use App\Traits\HasJsonAttributes;
 use App\Traits\HasTags;
 use App\Traits\HasTourOperator;
@@ -13,6 +14,7 @@ use Illuminate\Database\Eloquent\Attributes\ScopedBy;
 use Illuminate\Database\Eloquent\Casts\AsArrayObject;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -36,6 +38,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string|null $passport_birth_place
  * @property string|null $passport_address
  * @property string $description
+ * @property-read TourOperator|null $tourOperator
  */
 #[ScopedBy([TourOperatorScope::class])]
 class Customer extends Model
@@ -103,5 +106,10 @@ class Customer extends Model
     public function bookings(): HasMany
     {
         return $this->hasMany(Booking::class);
+    }
+
+    public function tourOperator(): BelongsTo
+    {
+        return $this->belongsTo(TourOperator::class);
     }
 }

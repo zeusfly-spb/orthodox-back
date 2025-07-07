@@ -21,7 +21,7 @@ class CustomerController extends Controller
     public function index(Request $request): PaginatedResourceWrapper
     {
         $collection = QueryBuilder::for(Customer::class)
-            // ->with(['bookings'])
+            ->with(['tourOperator'])
             ->allowedFilters(['firstname', 'lastname', 'email', 'phone'])
             ->allowedSorts('id')
             ->defaultSort('-id')
