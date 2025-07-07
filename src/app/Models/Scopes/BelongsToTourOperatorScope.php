@@ -47,6 +47,6 @@ class BelongsToTourOperatorScope implements Scope
 
     public function scopeWithoutTourOperator(Builder $query): Builder
     {
-        return $query->withoutGlobalScope(self::class);
+        return $query->withoutGlobalScope(static::class);
     }
 }
