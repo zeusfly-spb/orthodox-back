@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
+use App\Models\BankAccount;
 use App\Models\TourOperator\TourOperator;
-use Faker\Factory as Faker;
 use Illuminate\Database\Seeder;
 use SplFileObject;
 
@@ -16,8 +16,6 @@ class TourOperatorSeeder extends Seeder
      */
     public function run(): void
     {
-        $faker = Faker::create();
-
         $collection = $this->getJsonDataSet();
 
         if (empty($collection)) {
@@ -47,9 +45,11 @@ class TourOperatorSeeder extends Seeder
                 ]);
 
                 $operator->storeGeoLocation(
-                    $faker->latitude(),
-                    $faker->longitude()
+                    fake()->latitude(),
+                    fake()->longitude()
                 );
+
+                $operator->bankAccounts()->create(BankAccount::factory()->definition());
             }
         }
     }
