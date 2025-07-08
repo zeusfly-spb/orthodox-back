@@ -15,7 +15,7 @@ class TourSeeder extends Seeder
      */
     public function run(): void
     {
-        $operatorFirst = TourOperator::query()->first();
+        $operator = TourOperator::query()->first();
 
         Tour::factory()->create([
             'title' => 'Экскурсия по историческому центру',
@@ -24,7 +24,7 @@ class TourSeeder extends Seeder
             'duration' => 3,
             'price' => 1500,
             'seats' => 20,
-            'tour_operator_id' => $operatorFirst->getKey(),
+            'tour_operator_id' => $operator->getKey(),
             'tour_type_id' => 1,
             'tour_transport_id' => 1,
             'tour_category_id' => 1,
@@ -39,7 +39,7 @@ class TourSeeder extends Seeder
             'duration' => 4,
             'price' => 3500,
             'seats' => 30,
-            'tour_operator_id' => $operatorFirst->getKey(),
+            'tour_operator_id' => $operator->getKey(),
             'tour_type_id' => 1,
             'tour_transport_id' => 1,
             'tour_category_id' => 1,
@@ -48,7 +48,7 @@ class TourSeeder extends Seeder
         ]);
 
         Tour::factory(3)->create([
-            'tour_operator_id' => $operatorFirst->getKey(),
+            'tour_operator_id' => $operator->getKey(),
         ]);
     }
 }

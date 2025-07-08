@@ -7,6 +7,7 @@ namespace Database\Seeders;
 use App\Enums\EntityTypes;
 use App\Models\Entity\Entity;
 use App\Models\Entity\EntityType;
+use App\Models\TourOperator\TourOperator;
 use Illuminate\Database\Seeder;
 
 class EntitySeeder extends Seeder
@@ -22,6 +23,8 @@ class EntitySeeder extends Seeder
             [56.3285, 44.0015],
         ];
 
+        $operator = TourOperator::query()->first();
+
         $dbEntityTypes = EntityType::query()->get()->pluck('id', 'slug')->toArray();
 
         $entity = Entity::factory()->create([
@@ -31,6 +34,7 @@ class EntitySeeder extends Seeder
             'phone' => '+79991234567',
             'seats' => 100,
             'is_active' => true,
+            'tour_operator_id' => $operator->getKey(),
         ]);
         $entity->storeGeoLocation(56.3287, 44.0020);
         $entity->storeGeoArea($polygonArr);
@@ -48,6 +52,7 @@ class EntitySeeder extends Seeder
             'phone' => '+79997654321',
             'seats' => 50,
             'is_active' => true,
+            'tour_operator_id' => $operator->getKey(),
         ]);
         $entity2->storeGeoLocation(56.3265, 44.0053);
         $entity2->legalRequisite()->create([
@@ -64,6 +69,7 @@ class EntitySeeder extends Seeder
             'phone' => '+79994567890',
             'seats' => 30,
             'is_active' => true,
+            'tour_operator_id' => $operator->getKey(),
         ]);
         $entity3->storeGeoLocation(56.3241, 44.0012);
         $entity3->legalRequisite()->create([
