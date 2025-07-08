@@ -4,8 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      */
@@ -19,10 +18,10 @@ return new class extends Migration
             $table->string('path');
             $table->string('disk')->default('public');
             $table->unsignedBigInteger('size');
-            $table->morphs('uploadable'); // Полиморфная связь
-            $table->string('collection')->default('default'); // Для группировки файлов
+            $table->string('collection')->default('default');
             $table->jsonb('json_attributes')->nullable();
             $table->unsignedInteger('order_column')->nullable();
+            $table->morphs('uploadable');
             $table->timestamps();
         });
     }

@@ -4,8 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      */
@@ -25,9 +24,9 @@ return new class extends Migration
             $table->unsignedInteger('height')->nullable();
             $table->morphs('imageable');
             $table->string('gallery')->default('default')->index();
-            $table->json('metadata')->nullable();
             $table->unsignedInteger('order_column')->nullable();
             $table->boolean('is_featured')->default(false);
+            $table->json('metadata')->nullable();
             $table->timestamps();
         });
     }
