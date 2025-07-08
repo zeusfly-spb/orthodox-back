@@ -14,11 +14,15 @@ return new class extends Migration {
         Schema::create('geo_areas', function (Blueprint $table) {
             $table->id();
             $table->morphs(GeoTypes::AREA_RELATION->value);
+            $table->jsonb('points')->nullable();
+
             if (config('database.default') === 'pgsql') {
                 $table->geography('coordinates', subtype: 'polygon', srid: 4326);
             } else {
                 $table->geometry('coordinates', subtype: 'polygon', srid: 4326);
             }
+
+            $table->jsonb('json_attributes')->nullable();
 
             if (config('database.default') === 'pgsql' || config('database.default') === 'mysql') {
                 $table->spatialIndex('coordinates');

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models\Geo;
 
 use Clickbar\Magellan\Data\Geometries\Point;
+use Illuminate\Database\Eloquent\Casts\AsArrayObject;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -30,9 +31,11 @@ class GeoLocation extends Model
      * @var list<string>
      */
     protected $fillable = [
-        'locatable_id',
-        'locatable_type',
         'coordinates',
+        'latitude',
+        'longitude',
+        'altitude',
+        'json_attributes',
     ];
 
     /**
@@ -42,6 +45,7 @@ class GeoLocation extends Model
      */
     protected $casts = [
         'coordinates' => Point::class,
+        'json_attributes' => AsArrayObject::class,
     ];
 
     public function locatable(): MorphTo

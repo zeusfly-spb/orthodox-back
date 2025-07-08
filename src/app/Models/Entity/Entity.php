@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models\Entity;
 
+use App\Models\Scopes\BelongsToTourOperatorScope;
 use App\Traits\HasBankAccounts;
 use App\Traits\HasGallery;
 use App\Traits\HasGeoArea;
@@ -12,6 +13,7 @@ use App\Traits\HasJsonAttributes;
 use App\Traits\HasLegalRequisite;
 use App\Traits\HasUploads;
 use App\Traits\HasUuid;
+use Illuminate\Database\Eloquent\Attributes\ScopedBy;
 use Illuminate\Database\Eloquent\Casts\AsArrayObject;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -33,6 +35,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string|null agreement_valid_to
  * @property bool|null $is_active
  */
+#[ScopedBy([BelongsToTourOperatorScope::class])]
 class Entity extends Model
 {
     use HasBankAccounts;

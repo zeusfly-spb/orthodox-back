@@ -39,7 +39,12 @@ trait HasGeoLocation
     {
         try {
             $point = Point::makeGeodetic($latitude, $longitude, $altitude, $m);
-            $location = $this->geoLocation()->updateOrCreate([], ['coordinates' => $point]);
+            $location = $this->geoLocation()->updateOrCreate([], [
+                'coordinates' => $point,
+                'latitude' => $latitude,
+                'longitude' => $longitude,
+                'altitude' => $altitude,
+            ]);
         } catch (Throwable $e) {
             throw new RuntimeException('Failed to store geo location coordinates: '.$e->getMessage(), $e->getCode(), $e);
         }

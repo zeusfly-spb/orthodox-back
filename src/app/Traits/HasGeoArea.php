@@ -43,7 +43,10 @@ trait HasGeoArea
         try {
             $points = array_map(fn ($coordinate): Point => Point::makeGeodetic($coordinate[0], $coordinate[1]), $coordinates);
             $polygon = Polygon::make([LineString::make($points)]);
-            $geoArea = $this->geoArea()->updateOrCreate([], ['coordinates' => $polygon]);
+            $geoArea = $this->geoArea()->updateOrCreate([], [
+                'points' => $coordinates,
+                'coordinates' => $polygon,
+            ]);
         } catch (Throwable $e) {
             throw new RuntimeException('Failed to store geo area coordinates: '.$e->getMessage(), $e->getCode(), $e);
         }

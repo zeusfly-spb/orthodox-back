@@ -25,7 +25,7 @@ class UploadSeeder extends Seeder
         ];
 
         if (class_exists('App\Models\Entity\Entity')) {
-            $model = \App\Models\Entity\Entity::query()->first();
+            $model = \App\Models\Entity\Entity::query()->withoutGlobalScopes()->first();
             if ($model) {
                 foreach ($files as $file) {
                     $model->storeUpload($file, 'avatars', ['collection' => 'avatars']);

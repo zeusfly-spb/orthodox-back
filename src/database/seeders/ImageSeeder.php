@@ -25,7 +25,7 @@ class ImageSeeder extends Seeder
         ];
 
         if (class_exists('App\Models\Entity\Entity')) {
-            $model = \App\Models\Entity\Entity::query()->first();
+            $model = \App\Models\Entity\Entity::query()->withoutGlobalScopes()->first();
             if ($model) {
                 foreach ($images as $image) {
                     $photo = $model->addImage($image, 'photos');
