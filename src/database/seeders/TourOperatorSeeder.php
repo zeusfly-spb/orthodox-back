@@ -16,7 +16,7 @@ class TourOperatorSeeder extends Seeder
      */
     public function run(): void
     {
-        $collection = $this->getJsonDataSet();
+        $collection = static::getJsonDataSet();
 
         if (empty($collection)) {
             TourOperator::factory()
@@ -24,24 +24,25 @@ class TourOperatorSeeder extends Seeder
                 ->create();
         } else {
             foreach ($collection as $item) {
+                $jsonData = [
+                    ...$item ?? null,
+                ];
+
                 $operator = TourOperator::query()->create([
                     'name' => $item['name'] ?? null,
                     'type' => 'ПЦ',
-                    'json_attributes' => [
-                        'number' => $item['number'] ?? null,
-                        'date' => $item['date'] ?? null,
-                    ],
+                    'diocese' => $item['diocese'] ?? null,
+                    'email' => $item['email'] ?? null,
+                    'phone' => $item['phone'] ?? null,
+                    'description' => $item['routes'] ?? null,
+                    'json_attributes' => static::recursiveArrayFilter($jsonData),
                 ]);
 
                 $operator->legalRequisite()->create([
                     'title' => 'Реквизиты',
                     'legal_name' => $item['name'],
-                    'legal_address' => $item['legal_address'] ?? null,
-                    'real_address' => $item['real_address'] ?? null,
-                    'json_attributes' => [
-                        'number' => $item['number'] ?? null,
-                        'date' => $item['date'] ?? null,
-                    ],
+                    'legal_address' => $item['address'] ?? null,
+                    'real_address' => $item['address'] ?? null,
                 ]);
 
                 $operator->storeGeoLocation(
@@ -54,7 +55,20 @@ class TourOperatorSeeder extends Seeder
         }
     }
 
-    protected function getJsonDataSet(): array
+    protected static function recursiveArrayFilter(array $array, ?callable $callback = null): array
+    {
+        $callback = $callback ?: fn ($value) => ! empty($value) || $value === 0 || $value === '0';
+
+        foreach ($array as &$value) {
+            if (is_array($value)) {
+                $value = static::recursiveArrayFilter($value, $callback);
+            }
+        }
+
+        return array_filter($array, $callback);
+    }
+
+    protected static function getJsonDataSet(): array
     {
         $filePath = database_path('seeders/data/tour_centers.json');
 
