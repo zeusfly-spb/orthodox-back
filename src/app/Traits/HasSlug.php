@@ -16,7 +16,7 @@ trait HasSlug
                 $source = static::slugSourceAttribute();
 
                 if (! empty($model->attributes[$source])) {
-                    $model->attributes['slug'] = $model->generateUniqueSlug($model->attributes[$source]);
+                    $model->attributes['slug'] = $model->generateSlugUnique($model->attributes[$source]);
                 }
             }
         });
@@ -26,7 +26,7 @@ trait HasSlug
                 $source = static::slugSourceAttribute();
 
                 if (! empty($model->attributes[$source])) {
-                    $model->attributes['slug'] = $model->generateUniqueSlug($model->attributes[$source]);
+                    $model->attributes['slug'] = $model->generateSlugUnique($model->attributes[$source]);
                 }
             }
         });
@@ -42,7 +42,7 @@ trait HasSlug
         $source = static::slugSourceAttribute();
 
         if (empty($this->attributes['slug']) && ! empty($this->attributes[$source])) {
-            $this->forceFill(['slug' => $this->generateUniqueSlug($this->attributes[$source])]);
+            $this->forceFill(['slug' => $this->generateSlugUnique($this->attributes[$source])]);
         }
     }
 
@@ -53,7 +53,7 @@ trait HasSlug
 
     public function setSlugAttribute(string $slug): void
     {
-        $this->attributes['slug'] = $this->generateUniqueSlug($slug);
+        $this->attributes['slug'] = $this->generateSlugUnique($slug);
     }
 
     protected static function slugSourceAttribute(): string
@@ -61,24 +61,7 @@ trait HasSlug
         return 'title';
     }
 
-    protected function generateUniqueSlug(string $value, int $maxCount = 10): string
-    {
-        $slug = $originalSlug = Str::slug($value) ?: Str::random(5);
-        $counter = 0;
-
-        while ($this->slugExists($slug)) {
-            $counter++;
-            $slug = $originalSlug.'-'.$counter;
-
-            if ($counter >= $maxCount) {
-                break;
-            }
-        }
-
-        return $slug;
-    }
-
-    protected function slugExists(string $slug): bool
+    protected static function slugExists(string $slug, ?int $excludeId = null): bool
     {
         $query = static::query()->where('slug', $slug);
 
@@ -86,10 +69,25 @@ trait HasSlug
             $query->withTrashed();
         }
 
-        if ($this->exists) {
-            $query->where($this->getKeyName(), '!=', $this->getKey());
-        }
+        $query->when($excludeId, fn ($query) => $query->where('id', '!=', $excludeId));
 
         return $query->exists();
+    }
+
+    protected function generateSlugUnique(string $value, ?int $excludeId = null, int $maxCount = 10): string
+    {
+        $baseSlug = Str::slug($value) ?: Str::random(5);
+        $slug = $baseSlug;
+        $counter = 1;
+
+        while (static::slugExists($slug, $excludeId)) {
+            $slug = $baseSlug.'-'.$counter++;
+
+            if ($counter >= $maxCount) {
+                break;
+            }
+        }
+
+        return $slug;
     }
 }
