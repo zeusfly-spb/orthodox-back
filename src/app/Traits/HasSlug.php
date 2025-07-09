@@ -15,8 +15,8 @@ trait HasSlug
             if (empty($model->attributes['slug'])) {
                 $source = static::slugSourceAttribute();
 
-                if (! empty($model->attributes[$source])) {
-                    $model->attributes['slug'] = $model->generateSlugUnique($model->attributes[$source]);
+                if (! empty($model->attributes[$source]) && method_exists($model, 'generateSlug')) {
+                    $model->attributes['slug'] = $model->generateSlug($model->attributes[$source]);
                 }
             }
         });
@@ -25,8 +25,8 @@ trait HasSlug
             if ($model->isDirty('slug') && empty($model->attributes['slug'])) {
                 $source = static::slugSourceAttribute();
 
-                if (! empty($model->attributes[$source])) {
-                    $model->attributes['slug'] = $model->generateSlugUnique($model->attributes[$source]);
+                if (! empty($model->attributes[$source]) && method_exists($model, 'generateSlug')) {
+                    $model->attributes['slug'] = $model->generateSlug($model->attributes[$source]);
                 }
             }
         });
@@ -37,18 +37,13 @@ trait HasSlug
         $source = static::slugSourceAttribute();
 
         if (empty($this->attributes['slug']) && ! empty($this->attributes[$source])) {
-            $this->forceFill(['slug' => $this->generateSlugUnique($this->attributes[$source])]);
+            $this->forceFill(['slug' => $this->generateSlug($this->attributes[$source])]);
         }
-    }
-
-    public function slug(): string
-    {
-        return (string) $this->attributes['slug'];
     }
 
     public function setSlugAttribute(string $slug): void
     {
-        $this->attributes['slug'] = $this->generateSlugUnique($slug);
+        $this->attributes['slug'] = $this->generateSlug($slug);
     }
 
     protected static function slugSourceAttribute(): string
@@ -69,7 +64,7 @@ trait HasSlug
         return $query->exists();
     }
 
-    protected function generateSlugUnique(string $value, ?int $excludeId = null, int $maxCount = 10): string
+    protected function generateSlug(string $value, ?int $excludeId = null, int $maxCount = 10): string
     {
         $baseSlug = Str::slug($value) ?: Str::random(5);
         $slug = $baseSlug;
