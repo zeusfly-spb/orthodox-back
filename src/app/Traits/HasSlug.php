@@ -32,11 +32,6 @@ trait HasSlug
         });
     }
 
-    public static function findBySlug(string $slug): static
-    {
-        return static::query()->where('slug', $slug)->firstOrFail();
-    }
-
     public function initializeHasSlug(): void
     {
         $source = static::slugSourceAttribute();
