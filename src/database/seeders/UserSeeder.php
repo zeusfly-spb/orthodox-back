@@ -26,13 +26,13 @@ class UserSeeder extends Seeder
         ]);
         $admin->assignRole(Roles::SYSTEM_ADMIN->value);
 
-        $editor = User::factory()->create([
-            'name' => 'SystemEditor',
+        $moderator = User::factory()->create([
+            'name' => 'SystemModerator',
             'email' => 'editor@example.com',
             'full_name' => 'Менеджер системы',
             'password' => Hash::make('password'),
         ]);
-        $editor->assignRole(Roles::SYSTEM_EDITOR->value);
+        $moderator->assignRole(Roles::SYSTEM_MODERATOR->value);
 
         $tour_admin = User::factory()->create([
             'name' => 'TourAdmin',
