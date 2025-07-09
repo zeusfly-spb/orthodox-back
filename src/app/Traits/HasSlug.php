@@ -32,6 +32,36 @@ trait HasSlug
         });
     }
 
+    public static function slugExists(string $slug, ?int $excludeId = null): bool
+    {
+        $query = static::query()->where('slug', $slug);
+
+        if (method_exists(static::class, 'bootSoftDeletes')) {
+            $query->withTrashed();
+        }
+
+        $query->when($excludeId, fn ($query) => $query->where('id', '!=', $excludeId));
+
+        return $query->exists();
+    }
+
+    public static function generateSlug(string $value, ?int $excludeId = null, int $maxCount = 10): string
+    {
+        $baseSlug = Str::slug($value) ?: Str::random(5);
+        $slug = $baseSlug;
+        $counter = 1;
+
+        while (static::slugExists($slug, $excludeId)) {
+            $slug = $baseSlug.'-'.$counter++;
+
+            if ($counter >= $maxCount) {
+                break;
+            }
+        }
+
+        return $slug;
+    }
+
     public function initializeHasSlug(): void
     {
         $source = static::slugSourceAttribute();
@@ -49,35 +79,5 @@ trait HasSlug
     protected static function slugSourceAttribute(): string
     {
         return 'title';
-    }
-
-    protected static function slugExists(string $slug, ?int $excludeId = null): bool
-    {
-        $query = static::query()->where('slug', $slug);
-
-        if (method_exists(static::class, 'bootSoftDeletes')) {
-            $query->withTrashed();
-        }
-
-        $query->when($excludeId, fn ($query) => $query->where('id', '!=', $excludeId));
-
-        return $query->exists();
-    }
-
-    protected function generateSlug(string $value, ?int $excludeId = null, int $maxCount = 10): string
-    {
-        $baseSlug = Str::slug($value) ?: Str::random(5);
-        $slug = $baseSlug;
-        $counter = 1;
-
-        while (static::slugExists($slug, $excludeId)) {
-            $slug = $baseSlug.'-'.$counter++;
-
-            if ($counter >= $maxCount) {
-                break;
-            }
-        }
-
-        return $slug;
     }
 }
