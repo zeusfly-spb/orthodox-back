@@ -7,7 +7,6 @@ namespace App\Models;
 use App\Models\Scopes\BelongsToTourOperatorScope;
 use App\Models\TourOperator\TourOperator;
 use App\Traits\HasJsonAttributes;
-use App\Traits\HasTags;
 use App\Traits\HasTourOperator;
 use App\Traits\HasUuid;
 use Illuminate\Database\Eloquent\Attributes\ScopedBy;
@@ -47,7 +46,6 @@ class Customer extends Model
     use HasFactory;
 
     use HasJsonAttributes;
-    use HasTags;
     use HasTourOperator;
     use HasUuid;
     use SoftDeletes;

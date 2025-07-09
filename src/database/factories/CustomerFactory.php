@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Database\Factories;
 
 use App\Models\Customer;
-use App\Models\Tag;
 use App\Models\TourOperator\TourOperator;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -40,10 +39,7 @@ class CustomerFactory extends Factory
      */
     public function configure(): static
     {
-        return $this->afterCreating(function (Customer $model): void {
-            $tags = Tag::query()->inRandomOrder()->limit(2)->pluck('id')->toArray();
-            $model->addTags($tags);
-        });
+        return $this;
     }
 
     public function forTourOperator(TourOperator|int $operator): static

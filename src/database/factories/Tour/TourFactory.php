@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Database\Factories\Tour;
 
-use App\Models\Tag;
 use App\Models\Tour\Tour;
 use App\Models\TourOperator\TourOperator;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -44,9 +43,6 @@ class TourFactory extends Factory
      */
     public function configure(): static
     {
-        return $this->afterCreating(function (Tour $model): void {
-            $tags = Tag::query()->inRandomOrder()->limit(2)->pluck('id')->toArray();
-            $model->addTags($tags);
-        });
+        return $this;
     }
 }
