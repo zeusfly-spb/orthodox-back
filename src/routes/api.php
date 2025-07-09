@@ -33,9 +33,7 @@ Route::group(['prefix' => 'auth', 'throttle:10,1'], static function (): void {
     Route::middleware(['jwt'])->group(static function (): void {
         // TODO: user profile
         Route::get('/user', static function (Request $request) {
-            if ($request->user()->tourOperator) {
-                $request->user()->load('tourOperator');
-            }
+            $request->user()->tourOperator;
 
             return ['data' => $request->user()];
         })->name('auth.user');

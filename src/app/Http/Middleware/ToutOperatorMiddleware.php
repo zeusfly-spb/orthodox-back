@@ -24,7 +24,7 @@ class ToutOperatorMiddleware
 
         if ($user->hasRole(Roles::SYSTEM_ADMIN) || $user->tourOperator) {
             if ($user->tourOperator) {
-                $user->load('tourOperator');
+                app()->instance('tour_operator', $user->tourOperator);
             }
 
             return $next($request);

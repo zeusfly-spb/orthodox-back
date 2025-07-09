@@ -28,9 +28,7 @@ class SignInController extends Controller
             // $user = auth()->setToken($token)->user();
             $mergedRequest = $request->merge(['token' => $token]);
 
-            if ($user->tourOperator) {
-                $user->load('tourOperator');
-            }
+            $user->tourOperator;
 
             return response()->json([
                 ...(new AccessTokenResource($mergedRequest))->resolve(),

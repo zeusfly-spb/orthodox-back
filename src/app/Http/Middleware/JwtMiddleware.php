@@ -44,8 +44,12 @@ readonly class JwtMiddleware
             abort(Response::HTTP_UNAUTHORIZED, $e->getMessage());
         }
 
+        $traceId = Str::uuid()->toString();
+
+        app()->instance('trace_id', $traceId);
+
         Context::add([
-            'trace_id' => Str::uuid()->toString(),
+            'trace_id' => $traceId,
             'authenticatable' => $authenticatable->toArray(),
         ]);
 
