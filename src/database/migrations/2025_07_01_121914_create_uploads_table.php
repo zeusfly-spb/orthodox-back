@@ -20,7 +20,7 @@ return new class extends Migration {
             $table->unsignedBigInteger('size');
             $table->string('collection')->default('default');
             $table->jsonb('json_attributes')->nullable();
-            $table->unsignedInteger('order_column')->nullable();
+            $table->unsignedInteger('order_column')->default(0);
             $table->morphs('uploadable');
             $table->timestamps();
         });

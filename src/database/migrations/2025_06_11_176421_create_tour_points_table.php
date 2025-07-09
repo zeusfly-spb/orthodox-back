@@ -27,7 +27,7 @@ return new class extends Migration {
             $table->time('time')->nullable();
             $table->date('date')->index()->nullable();
             $table->jsonb('json_attributes')->nullable();
-            $table->unsignedInteger('order_column')->nullable();
+            $table->unsignedInteger('order_column')->default(0);
 
             $table->primary(['tour_id', 'entity_id']);
         });

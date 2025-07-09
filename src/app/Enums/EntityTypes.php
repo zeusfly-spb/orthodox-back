@@ -21,13 +21,7 @@ enum EntityTypes: string
      */
     public static function valuesList(): array
     {
-        $arr = [];
-
-        foreach (self::cases() as $case) {
-            $arr[] = $case->value;
-        }
-
-        return $arr;
+        return array_column(self::cases(), 'value');
     }
 
     /**

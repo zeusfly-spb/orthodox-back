@@ -21,7 +21,7 @@ return new class extends Migration {
             $table->text('description')->nullable();
             $table->jsonb('json_attributes')->nullable();
             $table->date('date')->index()->nullable();
-            $table->unsignedInteger('order_column')->nullable();
+            $table->unsignedInteger('order_column')->default(0);
 
             if (\DB::connection()->getName() !== 'sqlite') {
                 $table->fullText(['title', 'description']);

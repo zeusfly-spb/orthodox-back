@@ -24,7 +24,7 @@ return new class extends Migration {
             $table->unsignedInteger('height')->nullable();
             $table->morphs('imageable');
             $table->string('gallery')->default('default')->index();
-            $table->unsignedInteger('order_column')->nullable();
+            $table->unsignedInteger('order_column')->default(0);
             $table->boolean('is_featured')->default(false);
             $table->json('metadata')->nullable();
             $table->timestamps();
