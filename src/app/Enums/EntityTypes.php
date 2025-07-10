@@ -14,6 +14,7 @@ enum EntityTypes: string
     case ACCOMMODATION = 'accommodation';
     case MEAL = 'meal';
     case TRANSPORT = 'transport';
+    case INSURANCE = 'insurance';
     case GUIDE = 'guide';
 
     /**
@@ -38,6 +39,7 @@ enum EntityTypes: string
             'accommodation' => 'Объект размещения',
             'meal' => 'Пункт питания',
             'transport' => 'Транспортная компания',
+            'insurance' => 'Страховая компания',
             'guide' => 'Гид',
         ];
     }
