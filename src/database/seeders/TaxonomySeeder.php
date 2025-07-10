@@ -93,9 +93,38 @@ class TaxonomySeeder extends Seeder
             ]);
         }
 
+        $tourStatuses = [
+            'Опубликовано',
+            'Не опубликовано',
+            'Базовый',
+            'По заявке',
+        ];
+
+        $tourStatusCategory = ReferenceTaxonomy::addTaxonomy([
+            'title' => 'Статусы туров',
+            'slug' => 'tour-statuses',
+            'type' => 'tourStatus',
+            'tour_operator_id' => $operator->getKey(),
+        ]);
+
+        foreach ($tourStatuses as $item) {
+            ReferenceTaxonomy::addTaxonomy([
+                'title' => ucfirst($item),
+                'type' => 'tourStatus',
+                'parent_id' => $tourStatusCategory->id,
+                'tour_operator_id' => $operator->getKey(),
+            ]);
+        }
+
         // Create tags
-        $featured = ReferenceTaxonomy::addTaxonomyTag([
+        ReferenceTaxonomy::addTaxonomyTag([
             'title' => 'Featured',
+            'type' => TaxonomyType::Tag->value,
+            'tour_operator_id' => $operator->getKey(),
+        ]);
+
+        ReferenceTaxonomy::addTaxonomyTag([
+            'title' => 'Special',
             'type' => TaxonomyType::Tag->value,
             'tour_operator_id' => $operator->getKey(),
         ]);
