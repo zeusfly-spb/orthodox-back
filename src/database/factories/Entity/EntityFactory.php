@@ -26,7 +26,6 @@ class EntityFactory extends Factory
 
         return [
             'name' => $this->faker->company,
-            'type' => $this->faker->randomElement($types),
             'email' => $this->faker->companyEmail,
             'phone' => $this->faker->phoneNumber,
             'entity_type_id' => EntityType::factory(),
