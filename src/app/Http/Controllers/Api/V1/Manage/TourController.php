@@ -9,6 +9,7 @@ use App\Http\Resources\PaginatedResourceWrapper;
 use App\Http\Resources\Tour\TourResource;
 use App\Models\Tour\Tour;
 use Illuminate\Http\Request;
+use Spatie\QueryBuilder\AllowedFilter;
 use Spatie\QueryBuilder\QueryBuilder;
 
 class TourController extends Controller
@@ -32,16 +33,16 @@ class TourController extends Controller
                 'images',
                 'uploads',
             ])->allowedFilters([
-                'tourType.id',
+                AllowedFilter::exact('tourType.id'),
                 'tourType.title',
                 'tourType.slug',
-                'tourTransport.id',
+                AllowedFilter::exact('tourTransport.id'),
                 'tourTransport.title',
                 'tourTransport.slug',
-                'tourCategory.id',
+                AllowedFilter::exact('tourCategory.id'),
                 'tourCategory.title',
                 'tourCategory.slug',
-                'tourStatus.id',
+                AllowedFilter::exact('tourStatus.id'),
                 'tourStatus.title',
                 'tourStatus.slug',
                 'title',

@@ -11,6 +11,7 @@ use App\Http\Resources\PaginatedResourceWrapper;
 use App\Models\Entity\Entity;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Spatie\QueryBuilder\AllowedFilter;
 use Spatie\QueryBuilder\QueryBuilder;
 
 class EntityController extends Controller
@@ -32,7 +33,7 @@ class EntityController extends Controller
             ]
             )
             ->allowedFilters([
-                'entityType.id',
+                AllowedFilter::exact('entityType.id'),
                 'entityType.title',
                 'entityType.slug',
                 'name',
