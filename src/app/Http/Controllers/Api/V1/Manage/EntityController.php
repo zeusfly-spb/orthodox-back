@@ -36,7 +36,7 @@ class EntityController extends Controller
                 AllowedFilter::exact('entityType.id'),
                 'entityType.title',
                 'entityType.slug',
-                'name',
+                'title',
                 'type',
                 'inn',
                 'ogrn',

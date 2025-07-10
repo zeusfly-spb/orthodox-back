@@ -42,7 +42,7 @@ return [
     | accordingly to ensure proper relationship handling.
     |
     */
-    'morph_type' => 'uuid', // Option: 'numeric', 'uuid', 'ulid'
+    'morph_type' => 'numeric', // Option: 'numeric', 'uuid', 'ulid'
 
     /*
     |--------------------------------------------------------------------------

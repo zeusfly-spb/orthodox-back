@@ -25,7 +25,7 @@ class EntityFactory extends Factory
         $types = ['hotel', 'restaurant', 'museum', 'attraction', 'transport'];
 
         return [
-            'name' => $this->faker->company,
+            'title' => $this->faker->company,
             'email' => $this->faker->companyEmail,
             'phone' => $this->faker->phoneNumber,
             'entity_type_id' => EntityType::factory(),

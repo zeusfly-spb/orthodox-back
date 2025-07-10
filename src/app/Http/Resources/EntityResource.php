@@ -11,7 +11,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
  * @property int $id
- * @property string $name
+ * @property string $title
  * @property string $type
  * @property string|null $email
  * @property string|null $phone
@@ -34,7 +34,7 @@ class EntityResource extends JsonResource
     {
         return [
             'id' => $this->resource->id,
-            'name' => $this->resource->name,
+            'title' => $this->resource->title,
             'type' => $this->resource->type,
             'email' => $this->resource->email,
             'phone' => $this->resource->phone,

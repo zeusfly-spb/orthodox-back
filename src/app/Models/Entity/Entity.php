@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Models\Entity;
 
+use Aliziodev\LaravelTaxonomy\Traits\HasTaxonomy;
+use App\Models\ReferenceTaxonomy;
 use App\Models\Scopes\BelongsToTourOperatorScope;
 use App\Traits\HasBankAccounts;
 use App\Traits\HasGallery;
@@ -24,7 +26,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * App\Models\Entity
  *
  * @property int $id
- * @property string $name
+ * @property string $title
  * @property string $type
  * @property string|null $email
  * @property string|null $phone
@@ -48,6 +50,7 @@ class Entity extends Model
     use HasGeoLocation;
     use HasJsonAttributes;
     use HasLegalRequisite;
+    use HasTaxonomy;
     use HasUploads;
     use HasUuid;
     use SoftDeletes;
@@ -58,7 +61,7 @@ class Entity extends Model
      * @var list<string>
      */
     protected $fillable = [
-        'name',
+        'title',
         'type',
         'email',
         'phone',
@@ -92,6 +95,8 @@ class Entity extends Model
 
     public function entityType(): BelongsTo
     {
-        return $this->belongsTo(EntityType::class);
+        return $this->belongsTo(ReferenceTaxonomy::class, 'taxonomy_id')
+            ->where('type', 'entityType');
+        // return $this->belongsTo(EntityType::class);
     }
 }

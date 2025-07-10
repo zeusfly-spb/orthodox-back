@@ -14,17 +14,21 @@ return new class extends Migration {
     {
         Schema::create('entities', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor(EntityType::class)
-                ->nullable()
-                ->constrained()
-                ->nullOnDelete();
             $table->foreignIdFor(TourOperator::class)
                 ->nullable()
                 ->index()
                 ->constrained()
                 ->nullOnDelete();
+            $table->foreignIdFor(EntityType::class)
+                ->nullable()
+                ->constrained()
+                ->nullOnDelete();
+            $table->foreignId('taxonomy_id')
+                ->nullable()
+                ->constrained(config('taxonomy.table_names.taxonomies'))
+                ->nullOnDelete();
             $table->uuid('uuid')->nullable();
-            $table->string('name', 350);
+            $table->string('title', 350);
             $table->string('type')->nullable();
             $table->string('email')->nullable();
             $table->string('phone')->nullable();
@@ -39,7 +43,7 @@ return new class extends Migration {
             $table->softDeletes();
 
             if (\DB::connection()->getName() !== 'sqlite') {
-                $table->fullText(['name', 'type', 'email', 'phone']);
+                $table->fullText(['title', 'type', 'email', 'phone']);
             }
         });
     }
