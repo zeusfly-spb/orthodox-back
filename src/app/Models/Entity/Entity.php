@@ -96,7 +96,7 @@ class Entity extends Model
     public function entityType(): BelongsTo
     {
         return $this->belongsTo(ReferenceTaxonomy::class, 'taxonomy_id')
-            ->where('type', 'entityType');
+            ->where('type', __FUNCTION__);
         // return $this->belongsTo(EntityType::class);
     }
 }
