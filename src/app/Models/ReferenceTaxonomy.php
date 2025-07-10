@@ -78,7 +78,7 @@ class ReferenceTaxonomy extends Taxonomy
      * @throws MissingSlugException
      * @throws DuplicateSlugException
      */
-    public static function addTaxonomyCustom(array $attributes): Taxonomy
+    public static function addTaxonomy(array $attributes): Taxonomy
     {
         $attributes['name'] ??= $attributes['title'];
 

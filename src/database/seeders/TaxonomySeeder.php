@@ -19,7 +19,7 @@ class TaxonomySeeder extends Seeder
     {
         $operator = TourOperator::query()->first();
 
-        $entityCategory = ReferenceTaxonomy::addTaxonomyCustom([
+        $entityCategory = ReferenceTaxonomy::addTaxonomy([
             'title' => 'Типы инфраструктуры',
             'slug' => 'entities',
             'type' => 'entityType',
@@ -27,7 +27,7 @@ class TaxonomySeeder extends Seeder
         ]);
 
         foreach (EntityTypes::toArray() as $slug => $name) {
-            ReferenceTaxonomy::addTaxonomyCustom([
+            ReferenceTaxonomy::addTaxonomy([
                 'title' => ucfirst($name),
                 'slug' => $slug,
                 'type' => 'entityType',
@@ -46,17 +46,17 @@ class TaxonomySeeder extends Seeder
             'Иные услуги',
         ];
 
-        $tourCategory = ReferenceTaxonomy::addTaxonomyCategory([
+        $tourCategory = ReferenceTaxonomy::addTaxonomy([
             'title' => 'Категории туров',
             'slug' => 'tour-categories',
-            'type' => TaxonomyType::Category->value,
+            'type' => 'tourCategory',
             'tour_operator_id' => $operator->getKey(),
         ]);
 
         foreach ($tourCategories as $item) {
-            ReferenceTaxonomy::addTaxonomyCategory([
+            ReferenceTaxonomy::addTaxonomy([
                 'title' => ucfirst($item),
-                'type' => TaxonomyType::Category->value,
+                'type' => 'tourCategory',
                 'parent_id' => $tourCategory->id,
                 'tour_operator_id' => $operator->getKey(),
             ]);
@@ -77,17 +77,17 @@ class TaxonomySeeder extends Seeder
             'Детский',
         ];
 
-        $tourTypeCategory = ReferenceTaxonomy::addTaxonomyCategory([
+        $tourTypeCategory = ReferenceTaxonomy::addTaxonomy([
             'title' => 'Типы туров',
             'slug' => 'tour-types',
-            'type' => TaxonomyType::Category->value,
+            'type' => 'tourType',
             'tour_operator_id' => $operator->getKey(),
         ]);
 
         foreach ($tourTypes as $item) {
-            ReferenceTaxonomy::addTaxonomyCategory([
+            ReferenceTaxonomy::addTaxonomy([
                 'title' => ucfirst($item),
-                'type' => TaxonomyType::Category->value,
+                'type' => 'tourType',
                 'parent_id' => $tourTypeCategory->id,
                 'tour_operator_id' => $operator->getKey(),
             ]);
