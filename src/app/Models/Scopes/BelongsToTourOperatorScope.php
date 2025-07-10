@@ -23,7 +23,7 @@ class BelongsToTourOperatorScope implements Scope
         /** @var User $user */
         $user = Auth::user();
 
-        if (Auth::check() && $user->hasRole(Roles::SYSTEM_ADMIN->value)) {
+        if (app()->runningInConsole() || Auth::check() && $user->hasRole(Roles::SYSTEM_ADMIN->value)) {
             return;
         }
 

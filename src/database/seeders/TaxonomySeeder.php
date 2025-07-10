@@ -7,12 +7,9 @@ namespace Database\Seeders;
 use Aliziodev\LaravelTaxonomy\Enums\TaxonomyType;
 use App\Enums\EntityTypes;
 use App\Models\ReferenceTaxonomy;
-use App\Models\Scopes\BelongsToTourOperatorScope;
 use App\Models\TourOperator\TourOperator;
-use Illuminate\Database\Eloquent\Attributes\ScopedBy;
 use Illuminate\Database\Seeder;
 
-#[ScopedBy([BelongsToTourOperatorScope::class])]
 class TaxonomySeeder extends Seeder
 {
     /**
@@ -100,6 +97,7 @@ class TaxonomySeeder extends Seeder
         $featured = ReferenceTaxonomy::addTaxonomyTag([
             'title' => 'Featured',
             'type' => TaxonomyType::Tag->value,
+            'tour_operator_id' => $operator->getKey(),
         ]);
     }
 }

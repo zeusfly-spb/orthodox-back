@@ -9,9 +9,12 @@ use Aliziodev\LaravelTaxonomy\Exceptions\DuplicateSlugException;
 use Aliziodev\LaravelTaxonomy\Exceptions\MissingSlugException;
 use Aliziodev\LaravelTaxonomy\Models\Taxonomy;
 use Aliziodev\LaravelTaxonomy\Traits\HasTaxonomy;
+use App\Models\Scopes\BelongsToTourOperatorScope;
 use App\Traits\HasTourOperator;
+use Illuminate\Database\Eloquent\Attributes\ScopedBy;
 use Illuminate\Database\Eloquent\Casts\AsArrayObject;
 
+#[ScopedBy([BelongsToTourOperatorScope::class])]
 class ReferenceTaxonomy extends Taxonomy
 {
     use HasTaxonomy;
