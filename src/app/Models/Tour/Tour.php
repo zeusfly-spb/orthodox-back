@@ -8,7 +8,6 @@ use Aliziodev\LaravelTaxonomy\Traits\HasTaxonomy;
 use App\Models\Booking;
 use App\Models\Customer;
 use App\Models\Entity\Entity;
-use App\Models\ReferenceTaxonomy;
 use App\Models\Scopes\BelongsToTourOperatorScope;
 use App\Models\TourOperator\TourOperator;
 use App\Traits\HasGallery;
@@ -24,7 +23,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
-#[ScopedBy([BelongsToTourOperatorScope::class])]
+// #[ScopedBy([BelongsToTourOperatorScope::class])]
 class Tour extends Model
 {
     /** @use HasFactory<\Database\Factories\Tour\TourFactory> */
@@ -54,6 +53,18 @@ class Tour extends Model
         'tour_status_id',
         'json_attributes',
         'is_active',
+    ];
+
+    /**
+     * Always return model with listed relations
+     *
+     * @var list<string>
+     */
+    protected $with = [
+        //        'tourType',
+        //        'tourCategory',
+        //        'tourTransport',
+        //        'tourStatus',
     ];
 
     /**
@@ -109,28 +120,25 @@ class Tour extends Model
     public function tourType(): MorphToMany // : BelongsTo
     {
         // return $this->belongsTo(TourType::class);
-        return $this->morphToMany(
-            ReferenceTaxonomy::class,
-            'taxonomable',
-            config('taxonomy.table_names.taxonomables', 'taxonomables'),
-            'taxonomable_id',
-            'taxonomy_id',
-        )->where('type', __FUNCTION__)->where('taxonomable_type', static::class);
+        return $this->taxonomies()->where('type', __FUNCTION__);
     }
 
-    public function tourTransport(): BelongsTo
+    public function tourTransport(): MorphToMany // : BelongsTo
     {
-        return $this->belongsTo(TourTransport::class);
+        // return $this->belongsTo(TourTransport::class);
+        return $this->taxonomies()->where('type', __FUNCTION__);
     }
 
-    public function tourStatus(): BelongsTo
+    public function tourStatus(): MorphToMany // : BelongsTo
     {
-        return $this->belongsTo(TourStatus::class);
+        // return $this->belongsTo(TourStatus::class);
+        return $this->taxonomies()->where('type', __FUNCTION__);
     }
 
-    public function tourCategory(): BelongsTo
+    public function tourCategory(): MorphToMany // : BelongsTo
     {
-        return $this->belongsTo(TourCategory::class);
+        // return $this->belongsTo(TourCategory::class);
+        return $this->taxonomies()->where('type', __FUNCTION__);
     }
 
     /**

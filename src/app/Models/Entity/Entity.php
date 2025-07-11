@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Models\Entity;
 
 use Aliziodev\LaravelTaxonomy\Traits\HasTaxonomy;
-use App\Models\ReferenceTaxonomy;
 use App\Models\Scopes\BelongsToTourOperatorScope;
 use App\Traits\HasBankAccounts;
 use App\Traits\HasGallery;
@@ -97,12 +96,6 @@ class Entity extends Model
     public function entityType(): MorphToMany // : BelongsTo
     {
         // return $this->belongsTo(EntityType::class);
-        return $this->morphToMany(
-            ReferenceTaxonomy::class,
-            'taxonomable',
-            config('taxonomy.table_names.taxonomables', 'taxonomables'),
-            'taxonomable_id',
-            'taxonomy_id',
-        )->where('type', __FUNCTION__)->where('taxonomable_type', static::class);
+        return $this->taxonomies()->where('type', __FUNCTION__);
     }
 }
