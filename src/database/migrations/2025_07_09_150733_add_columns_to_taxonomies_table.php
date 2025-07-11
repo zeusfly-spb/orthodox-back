@@ -22,7 +22,13 @@ return new class extends Migration {
 
             $table->string('title')->nullable()->after('name');
 
-            $table->index('parent_id');
+            $table->index(['parent_id']);
+            // Composite unique constraint slug & type
+            $table->dropUnique(['slug', 'type']);
+            $table->unique(['slug', 'type', 'tour_operator_id']);
+            // Composite index for type, lft, & rgt
+            $table->dropIndex(['type', 'lft', 'rgt']);
+            $table->index(['type', 'lft', 'rgt', 'tour_operator_id']);
         });
     }
 
@@ -34,7 +40,11 @@ return new class extends Migration {
         Schema::table(config('taxonomy.table_names.taxonomies'), function (Blueprint $table) {
             $table->dropColumn('tour_operator_id');
             $table->dropColumn('title');
-            //$table->dropIndex('parent_id');
+            // $table->dropIndex(['parent_id']);
+            // Composite unique constraint slug & type
+            $table->unique(['slug', 'type']);
+            // Composite index for type, lft, & rgt
+            $table->index(['type', 'lft', 'rgt']);
         });
     }
 };

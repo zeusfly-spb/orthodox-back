@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace App\Models\Tour;
 
+use Aliziodev\LaravelTaxonomy\Traits\HasTaxonomy;
 use App\Models\Booking;
 use App\Models\Customer;
 use App\Models\Entity\Entity;
+use App\Models\ReferenceTaxonomy;
 use App\Models\Scopes\BelongsToTourOperatorScope;
 use App\Models\TourOperator\TourOperator;
 use App\Traits\HasGallery;
@@ -20,6 +22,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 #[ScopedBy([BelongsToTourOperatorScope::class])]
 class Tour extends Model
@@ -29,6 +32,7 @@ class Tour extends Model
 
     use HasGallery;
     use HasJsonAttributes;
+    use HasTaxonomy;
     use HasUploads;
     use HasUuid;
 
@@ -102,9 +106,16 @@ class Tour extends Model
         );
     }
 
-    public function tourType(): BelongsTo
+    public function tourType(): MorphToMany // : BelongsTo
     {
-        return $this->belongsTo(TourType::class);
+        // return $this->belongsTo(TourType::class);
+        return $this->morphToMany(
+            ReferenceTaxonomy::class,
+            'taxonomable',
+            config('taxonomy.table_names.taxonomables', 'taxonomables'),
+            'taxonomable_id',
+            'taxonomy_id',
+        )->where('type', __FUNCTION__)->where('taxonomable_type', static::class);
     }
 
     public function tourTransport(): BelongsTo

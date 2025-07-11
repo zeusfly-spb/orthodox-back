@@ -93,6 +93,32 @@ class TaxonomySeeder extends Seeder
             ]);
         }
 
+        $tourTransports = [
+            'Пеший',
+            'Автобус',
+            'Электропоезд',
+            'Поезд дальнего следования',
+            'Авиа',
+            'Комбинированный',
+            'Водный транспорт',
+        ];
+
+        $tourTransportCategory = ReferenceTaxonomy::addTaxonomy([
+            'title' => 'Транспорт туров',
+            'slug' => 'tour-transports',
+            'type' => 'tourTransport',
+            'tour_operator_id' => $operator->getKey(),
+        ]);
+
+        foreach ($tourTransports as $item) {
+            ReferenceTaxonomy::addTaxonomy([
+                'title' => ucfirst($item),
+                'type' => 'tourTransport',
+                'parent_id' => $tourTransportCategory->id,
+                'tour_operator_id' => $operator->getKey(),
+            ]);
+        }
+
         $tourStatuses = [
             'Опубликовано',
             'Не опубликовано',

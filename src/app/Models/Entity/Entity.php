@@ -20,6 +20,7 @@ use Illuminate\Database\Eloquent\Casts\AsArrayObject;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
@@ -93,10 +94,15 @@ class Entity extends Model
         'json_attributes' => AsArrayObject::class,
     ];
 
-    public function entityType(): BelongsTo
+    public function entityType(): MorphToMany // : BelongsTo
     {
-        return $this->belongsTo(ReferenceTaxonomy::class, 'taxonomy_id')
-            ->where('type', __FUNCTION__);
         // return $this->belongsTo(EntityType::class);
+        return $this->morphToMany(
+            ReferenceTaxonomy::class,
+            'taxonomable',
+            config('taxonomy.table_names.taxonomables', 'taxonomables'),
+            'taxonomable_id',
+            'taxonomy_id',
+        )->where('type', __FUNCTION__)->where('taxonomable_type', static::class);
     }
 }

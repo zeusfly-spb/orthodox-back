@@ -33,7 +33,6 @@ class EntitySeeder extends Seeder
         $entity = Entity::factory()->create([
             'title' => 'Гостиница "Волга"',
             'entity_type_id' => $dbEntityTypes[EntityTypes::ACCOMMODATION->value],
-            'taxonomy_id' => $children[EntityTypes::ACCOMMODATION->value],
             'email' => 'hotel-volga@example.com',
             'phone' => '+79991234567',
             'seats' => 100,
@@ -55,7 +54,6 @@ class EntitySeeder extends Seeder
         $entity2 = Entity::factory()->create([
             'title' => 'Ресторан "Русская кухня"',
             'entity_type_id' => $dbEntityTypes[EntityTypes::MEAL->value],
-            'taxonomy_id' => $children[EntityTypes::MEAL->value],
             'email' => 'ruskuhnya@example.com',
             'phone' => '+79997654321',
             'seats' => 50,
@@ -69,14 +67,13 @@ class EntitySeeder extends Seeder
             'email' => $entity2->email,
             'phone' => $entity2->phone,
         ]);
-        $entity->attachTaxonomies([
+        $entity2->attachTaxonomies([
             $children[EntityTypes::MEAL->value],
         ]);
 
         $entity3 = Entity::factory()->create([
             'title' => 'Музей истории',
             'entity_type_id' => $dbEntityTypes[EntityTypes::GUIDE->value],
-            'taxonomy_id' => $children[EntityTypes::GUIDE->value],
             'email' => 'museum-history@example.com',
             'phone' => '+79994567890',
             'seats' => 30,
@@ -90,7 +87,7 @@ class EntitySeeder extends Seeder
             'email' => $entity3->email,
             'phone' => $entity3->phone,
         ]);
-        $entity->attachTaxonomies([
+        $entity3->attachTaxonomies([
             $children[EntityTypes::GUIDE->value],
         ]);
 

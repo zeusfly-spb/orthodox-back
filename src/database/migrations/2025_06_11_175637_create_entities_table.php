@@ -23,10 +23,6 @@ return new class extends Migration {
                 ->nullable()
                 ->constrained()
                 ->nullOnDelete();
-            $table->foreignId('taxonomy_id')
-                ->nullable()
-                ->constrained(config('taxonomy.table_names.taxonomies'))
-                ->nullOnDelete();
             $table->uuid('uuid')->nullable();
             $table->string('title', 350);
             $table->string('type')->nullable();

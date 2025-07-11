@@ -17,7 +17,19 @@ class TourSeeder extends Seeder
     {
         $operator = TourOperator::query()->first();
 
-        Tour::factory()->create([
+        $tourType = \Aliziodev\LaravelTaxonomy\Facades\Taxonomy::findBySlug('tour-types', 'tourType');
+        $typeChildren = $tourType?->getChildren()->pluck('id')->toArray();
+
+        $tourTransport = \Aliziodev\LaravelTaxonomy\Facades\Taxonomy::findBySlug('tour-transports', 'tourTransport');
+        $transportChildren = $tourTransport?->getChildren()->pluck('id')->toArray();
+
+        $tourCategory = \Aliziodev\LaravelTaxonomy\Facades\Taxonomy::findBySlug('tour-categories', 'tourCategory');
+        $categoryChildren = $tourCategory?->getChildren()->pluck('id')->toArray();
+
+        $tourStatus = \Aliziodev\LaravelTaxonomy\Facades\Taxonomy::findBySlug('tour-statuses', 'tourStatus');
+        $statusChildren = $tourStatus?->getChildren()->pluck('id')->toArray();
+
+        $tour = Tour::factory()->create([
             'title' => 'Экскурсия по историческому центру',
             'route' => 'Исторический центр города',
             'description' => 'Увлекательная экскурсия по самым значимым местам исторического центра',
@@ -31,8 +43,14 @@ class TourSeeder extends Seeder
             'tour_status_id' => 1,
             'is_active' => true,
         ]);
+        $tour->attachTaxonomies([
+            fake()->randomElement($typeChildren),
+            fake()->randomElement($transportChildren),
+            fake()->randomElement($categoryChildren),
+            fake()->randomElement($statusChildren),
+        ]);
 
-        Tour::factory()->create([
+        $tour2 = Tour::factory()->create([
             'title' => 'Гастрономический тур',
             'route' => 'Лучшие рестораны города',
             'description' => 'Знакомство с местной кухней в лучших ресторанах',
@@ -45,6 +63,12 @@ class TourSeeder extends Seeder
             'tour_category_id' => 1,
             'tour_status_id' => 1,
             'is_active' => true,
+        ]);
+        $tour2->attachTaxonomies([
+            fake()->randomElement($typeChildren),
+            fake()->randomElement($transportChildren),
+            fake()->randomElement($categoryChildren),
+            fake()->randomElement($statusChildren),
         ]);
 
         Tour::factory(3)->create([
