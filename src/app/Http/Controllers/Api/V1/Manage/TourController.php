@@ -21,10 +21,10 @@ class TourController extends Controller
     {
         $collection = QueryBuilder::for(Tour::class)
             ->with([
-                'tourType:id,title,slug',
-                'tourTransport:id,title,slug',
-                'tourCategory:id,title,slug',
-                'tourStatus:id,title,slug',
+                'tourType:id,title,slug,type',
+                'tourTransport:id,title,slug,type',
+                'tourCategory:id,title,slug,type',
+                'tourStatus:id,title,slug,type',
                 'services',
                 'days.images',
                 'dates',
@@ -32,19 +32,20 @@ class TourController extends Controller
                 'bookings.customer',
                 'images',
                 'uploads',
-            ])->allowedFilters([
+            ])
+            ->allowedFilters([
                 AllowedFilter::exact('tourType.id'),
-                'tourType.title',
-                'tourType.slug',
+                AllowedFilter::partial('tourType.title'),
+                AllowedFilter::partial('tourType.slug'),
                 AllowedFilter::exact('tourTransport.id'),
-                'tourTransport.title',
-                'tourTransport.slug',
+                AllowedFilter::partial('tourTransport.title'),
+                AllowedFilter::partial('tourTransport.slug'),
                 AllowedFilter::exact('tourCategory.id'),
-                'tourCategory.title',
-                'tourCategory.slug',
+                AllowedFilter::partial('tourCategory.title'),
+                AllowedFilter::partial('tourCategory.slug'),
                 AllowedFilter::exact('tourStatus.id'),
-                'tourStatus.title',
-                'tourStatus.slug',
+                AllowedFilter::partial('tourStatus.title'),
+                AllowedFilter::partial('tourStatus.slug'),
                 'title',
                 'route',
                 'duration',
@@ -72,10 +73,10 @@ class TourController extends Controller
     public function show(string $id): TourResource
     {
         $item = Tour::with([
-            'tourType:id,title,slug',
-            'tourTransport:id,title,slug',
-            'tourCategory:id,title,slug',
-            'tourStatus:id,title,slug',
+            'tourType:id,title,slug,type',
+            'tourTransport:id,title,slug,type',
+            'tourCategory:id,title,slug,type',
+            'tourStatus:id,title,slug,type',
             'services',
             'days.images',
             'dates',

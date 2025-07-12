@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Models\Tour;
 
-use Aliziodev\LaravelTaxonomy\Traits\HasTaxonomy;
 use App\Models\Booking;
 use App\Models\Customer;
 use App\Models\Entity\Entity;
@@ -12,6 +11,7 @@ use App\Models\Scopes\BelongsToTourOperatorScope;
 use App\Models\TourOperator\TourOperator;
 use App\Traits\HasGallery;
 use App\Traits\HasJsonAttributes;
+use App\Traits\HasReferenceTaxonomy;
 use App\Traits\HasUploads;
 use App\Traits\HasUuid;
 use Illuminate\Database\Eloquent\Attributes\ScopedBy;
@@ -23,7 +23,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
-// #[ScopedBy([BelongsToTourOperatorScope::class])]
+#[ScopedBy([BelongsToTourOperatorScope::class])]
 class Tour extends Model
 {
     /** @use HasFactory<\Database\Factories\Tour\TourFactory> */
@@ -31,7 +31,7 @@ class Tour extends Model
 
     use HasGallery;
     use HasJsonAttributes;
-    use HasTaxonomy;
+    use HasReferenceTaxonomy;
     use HasUploads;
     use HasUuid;
 

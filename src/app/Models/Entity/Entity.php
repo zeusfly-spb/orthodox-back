@@ -4,14 +4,15 @@ declare(strict_types=1);
 
 namespace App\Models\Entity;
 
-use Aliziodev\LaravelTaxonomy\Traits\HasTaxonomy;
 use App\Models\Scopes\BelongsToTourOperatorScope;
+use App\Models\TourOperator\TourOperator;
 use App\Traits\HasBankAccounts;
 use App\Traits\HasGallery;
 use App\Traits\HasGeoArea;
 use App\Traits\HasGeoLocation;
 use App\Traits\HasJsonAttributes;
 use App\Traits\HasLegalRequisite;
+use App\Traits\HasReferenceTaxonomy;
 use App\Traits\HasUploads;
 use App\Traits\HasUuid;
 use Illuminate\Database\Eloquent\Attributes\ScopedBy;
@@ -50,7 +51,7 @@ class Entity extends Model
     use HasGeoLocation;
     use HasJsonAttributes;
     use HasLegalRequisite;
-    use HasTaxonomy;
+    use HasReferenceTaxonomy;
     use HasUploads;
     use HasUuid;
     use SoftDeletes;
@@ -92,6 +93,14 @@ class Entity extends Model
     protected $casts = [
         'json_attributes' => AsArrayObject::class,
     ];
+
+    /**
+     * Tour Operator
+     */
+    public function operator(): BelongsTo
+    {
+        return $this->belongsTo(TourOperator::class);
+    }
 
     public function entityType(): MorphToMany // : BelongsTo
     {
