@@ -12,6 +12,7 @@ use App\Http\Controllers\Api\V1\Manage\BookingController;
 use App\Http\Controllers\Api\V1\Manage\CounterPartyController;
 use App\Http\Controllers\Api\V1\Manage\CustomerController;
 use App\Http\Controllers\Api\V1\Manage\EntityController;
+use App\Http\Controllers\Api\V1\Manage\TaxonomyController;
 use App\Http\Controllers\Api\V1\Manage\TourController;
 use App\Http\Controllers\Api\V1\Manage\TourOperatorController;
 use App\Http\Controllers\Api\V1\Manage\UserController;
@@ -50,6 +51,7 @@ Route::group([
     Route::apiResource('/customers', CustomerController::class);
     Route::apiResource('/partners', CounterPartyController::class);
     Route::apiResource('/entities', EntityController::class);
+    Route::apiResource('/dictionaries', TaxonomyController::class);
 });
 
 Route::group([

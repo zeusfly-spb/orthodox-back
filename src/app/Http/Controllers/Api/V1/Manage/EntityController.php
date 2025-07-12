@@ -23,7 +23,7 @@ class EntityController extends Controller
     {
         $collection = QueryBuilder::for(Entity::class)
             ->with([
-                'entityType:id,title,slug,description,meta',
+                'taxonomies',
                 'legalRequisite',
                 'bankAccounts',
                 'geoLocation',
@@ -70,7 +70,7 @@ class EntityController extends Controller
     public function show(string $id): EntityResource
     {
         $item = Entity::query()->with([
-            'entityType:id,title,slug,description,meta',
+            'taxonomies',
             'legalRequisite',
             'bankAccounts',
             'geoLocation',

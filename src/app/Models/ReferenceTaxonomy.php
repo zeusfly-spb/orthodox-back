@@ -54,7 +54,7 @@ class ReferenceTaxonomy extends Taxonomy
      * @var list<string>
      */
     protected $hidden = [
-        'pivot',
+        // 'pivot',
     ];
 
     /**

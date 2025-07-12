@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Resources\Tour;
 
+use App\Http\Resources\TaxonomyResource;
 use App\Models\Tour\TourDate;
 use App\Models\Tour\TourDay;
 use App\Models\Tour\TourPoint;
@@ -70,14 +71,7 @@ class TourResource extends JsonResource
     {
         foreach ($this->whenLoaded('taxonomies') ?? [] as $item) {
             if (! empty($item['type'])) {
-                $formattedTaxonomies[$item['type']] = [
-                    'id' => $item['id'] ?? null,
-                    'title' => $item['title'] ?? null,
-                    'slug' => $item['slug'] ?? null,
-                    'description' => $item['description'] ?? null,
-                    'meta' => $item['meta'] ?? null,
-                    // 'type' => $item['type'],
-                ];
+                $formattedTaxonomies[$item['type']] = new TaxonomyResource($item);
             }
         }
 
