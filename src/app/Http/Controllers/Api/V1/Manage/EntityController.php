@@ -23,7 +23,7 @@ class EntityController extends Controller
     {
         $collection = QueryBuilder::for(Entity::class)
             ->with([
-                'entityType:id,title,slug',
+                'entityType:id,title,slug,description,meta',
                 'legalRequisite',
                 'bankAccounts',
                 'geoLocation',
@@ -34,8 +34,8 @@ class EntityController extends Controller
             )
             ->allowedFilters([
                 AllowedFilter::exact('entityType.id'),
-                'entityType.title',
-                'entityType.slug',
+                AllowedFilter::partial('entityType.title'),
+                AllowedFilter::partial('entityType.slug'),
                 'title',
                 'type',
                 'inn',
@@ -70,7 +70,7 @@ class EntityController extends Controller
     public function show(string $id): EntityResource
     {
         $item = Entity::query()->with([
-            'entityType:id,title,slug',
+            'entityType:id,title,slug,description,meta',
             'legalRequisite',
             'bankAccounts',
             'geoLocation',

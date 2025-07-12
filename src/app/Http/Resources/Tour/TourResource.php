@@ -76,7 +76,7 @@ class TourResource extends JsonResource
                     'slug' => $item['slug'] ?? null,
                     'description' => $item['description'] ?? null,
                     'meta' => $item['meta'] ?? null,
-                    'type' => $item['type'],
+                    // 'type' => $item['type'],
                 ];
             }
         }

@@ -70,10 +70,7 @@ class TourController extends Controller
     public function show(string $id): TourResource
     {
         $item = Tour::with([
-            'tourType:id,title,slug,type',
-            'tourTransport:id,title,slug,type',
-            'tourCategory:id,title,slug,type',
-            'tourStatus:id,title,slug,type',
+            'taxonomies',
             'services',
             'days.images',
             'dates',

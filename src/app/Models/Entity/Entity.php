@@ -105,6 +105,6 @@ class Entity extends Model
     public function entityType(): MorphToMany // : BelongsTo
     {
         // return $this->belongsTo(EntityType::class);
-        return $this->taxonomies()->where('type', __FUNCTION__);
+        return $this->taxonomiesByType(__FUNCTION__);
     }
 }
