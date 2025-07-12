@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace App\Http\Requests;
 
+use App\Models\ReferenceTaxonomy;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class TaxonomyStoreRequest extends FormRequest
 {
@@ -34,8 +36,7 @@ class TaxonomyStoreRequest extends FormRequest
                 'string',
                 'max:255',
                 Rule::unique('taxonomies', 'slug')
-                    ->where(fn (Builder $query) => $query->where('tour_operator_id', $this->user()->tourOperator->id))
-                    ->ignore($id),
+                    ->where(fn (Builder $query) => $query->where('tour_operator_id', $this->user()->tourOperator->id))->ignore($id),
             ],
             'type' => ['sometimes', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
@@ -61,9 +62,9 @@ class TaxonomyStoreRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'name.required' => 'Не указано имя',
-            'name.min' => 'Поле должно превышать 3 символа',
-            'name.max' => 'Поле не должно превышать 255 символов',
+            'title.required' => 'Не указано имя',
+            'title.min' => 'Поле должно превышать 3 символа',
+            'title.max' => 'Поле не должно превышать 255 символов',
             'type.required' => 'Не указан тип',
             'type.min' => 'Поле должно превышать 3 символа',
             'type.max' => 'Поле не должно превышать 255 символов',
@@ -76,5 +77,23 @@ class TaxonomyStoreRequest extends FormRequest
             'unique' => 'Поле должно быть уникально',
             'digits_between' => 'Поле должно содержать от :min до :max цифр.',
         ];
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    protected function prepareForValidation(): void
+    {
+        $id = $this->route('taxonomy');
+
+        if ($id) {
+            $found = ReferenceTaxonomy::query()
+                ->where('tour_operator_id', $this->user()->tourOperator->id)
+                ->find($id);
+
+            if (! $found) {
+                throw new NotFoundHttpException();
+            }
+        }
     }
 }
