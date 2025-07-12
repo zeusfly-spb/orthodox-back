@@ -63,9 +63,9 @@ class ReferenceTaxonomy extends Taxonomy
      */
     public static function addTaxonomyCategory(array $attributes): Taxonomy
     {
-        $attributes['type'] = TaxonomyType::Category->value;
-
         $attributes['name'] ??= $attributes['title'];
+
+        $attributes['type'] = TaxonomyType::Category->value;
 
         return parent::createOrUpdate($attributes);
     }
@@ -76,9 +76,9 @@ class ReferenceTaxonomy extends Taxonomy
      */
     public static function addTaxonomyTag(array $attributes): Taxonomy
     {
-        $attributes['type'] = TaxonomyType::Tag->value;
-
         $attributes['name'] ??= $attributes['title'];
+
+        $attributes['type'] = TaxonomyType::Tag->value;
 
         return parent::createOrUpdate($attributes);
     }
@@ -90,6 +90,8 @@ class ReferenceTaxonomy extends Taxonomy
     public static function addTaxonomy(array $attributes): Taxonomy
     {
         $attributes['name'] ??= $attributes['title'];
+
+        $attributes['type'] ??= TaxonomyType::Category->value;
 
         return parent::createOrUpdate($attributes);
     }

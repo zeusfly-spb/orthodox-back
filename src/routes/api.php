@@ -51,7 +51,11 @@ Route::group([
     Route::apiResource('/customers', CustomerController::class);
     Route::apiResource('/partners', CounterPartyController::class);
     Route::apiResource('/entities', EntityController::class);
-    Route::apiResource('/dictionaries', TaxonomyController::class);
+    Route::apiResource('/taxonomies', TaxonomyController::class);
+    Route::group(['prefix' => 'taxonomies'], static function (): void {
+        Route::match([SymfonyRequest::METHOD_PUT, SymfonyRequest::METHOD_PATCH], '/{taxonomy}/restore', [TaxonomyController::class, 'restore'])->name('taxonomies.restore');
+        Route::delete('/{taxonomy}/force', [TaxonomyController::class, 'delete'])->name('taxonomies.delete');
+    });
 });
 
 Route::group([
