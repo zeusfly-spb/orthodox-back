@@ -120,25 +120,25 @@ class Tour extends Model
     public function tourType(): MorphToMany // : BelongsTo
     {
         // return $this->belongsTo(TourType::class);
-        return $this->taxonomies()->where('type', __FUNCTION__);
+        return $this->taxonomiesByType(__FUNCTION__);
     }
 
     public function tourTransport(): MorphToMany // : BelongsTo
     {
         // return $this->belongsTo(TourTransport::class);
-        return $this->taxonomies()->where('type', __FUNCTION__);
+        return $this->taxonomiesByType(__FUNCTION__);
     }
 
     public function tourStatus(): MorphToMany // : BelongsTo
     {
         // return $this->belongsTo(TourStatus::class);
-        return $this->taxonomies()->where('type', __FUNCTION__);
+        return $this->taxonomiesByType(__FUNCTION__);
     }
 
     public function tourCategory(): MorphToMany // : BelongsTo
     {
         // return $this->belongsTo(TourCategory::class);
-        return $this->taxonomies()->where('type', __FUNCTION__);
+        return $this->taxonomiesByType(__FUNCTION__);
     }
 
     /**

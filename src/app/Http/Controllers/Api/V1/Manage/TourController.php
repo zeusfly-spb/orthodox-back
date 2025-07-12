@@ -21,10 +21,6 @@ class TourController extends Controller
     {
         $collection = QueryBuilder::for(Tour::class)
             ->with([
-                'tourType:id,title,slug,type',
-                'tourTransport:id,title,slug,type',
-                'tourCategory:id,title,slug,type',
-                'tourStatus:id,title,slug,type',
                 'services',
                 'days.images',
                 'dates',
@@ -32,6 +28,7 @@ class TourController extends Controller
                 'bookings.customer',
                 'images',
                 'uploads',
+                'taxonomies',
             ])
             ->allowedFilters([
                 AllowedFilter::exact('tourType.id'),

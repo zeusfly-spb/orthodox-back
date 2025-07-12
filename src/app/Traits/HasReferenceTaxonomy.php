@@ -7,7 +7,6 @@ namespace App\Traits;
 use Aliziodev\LaravelTaxonomy\Enums\TaxonomyType;
 use Aliziodev\LaravelTaxonomy\Traits\HasTaxonomy;
 use App\Models\ReferenceTaxonomy;
-use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 trait HasReferenceTaxonomy
@@ -18,7 +17,6 @@ trait HasReferenceTaxonomy
      * Get all taxonomies for this model.
      *
      * @param  string  $name  The name of the relationship (default: 'taxonomable')
-     * @return MorphToMany<\Aliziodev\LaravelTaxonomy\Models\Taxonomy, $this> The taxonomy relationship
      */
     public function taxonomies(string $name = 'taxonomable'): MorphToMany
     {
@@ -36,12 +34,11 @@ trait HasReferenceTaxonomy
      *
      * @param  string|TaxonomyType  $type  The taxonomy type
      * @param  string  $name  The name of the relationship (default: 'taxonomable')
-     * @return Collection<int, \Aliziodev\LaravelTaxonomy\Models\Taxonomy> Collection of taxonomies
      */
-    public function taxonomiesOfType(string|TaxonomyType $type, string $name = 'taxonomable'): Collection
+    public function taxonomiesByType(string|TaxonomyType $type, string $name = 'taxonomable'): MorphToMany
     {
         $typeValue = $type instanceof TaxonomyType ? $type->value : $type;
 
-        return $this->taxonomies($name)->where('type', $typeValue)->get();
+        return $this->taxonomies($name)->where('type', $typeValue);
     }
 }
