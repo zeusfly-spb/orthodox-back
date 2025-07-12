@@ -10,7 +10,6 @@ use Aliziodev\LaravelTaxonomy\Exceptions\MissingSlugException;
 use Aliziodev\LaravelTaxonomy\Models\Taxonomy;
 use App\Models\Scopes\BelongsToTourOperatorScope;
 use App\Models\TourOperator\TourOperator;
-use App\Traits\HasReferenceTaxonomy;
 use App\Traits\HasTourOperator;
 use Illuminate\Database\Eloquent\Attributes\ScopedBy;
 use Illuminate\Database\Eloquent\Casts\AsArrayObject;
@@ -19,7 +18,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 #[ScopedBy([BelongsToTourOperatorScope::class])]
 class ReferenceTaxonomy extends Taxonomy
 {
-    use HasReferenceTaxonomy;
     use HasTourOperator;
 
     /**
