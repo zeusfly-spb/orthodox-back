@@ -18,10 +18,8 @@ class TaxonomySeeder extends Seeder
     {
         $operator = TourOperator::query()->first();
 
-        // Сначала создаем все родительские категории
         $parentTaxonomies = $this->createParentTaxonomies($operator);
 
-        // Затем создаем все дочерние элементы
         $this->createChildrenTaxonomies($operator, $parentTaxonomies);
     }
 
@@ -30,11 +28,11 @@ class TaxonomySeeder extends Seeder
         $parentTaxonomies = [];
 
         $parentTypes = [
+            'ENTITY_TYPE',
             'TOUR_TYPE',
             'TOUR_CATEGORY',
             'TOUR_TRANSPORT',
             'TOUR_STATUS',
-            'ENTITY_TYPE',
         ];
 
         foreach ($parentTypes as $type) {
