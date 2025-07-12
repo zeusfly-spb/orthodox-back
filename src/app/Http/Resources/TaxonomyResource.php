@@ -40,13 +40,6 @@ class TaxonomyResource extends JsonResource
             'meta' => $this->resource->meta,
             'sort_order' => $this->resource->sort_order,
             // 'tour_operator_id' => $this->resource->tour_operator_id,
-
-            //            'nested' => [
-            //                'lft' => $this->resource->lft,
-            //                'rgt' => $this->resource->rgt,
-            //                'depth' => $this->resource->depth,
-            //            ],
-
             'parent' => $this->whenLoaded('parent', fn (): TaxonomyResource => new self($this->resource->parent)),
             'children' => $this->whenLoaded('children', fn () => self::collection($this->resource->children)),
         ];
