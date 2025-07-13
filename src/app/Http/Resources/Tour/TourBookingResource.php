@@ -30,7 +30,7 @@ class TourBookingResource extends JsonResource
             'id' => $this->resource->id,
             'status' => $this->resource->status,
             'description' => $this->resource->description,
-            'customer' => new CustomerResource($this->whenLoaded('customer')),
+            'customers' => CustomerResource::collection($this->whenLoaded('customers')),
             'tour' => new TourResource($this->whenLoaded('tour')),
             'created_at' => Carbon::parse($this->resource->created_at)->format('Y-m-d'),
         ];

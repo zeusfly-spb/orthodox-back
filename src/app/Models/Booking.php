@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Casts\AsArrayObject;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 #[ObservedBy([BookingObserver::class])]
 #[ScopedBy([BelongsToTourOperatorScope::class])]
@@ -33,7 +34,6 @@ class Booking extends Model
      */
     protected $fillable = [
         'tour_id',
-        'customer_id',
         'status',
         'description',
         'json_attributes',
@@ -54,8 +54,13 @@ class Booking extends Model
         return $this->belongsTo(Tour::class);
     }
 
-    public function customer(): BelongsTo
+    /**
+     * The customers that belong to the booking.
+     *
+     * @return BelongsToMany<Customer>
+     */
+    public function customers(): BelongsToMany
     {
-        return $this->belongsTo(Customer::class);
+        return $this->belongsToMany(Customer::class)->withTimestamps();
     }
 }

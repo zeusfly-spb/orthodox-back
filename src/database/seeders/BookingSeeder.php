@@ -21,14 +21,17 @@ class BookingSeeder extends Seeder
         $customers = Customer::query()->withoutGlobalScopes()->get();
 
         foreach ($tours as $tour) {
-            $selectedCustomers = $customers->random(rand(1, 3));
+            $bookingCount = rand(1, 5);
 
-            foreach ($selectedCustomers as $customer) {
-                Booking::query()->create([
+            for ($i = 0; $i < $bookingCount; $i++) {
+                $booking = Booking::query()->create([
                     'tour_id' => $tour->getKey(),
-                    'customer_id' => $customer->getKey(),
                     'status' => [BookingStatuses::PENDING_STATUS, BookingStatuses::CONFIRMED_STATUS][rand(0, 1)],
                 ]);
+
+                // Attach 1-3 random customers to each booking
+                $selectedCustomers = $customers->random(rand(1, 3));
+                $booking->customers()->attach($selectedCustomers);
             }
         }
     }

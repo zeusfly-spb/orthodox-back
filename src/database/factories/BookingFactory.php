@@ -31,4 +31,19 @@ class BookingFactory extends Factory
             'description' => $this->faker->optional()->sentence(),
         ];
     }
+
+    /**
+     * Configure the model factory.
+     */
+    public function configure(): self|Factory
+    {
+        $this->afterCreating(function (Booking $booking) {
+            $booking->customers()->attach(
+                Customer::query()->inRandomOrder()
+                    ->limit(rand(1, 3))
+                    ->pluck('id')
+                    ->toArray()
+            );
+        });
+    }
 }

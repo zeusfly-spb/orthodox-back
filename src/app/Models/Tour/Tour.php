@@ -16,6 +16,7 @@ use App\Traits\HasUploads;
 use App\Traits\HasUuid;
 use Illuminate\Database\Eloquent\Attributes\ScopedBy;
 use Illuminate\Database\Eloquent\Casts\AsArrayObject;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -105,17 +106,24 @@ class Tour extends Model
         return $this->hasMany(Booking::class);
     }
 
-    public function customers(): HasManyThrough
+    public function getCustomersAttribute(): EloquentCollection
     {
-        return $this->hasManyThrough(
-            Customer::class,
-            Booking::class,
-            'tour_id',
-            'id',
-            'id',
-            'customer_id',
-        );
+        return Customer::query()->whereHas('bookings', function ($query): void {
+            $query->where('tour_id', $this->getAttribute('id'));
+        })->get();
     }
+
+    //    public function customers(): HasManyThrough
+    //    {
+    //        return $this->hasManyThrough(
+    //            Customer::class,
+    //            Booking::class,
+    //            'tour_id',
+    //            'id',
+    //            'id',
+    //            'customer_id',
+    //        );
+    //    }
 
     public function tourType(): MorphToMany // : BelongsTo
     {

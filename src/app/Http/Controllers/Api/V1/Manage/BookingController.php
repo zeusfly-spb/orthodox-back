@@ -20,7 +20,7 @@ class BookingController extends Controller
     public function index(Request $request): PaginatedResourceWrapper
     {
         $collection = QueryBuilder::for(Booking::class)
-            ->with(['tour', 'customer'])
+            ->with(['tour', 'customers'])
             ->allowedSorts('id')
             ->defaultSort('-id')
             ->paginate($request->query('per_page', 15));
@@ -43,7 +43,7 @@ class BookingController extends Controller
      */
     public function show(string $id): TourBookingResource
     {
-        $item = Booking::query()->with(['tour', 'customer'])->findOrFail($id);
+        $item = Booking::query()->with(['tour', 'customers'])->findOrFail($id);
 
         return new TourBookingResource($item);
     }
@@ -53,7 +53,7 @@ class BookingController extends Controller
      */
     public function update(TourBookingStoreRequest $request, string $id): TourBookingResource
     {
-        $item = Booking::query()->with(['tour', 'customer'])->findOrFail($id);
+        $item = Booking::query()->with(['tour', 'customers'])->findOrFail($id);
 
         $item->update($request->validated());
 

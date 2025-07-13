@@ -20,18 +20,12 @@ return new class extends Migration {
                 ->index()
                 ->constrained()
                 ->cascadeOnDelete();
-            $table->foreignIdFor(Customer::class)
-                ->index()
-                ->constrained()
-                ->cascadeOnDelete();
             $table->string('status')->default(BookingStatuses::PENDING_STATUS);
             $table->text('description')->nullable();
             $table->jsonb('json_attributes')->nullable();
             $table->nullableMorphs('ownerable');
             $table->timestamps();
             $table->softDeletes();
-
-            $table->index(['tour_id', 'customer_id']);
         });
     }
 

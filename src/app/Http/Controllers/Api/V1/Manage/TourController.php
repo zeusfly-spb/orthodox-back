@@ -26,7 +26,7 @@ class TourController extends Controller
                 'days.images',
                 'dates',
                 'points.entity',
-                'bookings.customer',
+                'bookings.customers',
                 'images',
                 'uploads',
             ])
@@ -75,7 +75,7 @@ class TourController extends Controller
             'days.images',
             'dates',
             'points.entity',
-            'bookings.customer',
+            'bookings.customers',
             'images',
             'uploads',
         ])->findOrFail($id);
