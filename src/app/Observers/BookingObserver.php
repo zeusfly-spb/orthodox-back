@@ -6,6 +6,7 @@ namespace App\Observers;
 
 use App\Models\Booking;
 use App\Models\Tour\Tour;
+use DB;
 
 class BookingObserver
 {
@@ -14,11 +15,14 @@ class BookingObserver
      */
     public function created(Booking $booking): void
     {
-        $tour = Tour::query()->with(['bookings.customers'])->find($booking->getAttribute('tour_id'));
+        $tour = Tour::query()->find($booking->getAttribute('tour_id'));
 
-        $totalCustomers = $tour->bookings->flatMap->customers->count();
+        $tourCustomersCount = DB::table('booking_customer')
+            ->join('bookings', 'booking_customer.booking_id', '=', 'bookings.id')
+            ->where('bookings.tour_id', $booking->getAttribute('tour_id'))
+            ->count();
 
-        if ($totalCustomers >= $tour->getAttribute('seats')) {
+        if ($tourCustomersCount >= $tour->getAttribute('seats')) {
             $tour->update(['is_active' => false]);
         }
     }
