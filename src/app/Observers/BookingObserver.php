@@ -16,7 +16,7 @@ class BookingObserver
     {
         $tour = Tour::query()->find($booking->getAttribute('tour_id'));
 
-        if ($tour->bookings()->count() >= $tour->getAttribute('seats')) {
+        if ($tour->customers()->count() >= $tour->getAttribute('seats')) {
             $tour->update(['is_active' => false]);
         }
     }

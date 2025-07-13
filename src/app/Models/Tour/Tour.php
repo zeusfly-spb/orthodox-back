@@ -113,17 +113,17 @@ class Tour extends Model
         })->get();
     }
 
-    //    public function customers(): HasManyThrough
-    //    {
-    //        return $this->hasManyThrough(
-    //            Customer::class,
-    //            Booking::class,
-    //            'tour_id',
-    //            'id',
-    //            'id',
-    //            'customer_id',
-    //        );
-    //    }
+    public function customers(): HasManyThrough
+    {
+        return $this->hasManyThrough(
+            Customer::class,
+            Booking::class,
+            'tour_id',
+            'id',
+            'id',
+            'id',
+        )->distinct();
+    }
 
     public function tourType(): MorphToMany // : BelongsTo
     {
