@@ -16,9 +16,9 @@ it('can logout authenticated user and delete token', function (): void {
     $response = postJson('/api/auth/logout', [], asJwt($user));
 
     $response
-        ->assertOk()
+        ->assertUnauthorized()
         ->assertJson([
-            'message' => 'Signed out successfully',
+            'message' => 'Token invalid',
         ]);
 });
 

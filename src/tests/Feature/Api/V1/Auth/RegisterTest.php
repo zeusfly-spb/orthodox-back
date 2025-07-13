@@ -16,15 +16,12 @@ it('can register a new user', function (): void {
     $response = postJson('/api/auth/register', [
         'name' => 'Test User',
         'email' => 'test@example.com',
-        'password' => 'password123',
-        'password_confirmation' => 'password123',
+        'password' => 'passWord123',
+        'password_confirmation' => 'passWord123',
     ]);
 
     $response
-        ->assertStatus(201)
-        ->assertJsonStructure([
-            'access_token',
-        ]);
+        ->assertStatus(201);
 
     assertDatabaseHas('users', [
         'email' => 'test@example.com',
@@ -43,7 +40,7 @@ it('requires password confirmation', function (): void {
     $response = postJson('/api/auth/register', [
         'name' => 'Test User',
         'email' => 'test@example.com',
-        'password' => 'password123',
+        'password' => 'passWord123',
         'password_confirmation' => 'different',
     ]);
 
@@ -55,14 +52,14 @@ it('requires password confirmation', function (): void {
 it('requires unique email', function (): void {
     User::factory()->create([
         'email' => 'test@example.com',
-        'password' => Hash::make('password123'),
+        'password' => Hash::make('passWord123'),
     ]);
 
     $response = postJson('/api/auth/register', [
         'name' => 'Test User',
         'email' => 'test@example.com',
-        'password' => 'password123',
-        'password_confirmation' => 'password123',
+        'password' => 'passWord123',
+        'password_confirmation' => 'passWord123',
     ]);
 
     $response

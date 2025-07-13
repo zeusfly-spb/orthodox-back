@@ -39,7 +39,7 @@ it('fails with invalid credentials', function (): void {
     $response
         ->assertStatus(401)
         ->assertJson([
-            'message' => 'SignIn failed',
+            'message' => 'Wrong credentials',
         ]);
 });
 
