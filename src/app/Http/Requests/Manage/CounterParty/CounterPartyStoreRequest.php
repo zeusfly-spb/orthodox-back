@@ -24,7 +24,7 @@ class CounterPartyStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['nullable', 'string', 'min:3', 'max:255'],
+            'name' => ['required', 'string', 'min:3', 'max:255'],
             'email' => ['nullable', 'email', 'max:100'],
             'phone' => ['nullable', 'string', 'max:100'],
             'description' => ['nullable', 'string', 'max:1500'],
