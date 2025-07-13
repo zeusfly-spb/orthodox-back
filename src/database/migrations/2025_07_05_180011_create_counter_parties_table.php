@@ -17,7 +17,7 @@ return new class extends Migration {
                 ->nullable()
                 ->index()
                 ->constrained()
-                ->nullOnDelete();
+                ->cascadeOnDelete();
             $table->uuid('uuid')->nullable();
             $table->string('name', 350);
             $table->string('type')->nullable();
