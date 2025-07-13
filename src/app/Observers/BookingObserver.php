@@ -14,9 +14,11 @@ class BookingObserver
      */
     public function created(Booking $booking): void
     {
-        $tour = Tour::query()->find($booking->getAttribute('tour_id'));
+        $tour = Tour::query()->with(['bookings.customers'])->find($booking->getAttribute('tour_id'));
 
-        if ($tour->customers()->count() >= $tour->getAttribute('seats')) {
+        $totalCustomers = $tour->bookings->flatMap->customers->count();
+
+        if ($totalCustomers >= $tour->getAttribute('seats')) {
             $tour->update(['is_active' => false]);
         }
     }

@@ -122,7 +122,7 @@ class Tour extends Model
             'id',
             'id',
             'id',
-        )->distinct();
+        );
     }
 
     public function tourType(): MorphToMany // : BelongsTo
