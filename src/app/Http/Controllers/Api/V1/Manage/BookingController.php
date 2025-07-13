@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Api\V1\Manage;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Manage\Booking\TourBookingStoreRequest;
 use App\Http\Resources\PaginatedResourceWrapper;
 use App\Http\Resources\Tour\TourBookingResource;
 use App\Models\Booking;
@@ -30,9 +31,11 @@ class BookingController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request): void
+    public function store(TourBookingStoreRequest $request): TourBookingResource
     {
-        //
+        $item = Booking::query()->create($request->validated());
+
+        return new TourBookingResource($item);
     }
 
     /**
@@ -48,9 +51,13 @@ class BookingController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id): void
+    public function update(TourBookingStoreRequest $request, string $id): TourBookingResource
     {
-        //
+        $item = Booking::query()->with(['tour', 'customer'])->findOrFail($id);
+
+        $item->update($request->validated());
+
+        return new TourBookingResource($item);
     }
 
     /**
