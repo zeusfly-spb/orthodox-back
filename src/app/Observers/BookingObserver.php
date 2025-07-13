@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Observers;
 
 use App\Models\Booking;
+use App\Models\Tour\Tour;
 
 class BookingObserver
 {
@@ -13,7 +14,11 @@ class BookingObserver
      */
     public function created(Booking $booking): void
     {
-        //
+        $tour = Tour::query()->find($booking->getAttribute('tour_id'));
+
+        if ($tour->bookings()->count() >= $tour->getAttribute('seats')) {
+            $tour->update(['is_active' => false]);
+        }
     }
 
     /**
