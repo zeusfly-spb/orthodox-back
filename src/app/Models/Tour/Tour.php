@@ -23,6 +23,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
+use Illuminate\Support\Facades\DB;
 
 #[ScopedBy([BelongsToTourOperatorScope::class])]
 class Tour extends Model
@@ -123,6 +124,14 @@ class Tour extends Model
             'id',
             'id',
         );
+    }
+
+    public function totalCustomersCount(): int
+    {
+        return DB::table('booking_customer')
+            ->join('bookings', 'booking_customer.booking_id', '=', 'bookings.id')
+            ->where('bookings.tour_id', $this->getAttribute('id'))
+            ->count();
     }
 
     public function tourType(): MorphToMany // : BelongsTo
