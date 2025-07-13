@@ -22,8 +22,8 @@ class CounterPartySeeder extends Seeder
             for ($i = 1; $i <= 30; $i++) {
                 $counterParty = CounterParty::factory()->create([
                     'name' => 'Контр-Агент '.mb_str_pad("$counter", 3, '0', STR_PAD_LEFT),
-                    'email' => 'email@example.com',
-                    'phone' => '+79991234567',
+                    'email' => fake()->email(),
+                    'phone' => fake()->phoneNumber(),
                     'is_active' => true,
                     'tour_operator_id' => $item->getKey(),
                 ]);
