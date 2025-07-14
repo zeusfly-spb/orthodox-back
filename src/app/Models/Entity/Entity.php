@@ -64,6 +64,7 @@ class Entity extends Model
     protected $fillable = [
         'title',
         'type',
+        'avatar',
         'email',
         'phone',
         'description',

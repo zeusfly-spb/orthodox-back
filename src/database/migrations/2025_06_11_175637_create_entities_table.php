@@ -26,6 +26,7 @@ return new class extends Migration {
             $table->uuid('uuid')->nullable();
             $table->string('title', 350);
             $table->string('type')->nullable();
+            $table->string('avatar')->nullable();
             $table->string('email')->nullable();
             $table->string('phone')->nullable();
             $table->text('description')->nullable();

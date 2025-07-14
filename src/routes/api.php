@@ -47,7 +47,7 @@ Route::group([
     'prefix' => 'manage',
     'middleware' => ['jwt', 'throttle:60,1', 'tour_operator'],
 ], static function (): void {
-    Route::apiResource('/', TourOperatorIndexController::class);
+    Route::apiResource('/operator', TourOperatorIndexController::class);
     Route::apiResource('/tours', TourController::class);
     Route::apiResource('/bookings', BookingController::class);
     Route::apiResource('/customers', CustomerController::class);

@@ -61,6 +61,7 @@ class TourOperator extends Model
     public $fillable = [
         'name',
         'type',
+        'avatar',
         'diocese',
         'country',
         'region',
