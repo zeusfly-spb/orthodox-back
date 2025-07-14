@@ -11,17 +11,18 @@ use App\Models\TourOperator\TourOperator;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class TourOperatorManagerController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index(Request $request): UserResource
+    public function index(Request $request): AnonymousResourceCollection
     {
         $item = TourOperator::with(['managers.roles'])->firstOrFail();
 
-        return new UserResource($item->managers);
+        return UserResource::collection($item->managers);
     }
 
     /**
@@ -37,7 +38,7 @@ class TourOperatorManagerController extends Controller
      */
     public function show(string $id): UserResource
     {
-        $item = TourOperator::with(['managers'])->firstOrFail();
+        $item = TourOperator::with(['managers.roles'])->firstOrFail();
 
         $manager = $item->managers->filter(fn ($manager): bool => $manager->id === (int) $id);
 
@@ -49,7 +50,7 @@ class TourOperatorManagerController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request): TourOperatorResource
+    public function update(Request $request): void
     {
         //        $item = TourOperator::with(['managers'])->firstOrFail();
         //
