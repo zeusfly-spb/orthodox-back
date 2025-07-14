@@ -29,8 +29,8 @@ class BookingSeeder extends Seeder
                     'status' => [BookingStatuses::PENDING_STATUS, BookingStatuses::CONFIRMED_STATUS][rand(0, 1)],
                 ]);
 
-                // Attach 1-3 random customers to each booking
-                $selectedCustomers = $customers->random(rand(1, 3));
+                // Attach 1-2 random customers to each booking
+                $selectedCustomers = $customers->random(rand(1, 2));
                 $booking->customers()->attach($selectedCustomers);
             }
         }
