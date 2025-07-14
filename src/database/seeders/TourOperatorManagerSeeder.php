@@ -21,12 +21,12 @@ class TourOperatorManagerSeeder extends Seeder
         $tourOperator->managers()->attach([$manager->getKey()]);
 
         /** @var TourOperator[] $operators */
-        $operators = TourOperator::query()->offset(2)->get();
-        $users = User::query()->limit(5)->get();
+        $operators = TourOperator::query()->get();
+        $users = User::query()->offset(3)->limit(5)->get();
 
         foreach ($operators as $operator) {
             $operator->managers()->attach(
-                $users->random(rand(1, 5))->pluck('id')
+                $users->random(rand(2, 5))->pluck('id')
             );
         }
     }

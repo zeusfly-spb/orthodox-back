@@ -14,8 +14,9 @@ use App\Http\Controllers\Api\V1\Manage\CustomerController;
 use App\Http\Controllers\Api\V1\Manage\EntityController;
 use App\Http\Controllers\Api\V1\Manage\TaxonomyController;
 use App\Http\Controllers\Api\V1\Manage\TourController;
-use App\Http\Controllers\Api\V1\Manage\TourOperatorController;
+use App\Http\Controllers\Api\V1\Manage\TourOperatorIndexController;
 use App\Http\Controllers\Api\V1\Manage\UserController;
+use App\Http\Controllers\Api\V1\System\TourOperatorController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Spatie\Permission\Middleware\RoleMiddleware;
@@ -46,6 +47,7 @@ Route::group([
     'prefix' => 'manage',
     'middleware' => ['jwt', 'throttle:60,1', 'tour_operator'],
 ], static function (): void {
+    Route::apiResource('/', TourOperatorIndexController::class);
     Route::apiResource('/tours', TourController::class);
     Route::apiResource('/bookings', BookingController::class);
     Route::apiResource('/customers', CustomerController::class);
