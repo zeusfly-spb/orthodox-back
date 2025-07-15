@@ -43,14 +43,17 @@ class SignUpController extends Controller
                 }
             }
 
+            // Creating user
             $user = CreateUserAction::fromArray($request->validated(), $userRole);
 
+            // Attaching to Tour Operator
+            if (! empty($tourOperator)) {
+                $tourOperator->managers()->attach([$user->getKey()]);
+            }
+
+            // Creating token
             if ($token = JWTAuth::fromUser($user)) {
                 $mergedRequest = $request->merge(['token' => $token]);
-
-                if (! empty($tourOperator)) {
-                    $tourOperator->managers()->attach([$user->getKey()]);
-                }
 
                 $user->notify(new SendUserWelcomeNotification());
 
