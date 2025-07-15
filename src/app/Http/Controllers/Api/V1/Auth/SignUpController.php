@@ -9,9 +9,11 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\SignUpRequest;
 use App\Http\Resources\Token\AccessTokenResource;
 use App\Http\Resources\User\UserResource;
+use App\Models\TourOperator\TourOperator;
 use App\Notifications\Auth\SendUserWelcomeNotification;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpFoundation\Response;
 use Tymon\JWTAuth\Facades\JWTAuth;
 
@@ -22,21 +24,34 @@ class SignUpController extends Controller
      */
     public function __invoke(SignUpRequest $request): JsonResponse
     {
-        $user = CreateUserAction::fromArray($request->validated());
+        return DB::transaction(function () use ($request) {
+            if ($request->filled('tour_operator_id')) {
+                $tourOperator = TourOperator::query()
+                    ->withoutGlobalScopes()
+                    ->where('is_active', '=', true)
+                    ->findOrFail($request->input('tour_operator_id'));
+            }
 
-        if ($token = JWTAuth::fromUser($user)) {
-            $mergedRequest = $request->merge(['token' => $token]);
+            $user = CreateUserAction::fromArray($request->validated());
 
-            $user->notify(new SendUserWelcomeNotification());
+            if ($token = JWTAuth::fromUser($user)) {
+                $mergedRequest = $request->merge(['token' => $token]);
 
-            return response()->json(['message' => 'Success'], Response::HTTP_CREATED);
+                if (! empty($tourOperator)) {
+                    $tourOperator->managers()->attach([$user->getKey()]);
+                }
 
-            //            return response()->json([
-            //                ...(new AccessTokenResource($mergedRequest))->resolve(),
-            //                'user' => (new UserResource($user)),
-            //            ], Response::HTTP_CREATED);
-        }
+                $user->notify(new SendUserWelcomeNotification());
 
-        return response()->json(['message' => 'SignUp failed'], Response::HTTP_UNAUTHORIZED);
+                return response()->json(['message' => 'Success'], Response::HTTP_CREATED);
+
+                //            return response()->json([
+                //                ...(new AccessTokenResource($mergedRequest))->resolve(),
+                //                'user' => (new UserResource($user)),
+                //            ], Response::HTTP_CREATED);
+            }
+
+            abort(Response::HTTP_UNAUTHORIZED, 'SignUp failed');
+        });
     }
 }

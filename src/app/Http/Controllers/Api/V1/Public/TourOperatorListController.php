@@ -16,7 +16,9 @@ class TourOperatorListController extends Controller
      */
     public function __invoke(Request $request): JsonResponse
     {
-        $operators = TourOperator::query()->withoutGlobalScopes()->get()->pluck('name', 'id')->toArray();
+        $operators = TourOperator::query()->withoutGlobalScopes()
+            ->where('is_active', '=', true)
+            ->get()->pluck('name', 'id')->toArray();
 
         return response()->json(['data' => $operators]);
     }
