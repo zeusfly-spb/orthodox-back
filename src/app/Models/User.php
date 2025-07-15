@@ -8,7 +8,7 @@ use App\Contracts\JwtTokenAuthenticatable;
 use App\Models\TourOperator\TourOperator;
 use App\Models\TourOperator\TourOperatorManager;
 use App\Notifications\Auth\EmailVerificationNotification;
-use App\Notifications\Auth\SendResetPasswordNotification;
+use App\Notifications\Auth\ResetPasswordNotification;
 use App\Traits\HasJsonAttributes;
 use App\Traits\HasUuid;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
@@ -126,7 +126,7 @@ class User extends Authenticatable implements JWTSubject, JwtTokenAuthenticatabl
      */
     public function sendPasswordResetNotification($token): void
     {
-        $this->notify(new SendResetPasswordNotification($token));
+        $this->notify(new ResetPasswordNotification($token));
     }
 
     /**

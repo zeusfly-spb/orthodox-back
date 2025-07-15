@@ -8,7 +8,7 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
-class SendUserWelcomeNotification extends Notification
+class UserWelcomeNotification extends Notification
 {
     use Queueable;
 

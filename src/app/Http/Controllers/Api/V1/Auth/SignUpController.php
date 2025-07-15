@@ -11,7 +11,7 @@ use App\Http\Requests\Auth\SignUpRequest;
 use App\Http\Resources\Token\AccessTokenResource;
 use App\Http\Resources\User\UserResource;
 use App\Models\TourOperator\TourOperator;
-use App\Notifications\Auth\SendUserWelcomeNotification;
+use App\Notifications\Auth\UserWelcomeNotification;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -55,7 +55,7 @@ class SignUpController extends Controller
             if ($token = JWTAuth::fromUser($user)) {
                 $mergedRequest = $request->merge(['token' => $token]);
 
-                $user->notify(new SendUserWelcomeNotification());
+                $user->notify(new UserWelcomeNotification());
 
                 return response()->json(['message' => 'Success'], Response::HTTP_CREATED);
 
