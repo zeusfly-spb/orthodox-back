@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Api\V1\Auth;
 
 use App\Actions\User\CreateUserAction;
+use App\Enums\Roles;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\SignUpRequest;
 use App\Http\Resources\Token\AccessTokenResource;
@@ -32,7 +33,17 @@ class SignUpController extends Controller
                     ->findOrFail($request->input('tour_operator_id'));
             }
 
-            $user = CreateUserAction::fromArray($request->validated());
+            $userRole = Roles::USER->value;
+
+            if (! empty($tourOperator)) {
+                if ($tourOperator->getAttribute('email') === $request->input('email')) {
+                    $userRole = Roles::TOUR_ADMIN->value;
+                } else {
+                    $userRole = Roles::TOUR_MANAGER->value;
+                }
+            }
+
+            $user = CreateUserAction::fromArray($request->validated(), $userRole);
 
             if ($token = JWTAuth::fromUser($user)) {
                 $mergedRequest = $request->merge(['token' => $token]);
