@@ -17,13 +17,15 @@ use App\Http\Controllers\Api\V1\Manage\TourController;
 use App\Http\Controllers\Api\V1\Manage\TourOperatorIndexController;
 use App\Http\Controllers\Api\V1\Manage\TourOperatorManagerController;
 use App\Http\Controllers\Api\V1\Manage\UserController;
+use App\Http\Controllers\Api\V1\Public\TourOperatorListController;
 use App\Http\Controllers\Api\V1\System\TourOperatorController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Spatie\Permission\Middleware\RoleMiddleware;
 use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
 
-Route::get('/', static fn () => ['data' => 'Welcome'])->name('api.home');
+Route::get('/', static fn () => ['data' => 'Pong'])->name('api.home');
+Route::get('/operators', TourOperatorListController::class)->name('api.tour-operators.list');
 
 Route::group(['prefix' => 'auth', 'throttle:10,1'], static function (): void {
     Route::group(['middleware' => ['guest:api']], static function (): void {
