@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Enums\Roles;
+use App\Http\Controllers\Api\V1\Auth\EmailVerificationController;
 use App\Http\Controllers\Api\V1\Auth\NewPasswordController;
 use App\Http\Controllers\Api\V1\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Api\V1\Auth\SignInController;
@@ -26,6 +27,16 @@ use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
 
 Route::get('/', static fn () => ['data' => 'Pong'])->name('api.home');
 Route::get('/operators', TourOperatorListController::class)->name('api.tour-operators.list');
+
+Route::group(['prefix' => 'email', 'throttle:6,1'], static function (): void {
+    Route::get('/verify/{id}/{hash}', [EmailVerificationController::class, 'verify'])
+        ->middleware(['signed'])
+        ->name('verification.verify');
+
+    Route::post('/resend', [EmailVerificationController::class, 'resend'])
+        ->middleware('jwt')
+        ->name('verification.resend');
+});
 
 Route::group(['prefix' => 'auth', 'throttle:10,1'], static function (): void {
     Route::group(['middleware' => ['guest:api']], static function (): void {

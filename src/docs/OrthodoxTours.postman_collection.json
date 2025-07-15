@@ -54,6 +54,101 @@
 					]
 				},
 				{
+					"name": "Tour Operators",
+					"item": [
+						{
+							"name": "Get Operators",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/manage/operators",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"manage",
+										"operators"
+									],
+									"query": [
+										{
+											"key": "sort",
+											"value": "id",
+											"disabled": true
+										}
+									]
+								},
+								"description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+							},
+							"response": []
+						},
+						{
+							"name": "Get Operator by ID",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/manage/operators/{{id}}",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"manage",
+										"operators",
+										"{{id}}"
+									]
+								},
+								"description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+							},
+							"response": []
+						}
+					]
+				},
+				{
 					"name": "Tours",
 					"item": [
 						{
@@ -831,55 +926,9 @@
 								"description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
 							},
 							"response": []
-						}
-					]
-				},
-				{
-					"name": "Tour Operators",
-					"item": [
-						{
-							"name": "Get Operators",
-							"event": [
-								{
-									"listen": "test",
-									"script": {
-										"exec": [
-											""
-										],
-										"type": "text/javascript",
-										"packages": {}
-									}
-								},
-								{
-									"listen": "prerequest",
-									"script": {
-										"exec": [
-											""
-										],
-										"type": "text/javascript",
-										"packages": {}
-									}
-								}
-							],
-							"request": {
-								"method": "GET",
-								"header": [],
-								"url": {
-									"raw": "{{base_url}}/manage/operators",
-									"host": [
-										"{{base_url}}"
-									],
-									"path": [
-										"manage",
-										"operators"
-									]
-								},
-								"description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
-							},
-							"response": []
 						},
 						{
-							"name": "Get Operator by ID",
+							"name": "Get Booking by ID",
 							"event": [
 								{
 									"listen": "test",
@@ -906,13 +955,13 @@
 								"method": "GET",
 								"header": [],
 								"url": {
-									"raw": "{{base_url}}/manage/operators/{{id}}",
+									"raw": "{{base_url}}/manage/bookings/{{id}}",
 									"host": [
 										"{{base_url}}"
 									],
 									"path": [
 										"manage",
-										"operators",
+										"bookings",
 										"{{id}}"
 									]
 								},
@@ -1347,6 +1396,68 @@
 							"response": []
 						}
 					]
+				},
+				{
+					"name": "Operator LK",
+					"item": [
+						{
+							"name": "Index",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/manage/operator",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"manage",
+										"operator"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Managers",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/manage/operator/managers",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"manage",
+										"operator",
+										"managers"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Manager by ID",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/manage/operator/managers/3",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"manage",
+										"operator",
+										"managers",
+										"3"
+									]
+								}
+							},
+							"response": []
+						}
+					]
 				}
 			]
 		},
@@ -1432,7 +1543,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"name\": \"Slavmin\",\r\n\t\"email\": \"slavmin@gmail.com\",\r\n\t\"password\": \"12345678\",\r\n    \"password_confirmation\": \"12345678\"\r\n}",
+							"raw": "{\r\n    \"name\": \"Slavmin\",\r\n\t\"email\": \"slavmin@gmail.com\",\r\n\t\"password\": \"passWord236\",\r\n    \"password_confirmation\": \"passWord236\",\r\n    \"tour_operator_id\": \"15\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1665,6 +1776,58 @@
 					"response": []
 				}
 			]
+		},
+		{
+			"name": "Public",
+			"item": [
+				{
+					"name": "Get Operators List",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/operators",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"operators"
+							],
+							"query": [
+								{
+									"key": "sort",
+									"value": "id",
+									"disabled": true
+								}
+							]
+						},
+						"description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+					},
+					"response": []
+				}
+			]
 		}
 	],
 	"auth": {
@@ -1709,7 +1872,8 @@
 		{
 			"key": "auth-token",
 			"value": "",
-			"type": "string"
+			"type": "string",
+			"disabled": true
 		}
 	]
 }

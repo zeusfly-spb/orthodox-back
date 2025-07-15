@@ -4,13 +4,14 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use App\Contracts\JwtTokenAuthenticatable;
 use App\Models\TourOperator\TourOperator;
 use App\Models\TourOperator\TourOperatorManager;
+use App\Notifications\Auth\EmailVerificationNotification;
 use App\Notifications\Auth\SendResetPasswordNotification;
 use App\Traits\HasJsonAttributes;
 use App\Traits\HasUuid;
+// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Casts\AsArrayObject;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -113,6 +114,14 @@ class User extends Authenticatable implements JWTSubject, JwtTokenAuthenticatabl
     }
 
     /**
+     * Return a jwt authenticatable type
+     */
+    public function getJwtType(): string
+    {
+        return Str::lower(class_basename($this));
+    }
+
+    /**
      * Custom reset password notification method
      */
     public function sendPasswordResetNotification($token): void
@@ -120,9 +129,12 @@ class User extends Authenticatable implements JWTSubject, JwtTokenAuthenticatabl
         $this->notify(new SendResetPasswordNotification($token));
     }
 
-    public function getJwtType(): string
+    /**
+     * Custom send email verification method
+     */
+    public function sendEmailVerificationNotification(): void
     {
-        return Str::lower(class_basename($this));
+        $this->notify(new EmailVerificationNotification());
     }
 
     /**

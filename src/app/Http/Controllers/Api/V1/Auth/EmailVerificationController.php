@@ -1,0 +1,49 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Controllers\Api\V1\Auth;
+
+use App\Http\Controllers\Controller;
+use App\Models\User;
+use Illuminate\Auth\Events\Verified;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+class EmailVerificationController extends Controller
+{
+    public function verify(Request $request, $id, $hash): JsonResponse
+    {
+        if (! $request->hasValidSignature()) {
+            abort(Response::HTTP_FORBIDDEN, 'Invalid or expired signature');
+        }
+
+        $user = User::query()->findOrFail($id);
+
+        if (! hash_equals((string) $hash, sha1($user->getEmailForVerification()))) {
+            abort(Response::HTTP_FORBIDDEN, 'Неверная ссылка верификации');
+        }
+
+        if ($user->hasVerifiedEmail()) {
+            abort(Response::HTTP_UNPROCESSABLE_ENTITY, 'Email уже верифицирован');
+        }
+
+        if ($user->markEmailAsVerified()) {
+            event(new Verified($user));
+        }
+
+        return new JsonResponse(['message' => 'Email успешно верифицирован']);
+    }
+
+    public function resend(Request $request): JsonResponse
+    {
+        if ($request->user()->hasVerifiedEmail()) {
+            abort(Response::HTTP_UNPROCESSABLE_ENTITY, 'Email уже верифицирован');
+        }
+
+        $request->user()->sendEmailVerificationNotification();
+
+        return new JsonResponse(['message' => 'Ссылка для верификации отправлена']);
+    }
+}
