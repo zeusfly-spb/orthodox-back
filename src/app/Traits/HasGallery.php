@@ -89,8 +89,8 @@ trait HasGallery
     public function deleteImage(Image $image): bool
     {
         // Удаляем основное изображение и миниатюру
-        Storage::disk($image->disk)->delete($image->path);
-        Storage::disk($image->disk)->delete($image->getThumbnailPath());
+        Storage::disk($image->getAttribute('disk'))->delete($image->getAttribute('path'));
+        Storage::disk($image->getAttribute('disk'))->delete($image->getThumbnailPath());
 
         return $image->delete();
     }

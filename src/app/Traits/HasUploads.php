@@ -68,7 +68,7 @@ trait HasUploads
 
     public function deleteUpload(Upload $upload): bool
     {
-        Storage::disk($upload->disk)->delete($upload->path);
+        Storage::disk($upload->getAttribute('disk'))->delete($upload->getAttribute('path'));
 
         return $upload->delete();
     }
