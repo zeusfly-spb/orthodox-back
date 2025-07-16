@@ -7,8 +7,10 @@ namespace App\Models;
 use App\Models\Scopes\BelongsToTourOperatorScope;
 use App\Models\TourOperator\TourOperator;
 use App\Traits\HasBankAccounts;
+use App\Traits\HasGallery;
 use App\Traits\HasJsonAttributes;
 use App\Traits\HasLegalRequisite;
+use App\Traits\HasUploads;
 use Illuminate\Database\Eloquent\Attributes\ScopedBy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -36,8 +38,10 @@ class CounterParty extends Model
     /** @use HasFactory<\Database\Factories\CounterPartyFactory> */
     use HasFactory;
 
+    use HasGallery;
     use HasJsonAttributes;
     use HasLegalRequisite;
+    use HasUploads;
 
     /**
      * The attributes that are mass assignable.

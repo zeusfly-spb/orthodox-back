@@ -15,14 +15,18 @@ class PaginationMiddleware
      *
      * @param  Closure(Request): (Response)  $next
      */
-    public function handle(Request $request, Closure $next): Response
+    public function handle(Request $request, Closure $next): Response|Request
     {
+        if (str_contains($request->path(), 'cgi-bin') || ! $request->route()) {
+            return $next($request);
+        }
+
         $perPage = config('app.pagination.per_page', 15);
         $perPageMin = config('app.pagination.per_page_min', 15);
         $perPageMax = config('app.pagination.per_page_max', 100);
 
-        $perPage = $request->filled('per_page') ? min(max((int) ($request->get('per_page')), $perPageMin), $perPageMax) : $perPage;
-        $currentPage = $request->filled('current_page') ? max((int) ($request->get('current_page')), 1) : 1;
+        $perPage = $request->filled('per_page') ? min(max((int) ($request->input('per_page', 0)), $perPageMin), $perPageMax) : $perPage;
+        $currentPage = $request->filled('current_page') ? max((int) ($request->input('current_page', 1)), 1) : 1;
         $pageOffset = $perPage * ($currentPage - 1);
 
         $mutatedBody = [
