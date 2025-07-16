@@ -108,7 +108,7 @@ trait HasGallery
     {
         // Сбрасываем все featured для этой галереи
         $this->images()
-            ->where('gallery', $image->gallery)
+            ->where('gallery', $image->getAttribute('gallery'))
             ->update(['is_featured' => false]);
 
         // Устанавливаем выбранное фото как featured
