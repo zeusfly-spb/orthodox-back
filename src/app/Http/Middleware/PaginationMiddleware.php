@@ -17,10 +17,6 @@ class PaginationMiddleware
      */
     public function handle(Request $request, Closure $next): Response|Request
     {
-        if (str_contains($request->path(), 'cgi-bin') || ! $request->route()) {
-            return $next($request);
-        }
-
         $perPage = config('app.pagination.per_page', 15);
         $perPageMin = config('app.pagination.per_page_min', 15);
         $perPageMax = config('app.pagination.per_page_max', 100);

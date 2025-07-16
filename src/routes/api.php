@@ -72,7 +72,7 @@ Route::group([
         Route::post('/uploads', [TourOperatorUploadController::class, 'uploadFile']);
         Route::apiResource('/managers', TourOperatorManagerController::class);
     });
-    Route::apiResource('/', TourOperatorIndexController::class);
+    Route::apiResource('/operator', TourOperatorIndexController::class);
 
     Route::apiResource('/entities', EntityController::class);
     Route::group(['prefix' => 'entities'], static function (): void {
