@@ -12,7 +12,7 @@ use App\Http\Controllers\Api\V1\Auth\SignUpController;
 use App\Http\Controllers\Api\V1\Manage\BookingController;
 use App\Http\Controllers\Api\V1\Manage\CounterPartyController;
 use App\Http\Controllers\Api\V1\Manage\CustomerController;
-use App\Http\Controllers\Api\V1\Manage\EntityController;
+use App\Http\Controllers\Api\V1\Manage\Entity\EntityController;
 use App\Http\Controllers\Api\V1\Manage\TaxonomyController;
 use App\Http\Controllers\Api\V1\Manage\TourController;
 use App\Http\Controllers\Api\V1\Manage\TourOperator\TourOperatorIndexController;
