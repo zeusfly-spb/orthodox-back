@@ -39,7 +39,7 @@ return [
     |
     */
 
-    'debug' => (bool) env('APP_DEBUG', false),
+    'debug' => (bool)env('APP_DEBUG', false),
 
     /*
     |--------------------------------------------------------------------------
@@ -134,15 +134,19 @@ return [
     */
 
     'pagination' => [
-        'per_page' => (int) env('APP_PER_PAGE', 10),
-        'per_page_min' => (int) env('APP_PER_PAGE_MIN', 10),
-        'per_page_max' => (int) env('APP_PER_PAGE_MAX', 100),
+        'per_page' => (int)env('APP_PER_PAGE', 10),
+        'per_page_min' => (int)env('APP_PER_PAGE_MIN', 10),
+        'per_page_max' => (int)env('APP_PER_PAGE_MAX', 100),
     ],
 
     'upload' => [
-        'allowed_file_types' => env('APP_UPLOAD_ALLOWED_TYPES', [
-            'pdf', 'txt', 'csv', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'zip',
-        ]),
+        'allowed_file_types' => env('APP_UPLOAD_ALLOWED_FILE_TYPES', [
+                'pdf', 'txt', 'csv', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'zip',
+            ]
+        ),
+        'allowed_image_types' => env('APP_UPLOAD_ALLOWED_IMAGE_TYPES', ['jpeg', 'jpg', 'png']),
+        'image_max_size' => (int)env('APP_UPLOAD_IMAGE_MAX_SIZE', 2048),
+        'file_max_size' => (int)env('APP_UPLOAD_FILE_MAX_SIZE', 2048),
     ],
 
     /*

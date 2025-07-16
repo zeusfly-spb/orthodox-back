@@ -30,7 +30,7 @@ class UploadImageRequest extends FormRequest
             'images.*' => [
                 'required',
                 File::image()
-                    ->max(5 * 1024) // 5MB
+                    ->max(config('app.upload.image_max_size'))
                     ->dimensions(
                         Rule::dimensions()
                             ->maxWidth(5000)
@@ -56,7 +56,7 @@ class UploadImageRequest extends FormRequest
         return [
             'images.required' => 'Пожалуйста, выберите хотя бы одно изображение',
             'images.*.image' => 'Файл должен быть изображением',
-            'images.*.max' => 'Размер изображения не должен превышать 5MB',
+            'images.*.max' => 'Размер изображения не должен превышать '.config('app.upload.image_max_size').'KB',
             'images.*.dimensions' => 'Недопустимые размеры изображения. Минимальный размер: 10x10px, максимальный: 5000x5000px',
         ];
     }

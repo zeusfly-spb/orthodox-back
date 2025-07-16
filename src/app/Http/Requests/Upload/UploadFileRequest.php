@@ -28,7 +28,7 @@ class UploadFileRequest extends FormRequest
             'files' => ['required', 'array'],
             'files.*' => [
                 'required',
-                File::types(config('app.upload.allowed_file_types'))->max(10 * 1024),
+                File::types(config('app.upload.allowed_file_types'))->max(config('app.upload.file_max_size')),
             ],
             'collection' => ['sometimes', 'string', 'max:255'],
             'custom_properties' => ['sometimes', 'array'],
@@ -46,7 +46,7 @@ class UploadFileRequest extends FormRequest
             'files.required' => 'Пожалуйста, выберите хотя бы один файл',
             'files.*.required' => 'Файл не может быть пустым',
             'files.*.types' => 'Недопустимый тип файла. Разрешены: документы, архивы, аудио и видео',
-            'files.*.max' => 'Размер файла не должен превышать 10MB',
+            'files.*.max' => 'Размер файла не должен превышать '.config('app.upload.file_max_size').'KB',
         ];
     }
 }
