@@ -14,7 +14,7 @@ use Intervention\Image\ImageManager;
 
 trait HasGallery
 {
-    use HasStorageKey;
+    use HasStorage;
 
     public function images(): MorphMany
     {
@@ -83,7 +83,7 @@ trait HasGallery
 
     public function getGalleryPath(string $gallery = 'default'): string
     {
-        return Image::IMAGE_FOLDER_NAME.'/'.mb_strtolower(class_basename($this)).'/'.$this->getStorageKey().'/'.$gallery;
+        return $this->getStoragePath($gallery, Image::IMAGE_FOLDER_NAME);
     }
 
     public function deleteImage(Image $image): bool

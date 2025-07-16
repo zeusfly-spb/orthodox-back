@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Storage;
 
 trait HasUploads
 {
-    use HasStorageKey;
+    use HasStorage;
 
     public function uploads(): MorphMany
     {
@@ -63,7 +63,7 @@ trait HasUploads
 
     public function getUploadPath(string $collection = 'default'): string
     {
-        return Upload::UPLOADS_FOLDER_NAME.'/'.mb_strtolower(class_basename($this)).'/'.$this->getStorageKey().'/'.$collection;
+        return $this->getStoragePath($collection, Upload::UPLOADS_FOLDER_NAME);
     }
 
     public function deleteUpload(Upload $upload): bool
