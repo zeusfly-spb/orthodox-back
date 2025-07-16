@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Controllers\Api\V1\Manage;
+namespace App\Http\Controllers\Api\V1\Manage\TourOperator;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Manage\Tour\TourOperatorStoreRequest;
@@ -18,9 +18,9 @@ class TourOperatorIndexController extends Controller
      */
     public function index(Request $request): TourOperatorResource
     {
-        $item = TourOperator::with(['legalRequisite', 'bankAccounts', 'managers'])->firstOrFail();
+        $model = TourOperator::with(['legalRequisite', 'bankAccounts', 'managers'])->firstOrFail();
 
-        return new TourOperatorResource($item);
+        return new TourOperatorResource($model);
     }
 
     /**
@@ -36,9 +36,9 @@ class TourOperatorIndexController extends Controller
      */
     public function show(string $id): TourOperatorResource
     {
-        $item = TourOperator::with(['legalRequisite', 'bankAccounts', 'managers'])->findOrFail($id);
+        $model = TourOperator::with(['legalRequisite', 'bankAccounts', 'managers', 'uploads'])->findOrFail($id);
 
-        return new TourOperatorResource($item);
+        return new TourOperatorResource($model);
     }
 
     /**
@@ -46,11 +46,11 @@ class TourOperatorIndexController extends Controller
      */
     public function update(TourOperatorStoreRequest $request): TourOperatorResource
     {
-        $item = TourOperator::query()->firstOrFail();
+        $model = TourOperator::query()->firstOrFail();
 
-        $item->update($request->validated());
+        $model->update($request->validated());
 
-        return new TourOperatorResource($item->fresh());
+        return new TourOperatorResource($model->fresh());
     }
 
     /**

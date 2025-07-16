@@ -139,6 +139,12 @@ return [
         'per_page_max' => (int) env('APP_PER_PAGE_MAX', 100),
     ],
 
+    'upload' => [
+        'allowed_file_types' => env('APP_UPLOAD_ALLOWED_TYPES', [
+            'pdf', 'txt', 'csv', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'zip',
+        ]),
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Operator team quotas

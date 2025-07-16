@@ -8,6 +8,7 @@ use App\Models\CounterParty;
 use App\Models\Tour\Tour;
 use App\Models\User;
 use App\Traits\HasBankAccounts;
+use App\Traits\HasGallery;
 use App\Traits\HasGeoLocation;
 use App\Traits\HasJsonAttributes;
 use App\Traits\HasLegalRequisite;
@@ -46,6 +47,7 @@ class TourOperator extends Model
     /** @use HasFactory<\Database\Factories\TourOperator\TourOperatorFactory> */
     use HasFactory;
 
+    use HasGallery;
     use HasGeoLocation;
     use HasJsonAttributes;
     use HasLegalRequisite;

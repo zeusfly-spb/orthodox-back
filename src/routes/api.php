@@ -15,8 +15,9 @@ use App\Http\Controllers\Api\V1\Manage\CustomerController;
 use App\Http\Controllers\Api\V1\Manage\EntityController;
 use App\Http\Controllers\Api\V1\Manage\TaxonomyController;
 use App\Http\Controllers\Api\V1\Manage\TourController;
-use App\Http\Controllers\Api\V1\Manage\TourOperatorIndexController;
-use App\Http\Controllers\Api\V1\Manage\TourOperatorManagerController;
+use App\Http\Controllers\Api\V1\Manage\TourOperator\TourOperatorIndexController;
+use App\Http\Controllers\Api\V1\Manage\TourOperator\TourOperatorManagerController;
+use App\Http\Controllers\Api\V1\Manage\TourOperator\TourOperatorUploadController;
 use App\Http\Controllers\Api\V1\Manage\UserController;
 use App\Http\Controllers\Api\V1\Public\TourOperatorListController;
 use App\Http\Controllers\Api\V1\System\TourOperatorController;
@@ -61,8 +62,15 @@ Route::group([
     'prefix' => 'manage',
     'middleware' => ['jwt', 'throttle:60,1', 'tour_operator'],
 ], static function (): void {
-    Route::apiResource('/operator/managers', TourOperatorManagerController::class);
-    Route::apiResource('/operator', TourOperatorIndexController::class);
+    Route::group(['prefix' => 'operator'], static function (): void {
+        Route::get('/images', [TourOperatorUploadController::class, 'getImages']);
+        Route::post('/images', [TourOperatorUploadController::class, 'uploadImage']);
+        Route::get('/uploads', [TourOperatorUploadController::class, 'getFiles']);
+        Route::post('/uploads', [TourOperatorUploadController::class, 'uploadFile']);
+        Route::apiResource('/managers', TourOperatorManagerController::class);
+        Route::apiResource('/', TourOperatorIndexController::class);
+    });
+
     Route::apiResource('/tours', TourController::class);
     Route::apiResource('/bookings', BookingController::class);
     Route::apiResource('/customers', CustomerController::class);
