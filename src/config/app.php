@@ -125,18 +125,30 @@ return [
     ],
 
     /*
-|--------------------------------------------------------------------------
-| App specific configuration options
-|--------------------------------------------------------------------------
-|
-| These configuration specific for the app.
-|
-*/
+    |--------------------------------------------------------------------------
+    | App specific configuration options
+    |--------------------------------------------------------------------------
+    |
+    | These configuration specific for the app.
+    |
+    */
 
     'pagination' => [
         'per_page' => (int) env('APP_PER_PAGE', 10),
         'per_page_min' => (int) env('APP_PER_PAGE_MIN', 10),
         'per_page_max' => (int) env('APP_PER_PAGE_MAX', 100),
     ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Operator team quotas
+    |--------------------------------------------------------------------------
+    |
+    | This is the operator members and invites quotas.
+    |
+    */
+
+    'operator_members_quota' => 10,
+    'operator_key' => env('APP_OPERATOR_KEY', 'tour_operator_id'),
 
 ];

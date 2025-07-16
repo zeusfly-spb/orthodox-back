@@ -12,6 +12,8 @@ use Illuminate\Support\Facades\Storage;
 
 trait HasUploads
 {
+    use HasStorageKey;
+
     public function uploads(): MorphMany
     {
         return $this->morphMany(Upload::class, 'uploadable');
@@ -61,7 +63,7 @@ trait HasUploads
 
     public function getUploadPath(string $collection = 'default'): string
     {
-        return Upload::UPLOADS_FOLDER_NAME.'/'.mb_strtolower(class_basename($this)).'/'.$this->getKey().'/'.$collection;
+        return Upload::UPLOADS_FOLDER_NAME.'/'.mb_strtolower(class_basename($this)).'/'.$this->getStorageKey().'/'.$collection;
     }
 
     public function deleteUpload(Upload $upload): bool
