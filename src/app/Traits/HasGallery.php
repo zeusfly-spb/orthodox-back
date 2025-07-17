@@ -87,10 +87,9 @@ trait HasGallery
     protected function addImage(UploadedFile $file, string $gallery = 'default', array $attributes = [], string $disk = 'public', $storeOptions = []): Image
     {
         $manager = new ImageManager(new Driver());
-
-        // Создаем директорию если не существует
         $storagePath = $this->getGalleryPath($gallery);
 
+        // Создаем директорию если не существует
         if (! Storage::disk($disk)->exists($storagePath)) {
             Storage::disk($disk)->makeDirectory($storagePath);
         }

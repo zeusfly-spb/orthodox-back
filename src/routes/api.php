@@ -82,6 +82,7 @@ Route::group([
         Route::post('/{id}/uploads', [EntityUploadController::class, 'uploadFile']);
     })->whereNumber('id');
 
+    Route::get('/tours/parameters', [TourController::class, 'getParameters']);
     Route::apiResource('/tours', TourController::class);
     Route::group(['prefix' => 'tours'], static function (): void {
         Route::get('/{id}/images', [TourUploadController::class, 'getImages']);

@@ -4,11 +4,15 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\V1\Manage\Tour;
 
+use App\Enums\TourTypes;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\PaginatedResourceWrapper;
+use App\Http\Resources\TaxonomyResource;
 use App\Http\Resources\Tour\TourResource;
+use App\Models\ReferenceTaxonomy;
 use App\Models\Tour\Tour;
 use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Spatie\QueryBuilder\AllowedFilter;
 use Spatie\QueryBuilder\QueryBuilder;
 
@@ -97,5 +101,19 @@ class TourController extends Controller
     public function destroy(string $id): void
     {
         //
+    }
+
+    /**
+     * Display a listing available parameters of the resource.
+     */
+    public function getParameters(Request $request): AnonymousResourceCollection
+    {
+        $collection = ReferenceTaxonomy::query()
+            ->with('children')
+            ->whereNull('parent_id')
+            ->whereIn('type', TourTypes::getValues())
+            ->get();
+
+        return TaxonomyResource::collection($collection);
     }
 }

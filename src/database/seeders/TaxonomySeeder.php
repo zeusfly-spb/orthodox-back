@@ -28,11 +28,11 @@ class TaxonomySeeder extends Seeder
         $parentTaxonomies = [];
 
         $parentTypes = [
-            'ENTITY_TYPE',
             'TOUR_TYPE',
             'TOUR_CATEGORY',
             'TOUR_TRANSPORT',
             'TOUR_STATUS',
+            'ENTITY_TYPE',
         ];
 
         foreach ($parentTypes as $type) {
