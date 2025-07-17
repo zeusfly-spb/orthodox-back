@@ -30,6 +30,7 @@ class UploadImageRequest extends FormRequest
             'images.*' => [
                 'required',
                 File::image()
+                    ->types(config('app.upload.allowed_image_types'))
                     ->max(config('app.upload.image_max_size'))
                     ->dimensions(
                         Rule::dimensions()

@@ -11,6 +11,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Intervention\Image\Drivers\Imagick\Driver;
 use Intervention\Image\ImageManager;
+use Intervention\Image\Interfaces\ImageManagerInterface;
 
 trait HasGallery
 {
@@ -21,41 +22,7 @@ trait HasGallery
         return $this->morphMany(Image::class, 'imageable');
     }
 
-    public function addImage(UploadedFile $file, string $gallery = 'default', array $attributes = []): Image
-    {
-        $manager = new ImageManager(new Driver());
-
-        // Создаем директорию если не существует
-        $storagePath = $this->getGalleryPath($gallery);
-        Storage::disk('public')->makeDirectory($storagePath);
-
-        // Читаем изображение для получения данных
-        $image = $manager->read($file->getPathname());
-
-        // Генерируем уникальное имя файла
-        $originalName = $file->getClientOriginalName();
-        $filename = uniqid().'.'.$file->getClientOriginalExtension();
-        $path = $file->storeAs($storagePath, $filename, ['disk' => 'public']);
-
-        // Создаем миниатюру
-        $this->createThumbnail($manager, $file, $storagePath, $filename);
-
-        return $this->images()->create(array_merge([
-            'title' => pathinfo($originalName, PATHINFO_FILENAME),
-            'filename' => $filename,
-            'original_name' => $originalName,
-            'mime_type' => $file->getClientMimeType(),
-            'path' => $path,
-            'size' => $file->getSize(),
-            'width' => $image->width(),
-            'height' => $image->height(),
-            'gallery' => $gallery,
-            'metadata' => ['exif' => $image->exif()],
-            'order_column' => $this->images()->where('gallery', $gallery)->count() + 1,
-        ], $attributes));
-    }
-
-    public function addImages(array $files, string $gallery = 'default', array $attributes = []): array
+    public function addImages(array $files, string $gallery = 'default', array $attributes = [], string $disk = 'public', $storeOptions = []): array
     {
         $images = [];
         foreach ($files as $file) {
@@ -115,13 +82,48 @@ trait HasGallery
         $image->update(['is_featured' => true]);
     }
 
-    protected function createThumbnail($manager, $file, string $storagePath, $filename): void
+    protected function addImage(UploadedFile $file, string $gallery = 'default', array $attributes = [], string $disk = 'public', $storeOptions = []): Image
+    {
+        $manager = new ImageManager(new Driver());
+
+        // Создаем директорию если не существует
+        $storagePath = $this->getGalleryPath($gallery);
+        Storage::disk($disk)->makeDirectory($storagePath);
+
+        // Читаем изображение для получения данных
+        $image = $manager->read($file->getPathname());
+
+        // Генерируем уникальное имя файла
+        $originalName = $file->getClientOriginalName();
+        $filename = uniqid().'.'.$file->getClientOriginalExtension();
+        $path = $file->storeAs($storagePath, $filename, [...['disk' => $disk], ...$storeOptions]);
+
+        // Создаем миниатюру
+        $this->createThumbnail($manager, $disk, $file, $storagePath, $filename);
+
+        return $this->images()->create(array_merge([
+            'title' => pathinfo($originalName, PATHINFO_FILENAME),
+            'filename' => $filename,
+            'original_name' => $originalName,
+            'mime_type' => $file->getClientMimeType(),
+            'path' => $path,
+            'disk' => $disk,
+            'size' => $file->getSize(),
+            'width' => $image->width(),
+            'height' => $image->height(),
+            'gallery' => $gallery,
+            'metadata' => ['exif' => $image->exif()],
+            'order_column' => $this->images()->where('gallery', $gallery)->count() + 1,
+        ], $attributes));
+    }
+
+    protected function createThumbnail(ImageManagerInterface $manager, string $disk, UploadedFile $file, string $storagePath, string $filename): void
     {
         $thumbnailPath = $storagePath.'/thumbs';
-        Storage::disk('public')->makeDirectory($thumbnailPath);
+        Storage::disk($disk)->makeDirectory($thumbnailPath);
 
         $manager->read($file->getPathname())
-            ->resizeDown(300, 300)
+            ->scaleDown(320)
             ->save(storage_path("app/public/{$thumbnailPath}/{$filename}"));
     }
 }

@@ -19,28 +19,6 @@ trait HasUploads
         return $this->morphMany(Upload::class, 'uploadable');
     }
 
-    public function storeUpload(UploadedFile $file, string $collection = 'default', array $customProperties = []): Upload
-    {
-        $originalName = $file->getClientOriginalName();
-        $filename = uniqid().'.'.$file->getClientOriginalExtension();
-        $path = $file->storeAs(
-            $this->getUploadPath($collection),
-            $filename,
-            ['disk' => 'public']
-        );
-
-        return $this->uploads()->create([
-            'filename' => $filename,
-            'original_name' => $originalName,
-            'mime_type' => $file->getClientMimeType(),
-            'path' => $path,
-            'size' => $file->getSize(),
-            'collection' => $collection,
-            'json_attributes' => $customProperties,
-            'order_column' => $this->uploads()->where('collection', $collection)->count() + 1,
-        ]);
-    }
-
     public function storeUploads(array $files, string $collection = 'default', array $customProperties = []): array
     {
         $uploads = [];
@@ -80,5 +58,28 @@ trait HasUploads
         foreach ($uploads as $upload) {
             $this->deleteUpload($upload);
         }
+    }
+
+    protected function storeUpload(UploadedFile $file, string $collection = 'default', array $customProperties = [], string $disk = 'public', $storeOptions = []): Upload
+    {
+        $originalName = $file->getClientOriginalName();
+        $filename = uniqid().'.'.$file->getClientOriginalExtension();
+        $path = $file->storeAs(
+            $this->getUploadPath($collection),
+            $filename,
+            [...['disk' => $disk], ...$storeOptions]
+        );
+
+        return $this->uploads()->create([
+            'filename' => $filename,
+            'original_name' => $originalName,
+            'mime_type' => $file->getClientMimeType(),
+            'path' => $path,
+            'disk' => $disk,
+            'size' => $file->getSize(),
+            'collection' => $collection,
+            'json_attributes' => $customProperties,
+            'order_column' => $this->uploads()->where('collection', $collection)->count() + 1,
+        ]);
     }
 }

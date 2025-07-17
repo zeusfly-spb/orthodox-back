@@ -27,26 +27,18 @@ class ImageSeeder extends Seeder
         if (class_exists('App\Models\Entity\Entity')) {
             $model = \App\Models\Entity\Entity::query()->withoutGlobalScopes()->first();
             if ($model) {
-                foreach ($images as $image) {
-                    $photo = $model->addImage($image, 'photos');
-                    // Первое фото делаем featured
-                    if ($image === reset($images)) {
-                        $model->setFeaturedImage($photo);
-                    }
-                }
+                $photos = $model->addImages($images, 'photos');
+                // Первое фото делаем featured
+                $model->setFeaturedImage(reset($photos));
             }
         }
 
         if (class_exists('App\Models\Tour\Tour')) {
             $model = \App\Models\Tour\Tour::query()->withoutGlobalScopes()->first();
             if ($model) {
-                foreach ($images as $image) {
-                    $photo = $model->addImage($image, 'places');
-                    // Первое фото делаем featured
-                    if ($image === reset($images)) {
-                        $model->setFeaturedImage($photo);
-                    }
-                }
+                $photos = $model->addImages($images, 'photos');
+                // Первое фото делаем featured
+                $model->setFeaturedImage(reset($photos));
             }
         }
 

@@ -27,18 +27,14 @@ class UploadSeeder extends Seeder
         if (class_exists('App\Models\Entity\Entity')) {
             $model = \App\Models\Entity\Entity::query()->withoutGlobalScopes()->first();
             if ($model) {
-                foreach ($files as $file) {
-                    $model->storeUpload($file, 'avatars', ['collection' => 'avatars']);
-                }
+                $model->storeUploads($files, 'avatars', ['collection' => 'avatars']);
             }
         }
 
         if (class_exists('App\Models\Tour\Tour')) {
             $model = \App\Models\Tour\Tour::query()->withoutGlobalScopes()->first();
             if ($model) {
-                foreach ($files as $file) {
-                    $model->storeUpload($file, 'places', ['collection' => 'places']);
-                }
+                $model->storeUploads($files, 'places', ['collection' => 'places']);
             }
         }
 
