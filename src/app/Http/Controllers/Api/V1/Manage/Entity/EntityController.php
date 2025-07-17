@@ -4,13 +4,17 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\V1\Manage\Entity;
 
+use App\Enums\EntityTypes;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Manage\Entity\EntityStoreRequest;
 use App\Http\Resources\EntityResource;
 use App\Http\Resources\PaginatedResourceWrapper;
+use App\Http\Resources\TaxonomyResource;
 use App\Models\Entity\Entity;
+use App\Models\ReferenceTaxonomy;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Spatie\QueryBuilder\AllowedFilter;
 use Spatie\QueryBuilder\QueryBuilder;
 
@@ -104,5 +108,19 @@ class EntityController extends Controller
         $item->delete();
 
         return response()->json(['message' => 'Deleted']);
+    }
+
+    /**
+     * Display a listing available parameters of the resource.
+     */
+    public function getParameters(Request $request): AnonymousResourceCollection
+    {
+        $collection = ReferenceTaxonomy::query()
+            ->with('children')
+            ->whereNull('parent_id')
+            ->whereIn('type', EntityTypes::getValues())
+            ->get();
+
+        return TaxonomyResource::collection($collection);
     }
 }

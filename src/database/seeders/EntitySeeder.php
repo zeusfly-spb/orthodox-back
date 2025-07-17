@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
-use App\Enums\EntityTypes;
+use App\Enums\EntityChildrenTypes;
 use App\Models\Entity\Entity;
 use App\Models\Entity\EntityType;
 use App\Models\TourOperator\TourOperator;
@@ -32,7 +32,7 @@ class EntitySeeder extends Seeder
 
         $entity = Entity::factory()->create([
             'title' => 'Гостиница "Волга"',
-            'entity_type_id' => $dbEntityTypes[EntityTypes::ACCOMMODATION->value],
+            'entity_type_id' => $dbEntityTypes[EntityChildrenTypes::ACCOMMODATION->value],
             'email' => 'hotel-volga@example.com',
             'phone' => '+79991234567',
             'seats' => 100,
@@ -48,12 +48,12 @@ class EntitySeeder extends Seeder
             'phone' => $entity->phone,
         ]);
         $entity->attachTaxonomies([
-            $children[EntityTypes::ACCOMMODATION->value],
+            $children[EntityChildrenTypes::ACCOMMODATION->value],
         ]);
 
         $entity2 = Entity::factory()->create([
             'title' => 'Ресторан "Русская кухня"',
-            'entity_type_id' => $dbEntityTypes[EntityTypes::MEAL->value],
+            'entity_type_id' => $dbEntityTypes[EntityChildrenTypes::MEAL->value],
             'email' => 'ruskuhnya@example.com',
             'phone' => '+79997654321',
             'seats' => 50,
@@ -68,12 +68,12 @@ class EntitySeeder extends Seeder
             'phone' => $entity2->phone,
         ]);
         $entity2->attachTaxonomies([
-            $children[EntityTypes::MEAL->value],
+            $children[EntityChildrenTypes::MEAL->value],
         ]);
 
         $entity3 = Entity::factory()->create([
             'title' => 'Музей истории',
-            'entity_type_id' => $dbEntityTypes[EntityTypes::GUIDE->value],
+            'entity_type_id' => $dbEntityTypes[EntityChildrenTypes::GUIDE->value],
             'email' => 'museum-history@example.com',
             'phone' => '+79994567890',
             'seats' => 30,
@@ -88,7 +88,7 @@ class EntitySeeder extends Seeder
             'phone' => $entity3->phone,
         ]);
         $entity3->attachTaxonomies([
-            $children[EntityTypes::GUIDE->value],
+            $children[EntityChildrenTypes::GUIDE->value],
         ]);
 
         Entity::factory(5)->create();

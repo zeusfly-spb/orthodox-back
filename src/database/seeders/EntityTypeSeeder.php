@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
-use App\Enums\EntityTypes;
+use App\Enums\EntityChildrenTypes;
 use App\Models\Entity\EntityType;
 use Illuminate\Database\Seeder;
 
@@ -15,7 +15,7 @@ class EntityTypeSeeder extends Seeder
      */
     public function run(): void
     {
-        $values = EntityTypes::toArray();
+        $values = EntityChildrenTypes::toArray();
 
         foreach ($values as $key => $value) {
             EntityType::query()->create(['title' => $value, 'slug' => $key]);

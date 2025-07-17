@@ -6,21 +6,12 @@ namespace App\Enums;
 
 enum EntityTypes: string
 {
-    case METROPOLITANATE = 'metropolitanate';
-    case DIOCESE = 'diocese';
-    case MONASTERY = 'monastery';
-    case CHURCH = 'church';
-    case SHRINE = 'shrine';
-    case ACCOMMODATION = 'accommodation';
-    case MEAL = 'meal';
-    case TRANSPORT = 'transport';
-    case INSURANCE = 'insurance';
-    case GUIDE = 'guide';
+    case ENTITY_TYPE = 'entityType';
 
     /**
      * @return string[]
      */
-    public static function valuesList(): array
+    public static function getValues(): array
     {
         return array_column(self::cases(), 'value');
     }
@@ -30,17 +21,6 @@ enum EntityTypes: string
      */
     public static function toArray(): array
     {
-        return [
-            'metropolitanate' => 'Митрополия',
-            'diocese' => 'Епархия',
-            'monastery' => 'Монастырь',
-            'church' => 'Храм',
-            'shrine' => 'Святыня',
-            'accommodation' => 'Объект размещения',
-            'meal' => 'Пункт питания',
-            'transport' => 'Транспортная компания',
-            'insurance' => 'Страховая компания',
-            'guide' => 'Гид',
-        ];
+        return array_column(self::cases(), 'value', 'name');
     }
 }

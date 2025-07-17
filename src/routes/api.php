@@ -74,14 +74,6 @@ Route::group([
     });
     Route::apiResource('/operator', TourOperatorIndexController::class);
 
-    Route::apiResource('/entities', EntityController::class);
-    Route::group(['prefix' => 'entities'], static function (): void {
-        Route::get('/{id}/images', [EntityUploadController::class, 'getImages']);
-        Route::post('/{id}/images', [EntityUploadController::class, 'uploadImage']);
-        Route::get('/{id}/uploads', [EntityUploadController::class, 'getFiles']);
-        Route::post('/{id}/uploads', [EntityUploadController::class, 'uploadFile']);
-    })->whereNumber('id');
-
     Route::get('/tours/parameters', [TourController::class, 'getParameters']);
     Route::apiResource('/tours', TourController::class);
     Route::group(['prefix' => 'tours'], static function (): void {
@@ -91,6 +83,8 @@ Route::group([
         Route::post('/{id}/uploads', [TourUploadController::class, 'uploadFile']);
     })->whereNumber('id');
 
+    Route::apiResource('/bookings', BookingController::class);
+
     Route::apiResource('/partners', CounterPartyController::class);
     Route::group(['prefix' => 'partners'], static function (): void {
         Route::get('/{id}/images', [CounterPartyUploadController::class, 'getImages']);
@@ -99,8 +93,17 @@ Route::group([
         Route::post('/{id}/uploads', [CounterPartyUploadController::class, 'uploadFile']);
     })->whereNumber('id');
 
-    Route::apiResource('/bookings', BookingController::class);
     Route::apiResource('/customers', CustomerController::class);
+
+    Route::get('/entities/parameters', [EntityController::class, 'getParameters']);
+    Route::apiResource('/entities', EntityController::class);
+    Route::group(['prefix' => 'entities'], static function (): void {
+        Route::get('/{id}/images', [EntityUploadController::class, 'getImages']);
+        Route::post('/{id}/images', [EntityUploadController::class, 'uploadImage']);
+        Route::get('/{id}/uploads', [EntityUploadController::class, 'getFiles']);
+        Route::post('/{id}/uploads', [EntityUploadController::class, 'uploadFile']);
+    })->whereNumber('id');
+
     Route::apiResource('/taxonomies', TaxonomyController::class);
     Route::group(['prefix' => 'taxonomies'], static function (): void {
         Route::match([SymfonyRequest::METHOD_PUT, SymfonyRequest::METHOD_PATCH], '/{taxonomy}/restore', [TaxonomyController::class, 'restore'])->name('taxonomies.restore');
