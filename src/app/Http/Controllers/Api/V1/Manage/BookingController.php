@@ -10,6 +10,7 @@ use App\Http\Resources\PaginatedResourceWrapper;
 use App\Http\Resources\Tour\TourBookingResource;
 use App\Models\Booking;
 use App\Models\Customer;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Spatie\QueryBuilder\AllowedFilter;
@@ -49,14 +50,20 @@ class BookingController extends Controller
             ]);
 
             $customerIds = [];
-            foreach ($validated['customers'] as $customerData) {
+            $customers = data_get($validated, 'customers', []);
+
+            foreach ($customers as $customerData) {
+                /** @var User $user */
+                $user = auth()->user();
+                $customerData['tour_operator_id'] = $user->tourOperator->id;
+
                 $customer = Customer::query()->firstOrCreate(
                     [
                         'firstname' => data_get($customerData, 'firstname'),
                         'lastname' => data_get($customerData, 'lastname'),
-                        'patronymic' => data_get($customerData, 'patronymic'),
                         'passport_series' => data_get($customerData, 'passport_series'),
                         'passport_number' => data_get($customerData, 'passport_number'),
+                        'tour_operator_id' => $user->tourOperator->id,
                     ],
                     $customerData
                 );
