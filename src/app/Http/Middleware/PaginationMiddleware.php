@@ -13,11 +13,14 @@ class PaginationMiddleware
     /**
      * Handle an incoming request.
      *
-     * @param  Closure(Request): (Response)  $next
+     * @param  Closure(Request): (Request|Response)  $next
      */
-    public function handle(Request $request, Closure $next): Response|Request
+    public function handle(Request $request, Closure $next): Request|Response
     {
-        if (! $request->route()) {
+        if ($request->isMethod('OPTIONS')
+            || $request->isMethod('TRACE')
+            || ! $request->route()
+        ) {
             return $next($request);
         }
 
