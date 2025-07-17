@@ -104,7 +104,7 @@ class TourController extends Controller
     }
 
     /**
-     * Display a listing available parameters of the resource.
+     * Display available parameters of the resource.
      */
     public function getParameters(Request $request): AnonymousResourceCollection
     {
