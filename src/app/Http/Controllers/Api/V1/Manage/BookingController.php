@@ -9,7 +9,9 @@ use App\Http\Requests\Manage\Booking\TourBookingStoreRequest;
 use App\Http\Resources\PaginatedResourceWrapper;
 use App\Http\Resources\Tour\TourBookingResource;
 use App\Models\Booking;
+use App\Models\Customer;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Spatie\QueryBuilder\AllowedFilter;
 use Spatie\QueryBuilder\QueryBuilder;
 
@@ -37,9 +39,39 @@ class BookingController extends Controller
      */
     public function store(TourBookingStoreRequest $request): TourBookingResource
     {
-        $item = Booking::query()->create($request->validated());
+        $validated = $request->validated();
 
-        return new TourBookingResource($item);
+        $booking = DB::transaction(function () use ($validated) {
+            $booking = Booking::query()->create([
+                'tour_id' => data_get($validated, 'tour_id'),
+                'description' => data_get($validated, 'description'),
+                'json_attributes' => data_get($validated, 'json_attributes'),
+            ]);
+
+            $customerIds = [];
+            foreach ($validated['customers'] as $customerData) {
+                $customer = Customer::query()->firstOrCreate(
+                    [
+                        'firstname' => data_get($customerData, 'firstname'),
+                        'lastname' => data_get($customerData, 'lastname'),
+                        'patronymic' => data_get($customerData, 'patronymic'),
+                        'passport_series' => data_get($customerData, 'passport_series'),
+                        'passport_number' => data_get($customerData, 'passport_number'),
+                    ],
+                    $customerData
+                );
+
+                if (in_array($customer->id, $customerIds)) {
+                    $customerIds[] = $customer->id;
+                }
+            }
+
+            $booking->customers()->sync($customerIds);
+
+            return $booking->load('customers');
+        });
+
+        return new TourBookingResource($booking);
     }
 
     /**
