@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Intervention\Image\Drivers\Imagick\Driver;
 use Intervention\Image\ImageManager;
 use Intervention\Image\Interfaces\ImageManagerInterface;
@@ -123,7 +124,7 @@ trait HasGallery
 
     protected function createThumbnail(ImageManagerInterface $manager, string $disk, UploadedFile $file, string $storagePath, string $filename): void
     {
-        $thumbnailPath = $storagePath.'/thumbs';
+        $thumbnailPath = $storagePath.'/'.Str::lower(Str::plural(ImageSizes::THUMB->name));
 
         if (! Storage::disk($disk)->exists($thumbnailPath)) {
             Storage::disk($disk)->makeDirectory($thumbnailPath);
