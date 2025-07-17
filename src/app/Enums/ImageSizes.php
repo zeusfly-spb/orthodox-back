@@ -10,6 +10,8 @@ enum ImageSizes: string
     case SMALL = '480';
     case MEDIUM = '960';
     case LARGE = '1440';
+    case FHD = '1920';
+    case UHD = '3840';
 
     /**
      * @return string[]
