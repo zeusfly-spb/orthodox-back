@@ -55,7 +55,6 @@ class BookingController extends Controller
             foreach ($customers as $customerData) {
                 /** @var User $user */
                 $user = auth()->user();
-                $customerData['tour_operator_id'] = $user->tourOperator->id;
 
                 $customer = Customer::query()->firstOrCreate(
                     [
