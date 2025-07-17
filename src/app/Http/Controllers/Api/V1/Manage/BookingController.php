@@ -10,6 +10,7 @@ use App\Http\Resources\PaginatedResourceWrapper;
 use App\Http\Resources\Tour\TourBookingResource;
 use App\Models\Booking;
 use Illuminate\Http\Request;
+use Spatie\QueryBuilder\AllowedFilter;
 use Spatie\QueryBuilder\QueryBuilder;
 
 class BookingController extends Controller
@@ -21,6 +22,9 @@ class BookingController extends Controller
     {
         $collection = QueryBuilder::for(Booking::class)
             ->with(['tour', 'customers'])
+            ->allowedFilters([
+                AllowedFilter::exact('tour.id'),
+            ])
             ->allowedSorts('id')
             ->defaultSort('-id')
             ->paginate($request->query('per_page', 15));

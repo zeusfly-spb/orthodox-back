@@ -18,12 +18,17 @@ class BookingSeeder extends Seeder
     public function run(): void
     {
         $tours = Tour::query()->withoutGlobalScopes()->get();
-        $customers = Customer::query()->withoutGlobalScopes()->get();
 
         foreach ($tours as $tour) {
-            $bookingCount = rand(1, 5);
+            $bookingCount = rand(2, 5);
 
             for ($i = 0; $i < $bookingCount; $i++) {
+                $customers = Customer::query()->withoutGlobalScopes()->where('tour_operator_id', $tour->getAttribute('tour_operator_id'))->get();
+
+                if ($customers->isEmpty()) {
+                    continue;
+                }
+
                 $booking = Booking::query()->create([
                     'tour_id' => $tour->getKey(),
                     'status' => [BookingStatuses::PENDING_STATUS, BookingStatuses::CONFIRMED_STATUS][rand(0, 1)],
