@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Traits;
 
+use App\Enums\ImageSizes;
 use App\Models\Image;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
@@ -88,7 +89,10 @@ trait HasGallery
 
         // Создаем директорию если не существует
         $storagePath = $this->getGalleryPath($gallery);
-        Storage::disk($disk)->makeDirectory($storagePath);
+
+        if (! Storage::disk($disk)->exists($storagePath)) {
+            Storage::disk($disk)->makeDirectory($storagePath);
+        }
 
         // Читаем изображение для получения данных
         $image = $manager->read($file->getPathname());
@@ -120,10 +124,15 @@ trait HasGallery
     protected function createThumbnail(ImageManagerInterface $manager, string $disk, UploadedFile $file, string $storagePath, string $filename): void
     {
         $thumbnailPath = $storagePath.'/thumbs';
-        Storage::disk($disk)->makeDirectory($thumbnailPath);
 
-        $manager->read($file->getPathname())
-            ->scaleDown(320)
-            ->save(storage_path("app/public/{$thumbnailPath}/{$filename}"));
+        if (! Storage::disk($disk)->exists($thumbnailPath)) {
+            Storage::disk($disk)->makeDirectory($thumbnailPath);
+        }
+
+        // Создаем миниатюру
+        $thumbnail = $manager->read($file->getPathname())
+            ->scaleDown((int) ImageSizes::THUMB->value);
+
+        $thumbnail->save(Storage::disk($disk)->path("{$thumbnailPath}/{$filename}"));
     }
 }
