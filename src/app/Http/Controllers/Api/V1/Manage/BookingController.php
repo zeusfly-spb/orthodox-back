@@ -41,8 +41,9 @@ class BookingController extends Controller
     public function store(TourBookingStoreRequest $request): TourBookingResource
     {
         $validated = $request->validated();
+        $customers = data_get($request->all(), 'customers', []);
 
-        $booking = DB::transaction(function () use ($validated) {
+        $booking = DB::transaction(function () use ($validated, $customers) {
             $booking = Booking::query()->create([
                 'tour_id' => data_get($validated, 'tour_id'),
                 'description' => data_get($validated, 'description'),
@@ -50,8 +51,6 @@ class BookingController extends Controller
             ]);
 
             $customerIds = [];
-            $customers = data_get($validated, 'customers', []);
-
             foreach ($customers as $customerData) {
                 /** @var User $user */
                 $user = auth()->user();
@@ -67,7 +66,7 @@ class BookingController extends Controller
                     $customerData
                 );
 
-                if (in_array($customer->id, $customerIds)) {
+                if (! in_array($customer->id, $customerIds)) {
                     $customerIds[] = $customer->id;
                 }
             }
