@@ -20,7 +20,7 @@ enum PaymentStatuses: string
     }
 
     /**
-     * @return string[]
+     * @return array<string, string>
      */
     public static function toArray(): array
     {

@@ -42,7 +42,7 @@ class UploadImageRequest extends FormRequest
             ],
             'gallery' => ['sometimes', 'string', 'max:255'],
             'title' => ['sometimes', 'string', 'max:255'],
-            'description' => ['sometimes', 'string', 'max:1000'],
+            'description' => ['sometimes', 'string', 'max:500'],
             'is_featured' => ['sometimes', 'boolean'],
         ];
     }
