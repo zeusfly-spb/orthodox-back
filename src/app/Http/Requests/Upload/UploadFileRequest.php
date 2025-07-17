@@ -45,7 +45,7 @@ class UploadFileRequest extends FormRequest
         return [
             'files.required' => 'Пожалуйста, выберите хотя бы один файл',
             'files.*.required' => 'Файл не может быть пустым',
-            'files.*.types' => 'Недопустимый тип файла. Разрешены: документы, архивы, аудио и видео',
+            'files.*.types' => 'Недопустимый тип файла. Разрешены: документы и архивы',
             'files.*.max' => 'Размер файла не должен превышать '.config('app.upload.file_max_size').'KB',
         ];
     }
