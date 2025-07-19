@@ -61,6 +61,6 @@ class Booking extends Model
      */
     public function customers(): BelongsToMany
     {
-        return $this->belongsToMany(Customer::class)->withTimestamps();
+        return $this->belongsToMany(Customer::class);
     }
 }

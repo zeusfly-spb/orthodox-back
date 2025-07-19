@@ -36,7 +36,6 @@ return new class extends Migration {
             $table->string('passport_address')->nullable();
             $table->enum('gender', ['male', 'female'])->nullable();
             $table->string('snils')->nullable();
-            $table->nullableMorphs('ownerable');
             $table->timestamps();
             $table->softDeletes();
 

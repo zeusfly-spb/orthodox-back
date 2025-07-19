@@ -45,7 +45,7 @@ class CustomerController extends Controller
      */
     public function show(string $id): CustomerResource
     {
-        $item = Customer::query()->findOrFail($id);
+        $item = Customer::query()->with(['bookings.tour', 'tourOperator'])->findOrFail($id);
 
         return new CustomerResource($item);
     }
@@ -55,7 +55,7 @@ class CustomerController extends Controller
      */
     public function update(CustomerStoreRequest $request, string $id): CustomerResource
     {
-        $item = Customer::query()->findOrFail($id);
+        $item = Customer::query()->with(['bookings.tour', 'tourOperator'])->findOrFail($id);
 
         $item->update($request->validated());
 

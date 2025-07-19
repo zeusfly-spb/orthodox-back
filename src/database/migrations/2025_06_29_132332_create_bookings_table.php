@@ -23,7 +23,6 @@ return new class extends Migration {
             $table->string('status')->default(BookingStatuses::PENDING_STATUS);
             $table->text('description')->nullable();
             $table->jsonb('json_attributes')->nullable();
-            $table->nullableMorphs('ownerable');
             $table->timestamps();
             $table->softDeletes();
         });

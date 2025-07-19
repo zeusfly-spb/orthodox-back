@@ -48,7 +48,6 @@ return new class extends Migration {
             $table->jsonb('options')->nullable();
             $table->jsonb('json_attributes')->nullable();
             $table->boolean('is_active')->default(true);
-            $table->nullableMorphs('ownerable');
             $table->timestamps();
 
             if (\DB::connection()->getName() !== 'sqlite') {

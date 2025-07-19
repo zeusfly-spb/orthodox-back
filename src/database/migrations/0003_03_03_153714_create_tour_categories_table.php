@@ -16,7 +16,6 @@ return new class extends Migration {
             $table->string('slug')->nullable()->unique();
             $table->string('description')->nullable();
             $table->boolean('is_active')->default(true);
-            $table->nullableMorphs('ownerable');
             $table->timestamps();
 
             if (\DB::connection()->getName() !== 'sqlite') {
