@@ -13,8 +13,6 @@ use Illuminate\Http\Resources\Json\JsonResource;
  * @property string $description
  * @property int|float $price
  * @property bool $is_active
- * @property string $ownerable_type
- * @property int $ownerable_id
  * @property string $created_at
  * @property string $updated_at
  */
