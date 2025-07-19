@@ -33,7 +33,7 @@ class CounterPartyFactory extends Factory
      *
      * {@inheritDoc}
      */
-    public function configure(): Factory|self
+    public function configure(): static
     {
         return $this->afterCreating(function (CounterParty $model) {
             $model->legalRequisite()->create([

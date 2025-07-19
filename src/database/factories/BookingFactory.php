@@ -35,7 +35,7 @@ class BookingFactory extends Factory
     /**
      * Configure the model factory.
      */
-    public function configure(): self|Factory
+    public function configure(): static
     {
         $this->afterCreating(function (Booking $booking) {
             $booking->customers()->attach(

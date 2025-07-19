@@ -39,7 +39,7 @@ class EntityFactory extends Factory
      *
      * {@inheritDoc}
      */
-    public function configure(): Factory|self
+    public function configure(): static
     {
         return $this->afterCreating(function (Entity $entity) {
             $entity->storeGeoLocation(

@@ -59,7 +59,7 @@ class ImageFactory extends Factory
         ];
     }
 
-    public function forModel($model): Factory|self
+    public function forModel($model): static
     {
         return $this->state(function (array $attributes) use ($model) {
             return [
@@ -69,7 +69,7 @@ class ImageFactory extends Factory
         });
     }
 
-    public function featured(): Factory|self
+    public function featured(): static
     {
         return $this->state(function (array $attributes) {
             return [
@@ -78,7 +78,7 @@ class ImageFactory extends Factory
         });
     }
 
-    public function withGallery($gallery): Factory|self
+    public function withGallery($gallery): static
     {
         return $this->state(function (array $attributes) use ($gallery) {
             return [

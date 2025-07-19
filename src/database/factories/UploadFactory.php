@@ -41,7 +41,7 @@ class UploadFactory extends Factory
         ];
     }
 
-    public function forModel($model): Factory|self
+    public function forModel($model): static
     {
         return $this->state(function (array $attributes) use ($model) {
             $json = $model->setJsonDataKey('uploadable_type', $model->uploadable_type);
@@ -54,7 +54,7 @@ class UploadFactory extends Factory
         });
     }
 
-    public function image(): Factory|self
+    public function image(): static
     {
         return $this->state(function (array $attributes) {
             $file = UploadedFile::fake()->image('image.jpg');
@@ -70,7 +70,7 @@ class UploadFactory extends Factory
         });
     }
 
-    public function document(): Factory|self
+    public function document(): static
     {
         return $this->state(function (array $attributes) {
             $file = UploadedFile::fake()->create('document.pdf', 500);
