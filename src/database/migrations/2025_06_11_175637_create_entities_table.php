@@ -35,7 +35,6 @@ return new class extends Migration {
             $table->unsignedInteger('seats')->nullable();
             $table->date('agreement_valid_from')->nullable();
             $table->date('agreement_valid_to')->nullable();
-            $table->nullableMorphs('ownerable');
             $table->timestamps();
             $table->softDeletes();
 
