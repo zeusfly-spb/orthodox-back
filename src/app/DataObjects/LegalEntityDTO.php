@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\DTOs;
+namespace App\DataObjects;
 
 use Carbon\Carbon;
-use Str;
+use Illuminate\Support\Str;
 
 final readonly class LegalEntityDTO
 {

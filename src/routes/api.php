@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\V1\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Api\V1\Auth\SignInController;
 use App\Http\Controllers\Api\V1\Auth\SignOutController;
 use App\Http\Controllers\Api\V1\Auth\SignUpController;
+use App\Http\Controllers\Api\V1\Auth\UserProfileController;
 use App\Http\Controllers\Api\V1\Manage\BookingController;
 use App\Http\Controllers\Api\V1\Manage\CustomerController;
 use App\Http\Controllers\Api\V1\Manage\Entity\EntityController;
@@ -24,7 +25,6 @@ use App\Http\Controllers\Api\V1\Manage\TourOperator\TourOperatorUploadController
 use App\Http\Controllers\Api\V1\Manage\UserController;
 use App\Http\Controllers\Api\V1\Public\TourOperatorListController;
 use App\Http\Controllers\Api\V1\System\TourOperatorController;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Spatie\Permission\Middleware\RoleMiddleware;
 use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
@@ -51,12 +51,7 @@ Route::group(['prefix' => 'auth', 'throttle:10,1'], static function (): void {
     });
 
     Route::middleware(['jwt'])->group(static function (): void {
-        // TODO: user profile
-        Route::get('/user', static function (Request $request) {
-            $request->user()->tourOperator;
-
-            return ['data' => $request->user()];
-        })->name('auth.user');
+        Route::get('/user', UserProfileController::class)->name('auth.user');
         Route::post('/logout', SignOutController::class)->name('auth.logout');
     });
 });
