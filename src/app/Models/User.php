@@ -60,6 +60,7 @@ class User extends Authenticatable implements JWTSubject, JwtTokenAuthenticatabl
         'password',
         'is_active',
         'json_attributes',
+        'tour_operator_id',
     ];
 
     /**

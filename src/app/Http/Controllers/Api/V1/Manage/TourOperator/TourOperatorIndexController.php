@@ -8,7 +8,6 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Manage\Tour\TourOperatorStoreRequest;
 use App\Http\Resources\Tour\TourOperatorResource;
 use App\Models\TourOperator\TourOperator;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 class TourOperatorIndexController extends Controller

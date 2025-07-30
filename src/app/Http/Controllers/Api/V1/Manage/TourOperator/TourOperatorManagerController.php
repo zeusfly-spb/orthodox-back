@@ -9,7 +9,6 @@ use App\Http\Resources\Tour\TourOperatorResource;
 use App\Http\Resources\User\UserResource;
 use App\Models\TourOperator\TourOperator;
 use App\Models\User;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 

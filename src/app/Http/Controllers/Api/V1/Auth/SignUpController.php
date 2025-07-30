@@ -49,6 +49,7 @@ class SignUpController extends Controller
             // Attaching to Tour Operator
             if (! empty($tourOperator)) {
                 $tourOperator->managers()->attach([$user->getKey()]);
+                $user->update(['tour_operator_id' => $tourOperator->getKey()]);
             }
 
             // Creating token
