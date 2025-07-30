@@ -26,7 +26,7 @@ class TourOperatorIndexController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(TourOperatorStoreRequest $request): TourOperatorResource
+    public function store(TourOperatorStoreRequest $request): void
     {
         //
     }
@@ -56,7 +56,7 @@ class TourOperatorIndexController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id): JsonResponse
+    public function destroy(string $id): void
     {
         //
     }
