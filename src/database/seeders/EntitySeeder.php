@@ -91,6 +91,6 @@ class EntitySeeder extends Seeder
             $children[EntityChildrenTypes::GUIDE->value],
         ]);
 
-        Entity::factory(5)->create();
+        // Entity::factory(5)->create();
     }
 }
