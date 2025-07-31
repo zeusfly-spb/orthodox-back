@@ -19,19 +19,19 @@ class TourDateSeeder extends Seeder
 
         foreach ($tours as $tour) {
             TourDate::factory()->create([
-                'tour_id' => $tour->id,
+                'tour_id' => $tour->getKey(),
                 'date' => now()->addDays(7)->format('Y-m-d'),
                 'seats' => 20,
             ]);
 
             TourDate::factory()->create([
-                'tour_id' => $tour->id,
+                'tour_id' => $tour->getKey(),
                 'date' => now()->addDays(14)->format('Y-m-d'),
                 'seats' => 15,
             ]);
 
             TourDate::factory()->create([
-                'tour_id' => $tour->id,
+                'tour_id' => $tour->getKey(),
                 'date' => now()->addDays(21)->format('Y-m-d'),
                 'seats' => 25,
             ]);

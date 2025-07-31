@@ -90,9 +90,46 @@ class TourController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id): void
+    public function update(Request $request, string $id): TourResource
     {
-        //
+        $model = Tour::with([
+            'taxonomies',
+            'services',
+            'days.images',
+            'dates',
+            'points.entity',
+            'bookings.customers',
+            'images',
+            'uploads',
+        ])->findOrFail($id);
+
+        // Обновление основных данных тура
+        $model->update($request->except(['dates', 'days']));
+
+        // Обновление дат
+        if ($request->has('dates')) {
+            $model->dates()->delete(); // Удаляем старые даты
+            foreach ($request->input('dates') as $date) {
+                $model->dates()->create([
+                    'date' => $date,
+                    'title' => $date,
+                ]);
+            }
+        }
+
+        // Обновление дней
+        if ($request->has('days')) {
+            $model->days()->delete(); // Удаляем старые дни
+            foreach ($request->input('days') as $index => $day) {
+                $model->days()->create([
+                    'title' => data_get($day, 'title'),
+                    'description' => data_get($day, 'description'),
+                    'order_column' => $index + 1,
+                ]);
+            }
+        }
+
+        return new TourResource($model->fresh());
     }
 
     /**

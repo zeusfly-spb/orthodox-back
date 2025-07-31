@@ -19,7 +19,7 @@ class TourDaySeeder extends Seeder
 
         foreach ($tours as $tour) {
             TourDay::factory()->create([
-                'tour_id' => $tour->id,
+                'tour_id' => $tour->getKey(),
                 'title' => 'День 1: Основная программа',
                 'description' => 'Основная экскурсионная программа',
                 'date' => now()->addDays(1)->format('Y-m-d'),
@@ -28,7 +28,7 @@ class TourDaySeeder extends Seeder
 
             if ($tour->duration > 1) {
                 TourDay::factory()->create([
-                    'tour_id' => $tour->id,
+                    'tour_id' => $tour->getKey(),
                     'title' => 'День 2: Дополнительная программа',
                     'description' => 'Дополнительные экскурсии и мероприятия',
                     'date' => now()->addDays(2)->format('Y-m-d'),
