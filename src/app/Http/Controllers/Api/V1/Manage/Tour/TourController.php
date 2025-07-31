@@ -92,7 +92,7 @@ class TourController extends Controller
      */
     public function update(Request $request, string $id): TourResource
     {
-        $model = Tour::with([
+        $relations = [
             'taxonomies',
             'services',
             'days.images',
@@ -101,7 +101,9 @@ class TourController extends Controller
             'bookings.customers',
             'images',
             'uploads',
-        ])->findOrFail($id);
+        ];
+
+        $model = Tour::query()->findOrFail($id);
 
         // Обновление основных данных тура
         $model->update($request->except(['dates', 'days']));
@@ -129,7 +131,9 @@ class TourController extends Controller
             }
         }
 
-        return new TourResource($model->fresh());
+        $freshModel = Tour::with($relations)->find($model->getKey());
+
+        return new TourResource($freshModel);
     }
 
     /**
