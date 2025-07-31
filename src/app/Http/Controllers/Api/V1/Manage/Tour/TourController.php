@@ -11,29 +11,34 @@ use App\Http\Resources\TaxonomyResource;
 use App\Http\Resources\Tour\TourResource;
 use App\Models\ReferenceTaxonomy;
 use App\Models\Tour\Tour;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Spatie\QueryBuilder\AllowedFilter;
 use Spatie\QueryBuilder\QueryBuilder;
 
 class TourController extends Controller
 {
+    protected const array RELATIONS = [
+        'taxonomies',
+        'services',
+        'days.images',
+        'dates',
+        'points.entity',
+        'bookings.customers',
+        'images',
+        'uploads',
+    ];
+
     /**
      * Display a listing of the resource.
      */
     public function index(Request $request): PaginatedResourceWrapper
     {
         $collection = QueryBuilder::for(Tour::class)
-            ->with([
-                'taxonomies',
-                'services',
-                'days.images',
-                'dates',
-                'points.entity',
-                'bookings.customers',
-                'images',
-                'uploads',
-            ])
+            ->with(static::RELATIONS)
             ->allowedFilters([
                 AllowedFilter::exact('tourType.id'),
                 AllowedFilter::partial('tourType.title'),
@@ -63,9 +68,23 @@ class TourController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request): void
+    public function store(Request $request): TourResource
     {
-        //
+        /** @var User $user */
+        $user = Auth::user();
+        $tourId = null;
+
+        DB::transaction(function () use ($request, $user, &$tourId): void {
+            /** @var Tour $model */
+            $model = $user->tourOperator->tours()->create($request->except(['dates', 'days']));
+            $this->syncDates($model, $request->input('dates'));
+            $this->syncDays($model, $request->input('days'));
+            $tourId = $model->getKey();
+        });
+
+        $freshModel = Tour::with(static::RELATIONS)->findOrFail($tourId);
+
+        return new TourResource($freshModel);
     }
 
     /**
@@ -73,16 +92,7 @@ class TourController extends Controller
      */
     public function show(string $id): TourResource
     {
-        $item = Tour::with([
-            'taxonomies',
-            'services',
-            'days.images',
-            'dates',
-            'points.entity',
-            'bookings.customers',
-            'images',
-            'uploads',
-        ])->findOrFail($id);
+        $item = Tour::with(static::RELATIONS)->findOrFail($id);
 
         return new TourResource($item);
     }
@@ -92,46 +102,15 @@ class TourController extends Controller
      */
     public function update(Request $request, string $id): TourResource
     {
-        $relations = [
-            'taxonomies',
-            'services',
-            'days.images',
-            'dates',
-            'points.entity',
-            'bookings.customers',
-            'images',
-            'uploads',
-        ];
-
         $model = Tour::query()->findOrFail($id);
 
-        // Обновление основных данных тура
-        $model->update($request->except(['dates', 'days']));
+        DB::transaction(function () use ($request, $model): void {
+            $model->update($request->except(['dates', 'days']));
+            $this->syncDates($model, $request->input('dates'), true);
+            $this->syncDays($model, $request->input('days'), true);
+        });
 
-        // Обновление дат
-        if ($request->has('dates')) {
-            $model->dates()->delete(); // Удаляем старые даты
-            foreach ($request->input('dates') as $date) {
-                $model->dates()->create([
-                    'date' => $date,
-                    'title' => $date,
-                ]);
-            }
-        }
-
-        // Обновление дней
-        if ($request->has('days')) {
-            $model->days()->delete(); // Удаляем старые дни
-            foreach ($request->input('days') as $index => $day) {
-                $model->days()->create([
-                    'title' => data_get($day, 'title'),
-                    'description' => data_get($day, 'description'),
-                    'order_column' => $index + 1,
-                ]);
-            }
-        }
-
-        $freshModel = Tour::with($relations)->find($model->getKey());
+        $freshModel = Tour::with(static::RELATIONS)->find($model->getKey());
 
         return new TourResource($freshModel);
     }
@@ -156,5 +135,48 @@ class TourController extends Controller
             ->get();
 
         return TaxonomyResource::collection($collection);
+    }
+
+    /**
+     * Создать или обновить даты тура
+     */
+    protected function syncDates(Tour $tour, ?array $dates, bool $isUpdate = false): void
+    {
+        if ($dates === null) {
+            return;
+        }
+
+        if ($isUpdate && $tour->dates()->exists()) {
+            $tour->dates()->delete();
+        }
+
+        foreach ($dates as $date) {
+            $tour->dates()->create([
+                'date' => $date,
+                'title' => $date,
+            ]);
+        }
+    }
+
+    /**
+     * Создать или обновить дни тура
+     */
+    protected function syncDays(Tour $tour, ?array $days, bool $isUpdate = false): void
+    {
+        if ($days === null) {
+            return;
+        }
+
+        if ($isUpdate && $tour->days()->exists()) {
+            $tour->days()->delete();
+        }
+
+        foreach ($days as $index => $day) {
+            $tour->days()->create([
+                'title' => data_get($day, 'title'),
+                'description' => data_get($day, 'description'),
+                'order_column' => $index + 1,
+            ]);
+        }
     }
 }
