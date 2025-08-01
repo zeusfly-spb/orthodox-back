@@ -129,7 +129,7 @@ class TourController extends Controller
     public function getParameters(Request $request): AnonymousResourceCollection
     {
         $collection = ReferenceTaxonomy::query()
-            ->with('children')
+            ->with('children', fn ($query) => $query->orderBy('title'))
             ->whereNull('parent_id')
             ->whereIn('type', TourTypes::getValues())
             ->get();
