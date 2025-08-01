@@ -20,6 +20,10 @@ use Illuminate\Http\Resources\Json\JsonResource;
  * @property int $duration
  * @property int|float $price
  * @property int $seats
+ * @property int $date
+ * @property int $time
+ * @property int $day_count
+ * @property int $night_count
  * @property TourService[] $services
  * @property TourDate[] $dates
  * @property TourDay[] $days
@@ -50,6 +54,10 @@ class TourResource extends JsonResource
             'duration' => $this->resource->duration,
             'price' => $this->resource->price,
             'seats' => $this->resource->seats,
+            'date' => $this->resource->date,
+            'time' => $this->resource->time,
+            'day_count' => $this->resource->day_count,
+            'night_count' => $this->resource->night_count,
             // 'taxonomies' => TaxonomyResource::collection($this->whenLoaded('taxonomies')),
             'tourType' => data_get($this->formatTaxonomies(), 'tourType'),
             'tourTransport' => data_get($this->formatTaxonomies(), 'tourTransport'),

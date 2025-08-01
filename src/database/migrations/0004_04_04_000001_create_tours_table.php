@@ -25,6 +25,10 @@ return new class extends Migration {
             // $table->decimal('price', 10, 2)->nullable();
             $table->unsignedInteger('price')->nullable()->index();
             $table->unsignedInteger('seats')->nullable()->index();
+            $table->date('date')->nullable()->index();
+            $table->time('time')->nullable();
+            $table->unsignedInteger('day_count')->nullable()->index();
+            $table->unsignedInteger('night_count')->nullable()->index();
             $table->foreignIdFor(TourOperator::class)
                 ->index()
                 ->constrained()

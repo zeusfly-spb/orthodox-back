@@ -29,11 +29,13 @@ class TourFactory extends Factory
             'duration' => $this->faker->numberBetween(1, 7),
             'price' => $this->faker->numberBetween(1000, 10000),
             'seats' => $this->faker->numberBetween(10, 30),
+            'date' => $this->faker->date('Y-m-d'),
+            'time' => $this->faker->date('H:i'),
             'tour_operator_id' => TourOperator::factory(),
-            'tour_type_id' => $this->faker->numberBetween(1, 3),
-            'tour_transport_id' => $this->faker->numberBetween(1, 5),
-            'tour_category_id' => $this->faker->numberBetween(1, 4),
-            'tour_status_id' => 1,
+            //            'tour_type_id' => $this->faker->numberBetween(1, 3),
+            //            'tour_transport_id' => $this->faker->numberBetween(1, 5),
+            //            'tour_category_id' => $this->faker->numberBetween(1, 4),
+            //            'tour_status_id' => 1,
             'is_active' => $this->faker->boolean(80),
         ];
     }
