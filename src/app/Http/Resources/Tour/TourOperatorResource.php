@@ -20,6 +20,8 @@ use Illuminate\Http\Resources\Json\JsonResource;
  * @property string|null $email
  * @property string|null $phone
  * @property string $description
+ * @property string $diocese
+ * @property string $avatar
  * @property string|null $location
  * @property bool|null $is_active
  * @property string $created_at
@@ -28,6 +30,17 @@ use Illuminate\Http\Resources\Json\JsonResource;
  */
 class TourOperatorResource extends JsonResource
 {
+    protected static array $countableFields = [
+        'email',
+        'phone',
+        'description',
+        'diocese',
+        'avatar',
+        'requisite',
+        'accounts',
+        'location',
+    ];
+
     /**
      * Transform the resource into an array.
      *
@@ -35,13 +48,15 @@ class TourOperatorResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return [
+        $data = [
             'id' => $this->resource->id,
             'name' => $this->resource->name,
             'type' => $this->resource->type,
             'email' => $this->resource->email,
             'phone' => $this->resource->phone,
             'description' => $this->resource->description,
+            'diocese' => $this->resource->diocese,
+            'avatar' => $this->resource->avatar,
             'json_attributes' => $this->resource->json_attributes,
             'is_active' => $this->resource->is_active,
             'requisite' => new LegalRequisiteResource($this->whenLoaded('legalRequisite')),
@@ -55,5 +70,20 @@ class TourOperatorResource extends JsonResource
             'updated_at' => $this->resource->updated_at?->toDateTimeString(),
             'deleted_at' => $this->resource->deleted_at ? Carbon::parse($this->resource->deleted_at)->format('Y-m-d H:i:s') : null,
         ];
+
+        $data['profile_filled'] = 100 - 10 * static::countNullFields($data);
+
+        return $data;
+    }
+
+    /*
+     * Count null fields
+     */
+    protected static function countNullFields(array $data): int
+    {
+        return collect($data)
+            ->only(self::$countableFields)
+            ->filter(fn ($value): bool => $value === null)
+            ->count();
     }
 }
