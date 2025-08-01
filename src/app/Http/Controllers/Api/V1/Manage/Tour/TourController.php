@@ -142,7 +142,7 @@ class TourController extends Controller
      */
     protected function syncDates(Tour $tour, ?array $dates, bool $isUpdate = false): void
     {
-        if ($dates === null) {
+        if ($dates === null || $dates === []) {
             return;
         }
 
@@ -150,12 +150,11 @@ class TourController extends Controller
             $tour->dates()->delete();
         }
 
-        foreach ($dates as $date) {
-            $tour->dates()->create([
-                'date' => $date,
-                'title' => $date,
-            ]);
-        }
+        $dates = array_map(fn ($date): array => [
+            'date' => $date,
+        ], $dates);
+
+        $tour->dates()->createManyQuietly($dates);
     }
 
     /**
@@ -163,7 +162,7 @@ class TourController extends Controller
      */
     protected function syncDays(Tour $tour, ?array $days, bool $isUpdate = false): void
     {
-        if ($days === null) {
+        if ($days === null || $days === []) {
             return;
         }
 
@@ -171,12 +170,16 @@ class TourController extends Controller
             $tour->days()->delete();
         }
 
+        $dayArr = [];
+
         foreach ($days as $index => $day) {
-            $tour->days()->create([
+            $dayArr[] = [
                 'title' => data_get($day, 'title'),
                 'description' => data_get($day, 'description'),
                 'order_column' => $index + 1,
-            ]);
+            ];
         }
+
+        $tour->days()->createManyQuietly($dayArr);
     }
 }
