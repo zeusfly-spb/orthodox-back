@@ -32,6 +32,12 @@ class TourController extends Controller
         'uploads',
     ];
 
+    protected const array REQUEST_EXCEPTS = [
+        'dates',
+        'days',
+        'parameters',
+    ];
+
     /**
      * Display a listing of the resource.
      */
@@ -76,7 +82,8 @@ class TourController extends Controller
 
         DB::transaction(function () use ($request, $user, &$tourId): void {
             /** @var Tour $model */
-            $model = $user->tourOperator->tours()->create($request->except(['dates', 'days']));
+            $model = $user->tourOperator->tours()->create($request->except(static::REQUEST_EXCEPTS));
+
             $this->syncDates($model, $request->input('dates'));
             $this->syncDays($model, $request->input('days'));
             $tourId = $model->getKey();
@@ -105,7 +112,8 @@ class TourController extends Controller
         $model = Tour::query()->findOrFail($id);
 
         DB::transaction(function () use ($request, $model): void {
-            $model->update($request->except(['dates', 'days']));
+            $model->update($request->except(static::REQUEST_EXCEPTS));
+
             $this->syncDates($model, $request->input('dates'), true);
             $this->syncDays($model, $request->input('days'), true);
         });
