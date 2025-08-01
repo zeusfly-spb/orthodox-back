@@ -150,8 +150,12 @@ class TourController extends Controller
     /**
      * Sync parameters of the resource.
      */
-    protected function syncParameters(Tour $model, array $parameters): void
+    protected function syncParameters(Tour $model, ?array $parameters): void
     {
+        if ($parameters === null || $parameters === []) {
+            return;
+        }
+
         $model->syncTaxonomies(array_values($parameters));
     }
 
