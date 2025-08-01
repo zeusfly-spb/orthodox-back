@@ -150,11 +150,11 @@ class TourController extends Controller
             $tour->dates()->delete();
         }
 
-        $dates = array_map(fn ($date): array => [
+        $datesData = array_map(fn ($date): array => [
             'date' => $date,
         ], $dates);
 
-        $tour->dates()->createManyQuietly($dates);
+        $tour->dates()->createManyQuietly($datesData);
     }
 
     /**
@@ -170,16 +170,16 @@ class TourController extends Controller
             $tour->days()->delete();
         }
 
-        $dayArr = [];
+        $daysData = [];
 
         foreach ($days as $index => $day) {
-            $dayArr[] = [
+            $daysData[] = [
                 'title' => data_get($day, 'title'),
                 'description' => data_get($day, 'description'),
                 'order_column' => $index + 1,
             ];
         }
 
-        $tour->days()->createManyQuietly($dayArr);
+        $tour->days()->createManyQuietly($daysData);
     }
 }
