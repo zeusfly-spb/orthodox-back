@@ -116,11 +116,19 @@ class EntityController extends Controller
     public function getParameters(Request $request): AnonymousResourceCollection
     {
         $collection = ReferenceTaxonomy::query()
-            ->with('children')
+            ->with('children', fn ($query) => $query->orderBy('title'))
             ->whereNull('parent_id')
             ->whereIn('type', EntityTypes::getValues())
             ->get();
 
         return TaxonomyResource::collection($collection);
+    }
+
+    /**
+     * Sync parameters of the resource.
+     */
+    protected function syncParameters(Entity $model, array $parameters): void
+    {
+        $model->syncTaxonomies(array_values($parameters));
     }
 }

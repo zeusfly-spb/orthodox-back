@@ -86,6 +86,7 @@ class TourController extends Controller
 
             $this->syncDates($model, $request->input('dates'));
             $this->syncDays($model, $request->input('days'));
+            $this->syncParameters($model, $request->input('parameters'));
             $tourId = $model->getKey();
         });
 
@@ -116,6 +117,7 @@ class TourController extends Controller
 
             $this->syncDates($model, $request->input('dates'), true);
             $this->syncDays($model, $request->input('days'), true);
+            $this->syncParameters($model, $request->input('parameters'));
         });
 
         $freshModel = Tour::with(static::RELATIONS)->find($model->getKey());
@@ -143,6 +145,14 @@ class TourController extends Controller
             ->get();
 
         return TaxonomyResource::collection($collection);
+    }
+
+    /**
+     * Sync parameters of the resource.
+     */
+    protected function syncParameters(Tour $model, array $parameters): void
+    {
+        $model->syncTaxonomies(array_values($parameters));
     }
 
     /**
