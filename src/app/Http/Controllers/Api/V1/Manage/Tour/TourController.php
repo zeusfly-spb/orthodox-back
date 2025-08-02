@@ -36,6 +36,7 @@ class TourController extends Controller
     protected const array REQUEST_EXCEPTS = [
         'dates',
         'days',
+        'points',
         'parameters',
     ];
 
