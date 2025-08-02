@@ -89,6 +89,7 @@ class EntityStoreRequest extends FormRequest
             'real_address.max' => 'Фактический адрес не должен превышать 255 символов',
             'string' => 'Поле должно быть строкой',
             'digits_between' => 'Поле должно содержать от :min до :max цифр.',
+            'array' => 'Поле должно быть массивом',
             'parameters.*.required' => 'Необходимо выбрать значение',
             'parameters.*.integer' => 'Значение должно быть числом',
         ];
