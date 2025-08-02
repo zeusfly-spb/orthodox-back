@@ -13,7 +13,6 @@ use App\Http\Resources\TaxonomyResource;
 use App\Models\Entity\Entity;
 use App\Models\ReferenceTaxonomy;
 use App\Models\User;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Facades\Auth;
@@ -117,13 +116,9 @@ class EntityController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id): JsonResponse
+    public function destroy(string $id): void
     {
-        $model = Entity::query()->findOrFail($id);
-
-        $model->delete();
-
-        return response()->json(['message' => 'Deleted']);
+        //
     }
 
     /**
