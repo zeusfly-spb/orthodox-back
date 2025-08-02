@@ -31,19 +31,11 @@ readonly class JwtMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        //        if ($request->route()->named('auth.logout')) {
-        //            try {
-        //                JWTAuth::parseToken()->authenticate();
-        //            } catch (TokenBlacklistedException|TokenInvalidException) {
-        //                abort(Response::HTTP_UNAUTHORIZED, 'Token invalid');
-        //            } catch (TokenExpiredException|JWTException|Throwable) {
-        //                //
-        //            }
-        //
-        //            return $next($request);
-        //        }
-
         $response = $next($request);
+
+        if ($request->route()->named('auth.logout')) {
+            return $response;
+        }
 
         try {
             /** @var Authenticatable $authenticatable */

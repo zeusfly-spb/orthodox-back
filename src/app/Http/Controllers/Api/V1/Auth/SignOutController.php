@@ -7,6 +7,8 @@ namespace App\Http\Controllers\Api\V1\Auth;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Tymon\JWTAuth\Exceptions\JWTException;
+use Tymon\JWTAuth\Facades\JWTAuth;
 
 class SignOutController extends Controller
 {
@@ -15,8 +17,16 @@ class SignOutController extends Controller
      */
     public function __invoke(Request $request): JsonResponse
     {
-        auth()->logout();
+        try {
+            if ($token = JWTAuth::getToken()) {
+                JWTAuth::invalidate($token);
+            }
 
-        return response()->json(['message' => 'Signed out successfully']);
+            auth()->logout();
+
+            return response()->json(['message' => 'Signed out successfully']);
+        } catch (JWTException) {
+            return response()->json(['message' => 'Signed out successfully']);
+        }
     }
 }
