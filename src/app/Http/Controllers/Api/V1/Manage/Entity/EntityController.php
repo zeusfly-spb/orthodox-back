@@ -15,27 +15,33 @@ use App\Models\ReferenceTaxonomy;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Support\Facades\DB;
 use Spatie\QueryBuilder\AllowedFilter;
 use Spatie\QueryBuilder\QueryBuilder;
 
 class EntityController extends Controller
 {
+    protected const array RELATIONS = [
+        'taxonomies',
+        'legalRequisite',
+        'bankAccounts',
+        'geoLocation',
+        'geoArea',
+        'uploads',
+        'images',
+    ];
+
+    protected const array REQUEST_EXCEPTS = [
+        'parameters',
+    ];
+
     /**
      * Display a listing of the resource.
      */
     public function index(Request $request): PaginatedResourceWrapper
     {
         $collection = QueryBuilder::for(Entity::class)
-            ->with([
-                'taxonomies',
-                'legalRequisite',
-                'bankAccounts',
-                'geoLocation',
-                'geoArea',
-                'uploads',
-                'images',
-            ]
-            )
+            ->with(static::RELATIONS)
             ->allowedFilters([
                 AllowedFilter::exact('entityType.id'),
                 AllowedFilter::partial('entityType.title'),
@@ -63,9 +69,17 @@ class EntityController extends Controller
      */
     public function store(EntityStoreRequest $request): EntityResource
     {
-        $item = Entity::query()->create($request->validated());
+        $modelId = null;
 
-        return new EntityResource($item);
+        DB::transaction(function () use ($request, &$modelId): void {
+            $model = Entity::query()->create($request->except(static::REQUEST_EXCEPTS));
+            $this->syncParameters($model, $request->input('parameters'));
+            $modelId = $model->getKey();
+        });
+
+        $freshModel = Entity::with(static::RELATIONS)->findOrFail($modelId);
+
+        return new EntityResource($freshModel);
     }
 
     /**
@@ -73,17 +87,9 @@ class EntityController extends Controller
      */
     public function show(string $id): EntityResource
     {
-        $item = Entity::query()->with([
-            'taxonomies',
-            'legalRequisite',
-            'bankAccounts',
-            'geoLocation',
-            'geoArea',
-            'uploads',
-            'images',
-        ])->findOrFail($id);
+        $model = Entity::query()->with(static::RELATIONS)->findOrFail($id);
 
-        return new EntityResource($item);
+        return new EntityResource($model);
     }
 
     /**
@@ -91,11 +97,16 @@ class EntityController extends Controller
      */
     public function update(EntityStoreRequest $request, string $id): EntityResource
     {
-        $item = Entity::query()->findOrFail($id);
+        $model = Entity::query()->findOrFail($id);
 
-        $item->update($request->validated());
+        DB::transaction(function () use ($request, $model): void {
+            $model->update($request->except(static::REQUEST_EXCEPTS));
+            $this->syncParameters($model, $request->input('parameters'));
+        });
 
-        return new EntityResource($item->fresh());
+        $freshModel = Entity::with(static::RELATIONS)->findOrFail($model->getKey());
+
+        return new EntityResource($freshModel);
     }
 
     /**
@@ -103,9 +114,9 @@ class EntityController extends Controller
      */
     public function destroy(string $id): JsonResponse
     {
-        $item = Entity::query()->findOrFail($id);
+        $model = Entity::query()->findOrFail($id);
 
-        $item->delete();
+        $model->delete();
 
         return response()->json(['message' => 'Deleted']);
     }

@@ -42,7 +42,8 @@ class EntityResource extends JsonResource
             'seats' => $this->resource->seats,
             'json_attributes' => $this->resource->json_attributes,
             'is_active' => $this->resource->is_active,
-            'entityType' => TaxonomyResource::collection($this->whenLoaded('taxonomies')), // $this->whenLoaded('entityType'),
+            // 'taxonomies' => TaxonomyResource::collection($this->whenLoaded('taxonomies')),
+            'entityType' => data_get($this->formatTaxonomies(), 'entityType'),
             'requisite' => new LegalRequisiteResource($this->whenLoaded('legalRequisite')),
             'accounts' => BankAccountResource::collection($this->whenLoaded('bankAccounts')),
             'location' => new GeoCoordinatesResource($this->whenLoaded('geoLocation')),
@@ -53,5 +54,16 @@ class EntityResource extends JsonResource
             'updated_at' => $this->resource->updated_at?->toDateTimeString(),
             'deleted_at' => $this->resource->deleted_at ? Carbon::parse($this->deleted_at)->format('Y-m-d H:i:s') : null,
         ];
+    }
+
+    public function formatTaxonomies(): array
+    {
+        foreach ($this->whenLoaded('taxonomies') ?? [] as $item) {
+            if (! empty($item['type'])) {
+                $formattedTaxonomies[$item['type']] = new TaxonomyResource($item);
+            }
+        }
+
+        return $formattedTaxonomies ?? [];
     }
 }

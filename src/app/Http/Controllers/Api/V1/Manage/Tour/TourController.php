@@ -79,19 +79,19 @@ class TourController extends Controller
     {
         /** @var User $user */
         $user = Auth::user();
-        $tourId = null;
+        $modelId = null;
 
-        DB::transaction(function () use ($request, $user, &$tourId): void {
+        DB::transaction(function () use ($request, $user, &$modelId): void {
             /** @var Tour $model */
             $model = $user->tourOperator->tours()->create($request->except(static::REQUEST_EXCEPTS));
 
             $this->syncDates($model, $request->input('dates'));
             $this->syncDays($model, $request->input('days'));
             $this->syncParameters($model, $request->input('parameters'));
-            $tourId = $model->getKey();
+            $modelId = $model->getKey();
         });
 
-        $freshModel = Tour::with(static::RELATIONS)->findOrFail($tourId);
+        $freshModel = Tour::with(static::RELATIONS)->findOrFail($modelId);
 
         return new TourResource($freshModel);
     }
@@ -101,9 +101,9 @@ class TourController extends Controller
      */
     public function show(string $id): TourResource
     {
-        $item = Tour::with(static::RELATIONS)->findOrFail($id);
+        $model = Tour::with(static::RELATIONS)->findOrFail($id);
 
-        return new TourResource($item);
+        return new TourResource($model);
     }
 
     /**
