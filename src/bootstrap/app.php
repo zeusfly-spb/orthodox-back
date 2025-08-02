@@ -31,13 +31,13 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->dontReportDuplicates();
         $exceptions->shouldRenderJsonWhen(static fn ($request) => $request->is('api/*') || $request->expectsJson());
 
-        $exceptions->render(function (NotFoundHttpException $e, Request $request) {
-            if ($request->is('api/*')) {
-                return response()->json([
-                    'message' => 'Not found',
-                ], 404);
-            }
-
-            return $request;
-        });
+        //        $exceptions->render(function (NotFoundHttpException $e, Request $request) {
+        //            if ($request->is('api/*')) {
+        //                return response()->json([
+        //                    'message' => 'Not found',
+        //                ], 404);
+        //            }
+        //
+        //            return $request->expectsJson();
+        //        });
     })->create();

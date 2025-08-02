@@ -32,7 +32,10 @@ use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
 Route::get('/', static fn () => ['data' => 'Ok'])->name('api.home');
 Route::get('/operators', TourOperatorListController::class)->name('api.tour-operators.list');
 
-Route::group(['prefix' => 'email', 'throttle:6,1'], static function (): void {
+Route::group([
+    'prefix' => 'email',
+    'middleware' => ['throttle:10,1'],
+], static function (): void {
     Route::get('/verify/{id}/{hash}', [EmailVerificationController::class, 'verify'])
         ->middleware(['signed'])
         ->name('verification.verify');
@@ -42,7 +45,10 @@ Route::group(['prefix' => 'email', 'throttle:6,1'], static function (): void {
         ->name('verification.resend');
 });
 
-Route::group(['prefix' => 'auth', 'throttle:10,1'], static function (): void {
+Route::group([
+    'prefix' => 'auth',
+    'middleware' => ['throttle:10,1'],
+], static function (): void {
     Route::group(['middleware' => ['guest:api']], static function (): void {
         Route::post('/register', SignUpController::class)->name('auth.register');
         Route::post('/login', SignInController::class)->name('auth.login');
@@ -58,7 +64,7 @@ Route::group(['prefix' => 'auth', 'throttle:10,1'], static function (): void {
 
 Route::group([
     'prefix' => 'manage',
-    'middleware' => ['jwt', 'throttle:60,1', 'tour_operator'],
+    'middleware' => ['throttle:60,1', 'jwt', 'tour_operator'],
 ], static function (): void {
     Route::group(['prefix' => 'operator'], static function (): void {
         Route::get('/images', [TourOperatorUploadController::class, 'getImages']);
@@ -108,7 +114,7 @@ Route::group([
 
 Route::group([
     'prefix' => 'manage',
-    'middleware' => ['jwt', 'throttle:60,1', RoleMiddleware::using(Roles::SYSTEM_ADMIN)],
+    'middleware' => ['throttle:60,1', 'jwt', RoleMiddleware::using(Roles::SYSTEM_ADMIN)],
 ], static function (): void {
     Route::apiResource('/operators', TourOperatorController::class);
     Route::apiResource('/users', UserController::class);

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models\TourOperator;
 
 use App\Models\CounterParty;
+use App\Models\Entity\Entity;
 use App\Models\Tour\Tour;
 use App\Models\User;
 use App\Traits\HasBankAccounts;
@@ -91,6 +92,14 @@ class TourOperator extends Model
     public function tours(): HasMany
     {
         return $this->hasMany(Tour::class);
+    }
+
+    /**
+     * All Tour Operator entities
+     */
+    public function entities(): HasMany
+    {
+        return $this->hasMany(Entity::class);
     }
 
     /**

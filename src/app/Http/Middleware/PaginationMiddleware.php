@@ -13,9 +13,9 @@ class PaginationMiddleware
     /**
      * Handle an incoming request.
      *
-     * @param  Closure(Request): (Request|Response)  $next
+     * @param  Closure(Request): (Response)  $next
      */
-    public function handle(Request $request, Closure $next): Request|Response
+    public function handle(Request $request, Closure $next): Response
     {
         if ($request->isMethod('OPTIONS')
             || $request->isMethod('TRACE')

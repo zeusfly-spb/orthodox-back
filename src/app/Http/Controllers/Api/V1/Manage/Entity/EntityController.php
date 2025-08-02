@@ -12,9 +12,11 @@ use App\Http\Resources\PaginatedResourceWrapper;
 use App\Http\Resources\TaxonomyResource;
 use App\Models\Entity\Entity;
 use App\Models\ReferenceTaxonomy;
+use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Spatie\QueryBuilder\AllowedFilter;
 use Spatie\QueryBuilder\QueryBuilder;
@@ -69,10 +71,13 @@ class EntityController extends Controller
      */
     public function store(EntityStoreRequest $request): EntityResource
     {
+        /** @var User $user */
+        $user = Auth::user();
         $modelId = null;
 
-        DB::transaction(function () use ($request, &$modelId): void {
-            $model = Entity::query()->create($request->except(static::REQUEST_EXCEPTS));
+        DB::transaction(function () use ($request, $user, &$modelId): void {
+            /** @var Entity $model */
+            $model = $user->tourOperator->entities()->create($request->except(static::REQUEST_EXCEPTS));
             $this->syncParameters($model, $request->input('parameters'));
             $modelId = $model->getKey();
         });
