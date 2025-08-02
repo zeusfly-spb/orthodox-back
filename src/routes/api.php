@@ -29,7 +29,7 @@ use Illuminate\Support\Facades\Route;
 use Spatie\Permission\Middleware\RoleMiddleware;
 use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
 
-Route::get('/', static fn () => ['data' => 'Pong'])->name('api.home');
+Route::get('/', static fn () => ['data' => 'Ok'])->name('api.home');
 Route::get('/operators', TourOperatorListController::class)->name('api.tour-operators.list');
 
 Route::group(['prefix' => 'email', 'throttle:6,1'], static function (): void {
