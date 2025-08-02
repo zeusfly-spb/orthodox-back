@@ -22,6 +22,10 @@ class ToutOperatorMiddleware
         /** @var User $user */
         $user = auth()->user();
 
+        if ($user === null) {
+            abort(Response::HTTP_FORBIDDEN, 'Forbidden');
+        }
+
         if ($user->hasRole(Roles::SYSTEM_ADMIN) || $user->tourOperator) {
             if ($user->tourOperator) {
                 app()->instance('tour_operator', $user->tourOperator);
