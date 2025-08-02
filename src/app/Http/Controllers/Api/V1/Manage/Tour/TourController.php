@@ -6,6 +6,7 @@ namespace App\Http\Controllers\Api\V1\Manage\Tour;
 
 use App\Enums\TourTypes;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Manage\Tour\TourStoreRequest;
 use App\Http\Resources\PaginatedResourceWrapper;
 use App\Http\Resources\TaxonomyResource;
 use App\Http\Resources\Tour\TourResource;
@@ -74,7 +75,7 @@ class TourController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request): TourResource
+    public function store(TourStoreRequest $request): TourResource
     {
         /** @var User $user */
         $user = Auth::user();
@@ -108,7 +109,7 @@ class TourController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id): TourResource
+    public function update(TourStoreRequest $request, string $id): TourResource
     {
         $model = Tour::query()->findOrFail($id);
 

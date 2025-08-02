@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Manage\Entity;
 
+use App\Models\ReferenceTaxonomy;
 use Illuminate\Foundation\Http\FormRequest;
 
 class EntityStoreRequest extends FormRequest
@@ -23,6 +24,8 @@ class EntityStoreRequest extends FormRequest
      */
     public function rules(): array
     {
+        $tourOperatorId = $this->user()->tourOperator->id;
+
         return [
             'name' => ['required', 'string', 'min:3', 'max:255'],
             'type' => ['nullable', 'string', 'min:3', 'max:255'],
@@ -35,6 +38,26 @@ class EntityStoreRequest extends FormRequest
             'description' => ['nullable', 'string', 'max:1500'],
             'legal_address' => ['nullable', 'string', 'max:255'],
             'real_address' => ['required', 'string', 'max:255'],
+            'parameters' => ['nullable', 'array'],
+            'parameters.*' => [
+                'required',
+                'integer',
+                function ($attribute, $value, $fail) use ($tourOperatorId): void {
+                    $type = str_replace('parameters.', '', $attribute);
+
+                    $isType = str_starts_with($type, 'entity');
+
+                    $exists = ReferenceTaxonomy::query()
+                        ->where('id', $value)
+                        ->where('type', $type)
+                        ->where('tour_operator_id', $tourOperatorId)
+                        ->exists();
+
+                    if (! $exists || ! $isType) {
+                        $fail("Выбранная категория {$type} не найдена или неприменима");
+                    }
+                },
+            ],
         ];
     }
 
@@ -66,6 +89,19 @@ class EntityStoreRequest extends FormRequest
             'real_address.max' => 'Фактический адрес не должен превышать 255 символов',
             'string' => 'Поле должно быть строкой',
             'digits_between' => 'Поле должно содержать от :min до :max цифр.',
+            'parameters.*.required' => 'Необходимо выбрать значение',
+            'parameters.*.integer' => 'Значение должно быть числом',
         ];
+    }
+
+    /**
+     * Prepare the data for validation.
+     */
+    protected function prepareForValidation(): void
+    {
+        if ($this->has('parameters')) {
+            $parameters = array_map(fn ($value): int => (int) $value, $this->input('parameters'));
+            $this->merge(['parameters' => $parameters]);
+        }
     }
 }
