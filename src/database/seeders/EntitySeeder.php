@@ -91,6 +91,26 @@ class EntitySeeder extends Seeder
             $children[EntityChildrenTypes::GUIDE->value],
         ]);
 
+        $entity4 = Entity::factory()->create([
+            'title' => 'Псково-Печерский монастырь',
+            'entity_type_id' => $dbEntityTypes[EntityChildrenTypes::MONASTERY->value],
+            'email' => 'monastery@example.com',
+            'phone' => '+79994500247',
+            'seats' => 30,
+            'is_active' => true,
+            'tour_operator_id' => $operator->getKey(),
+        ]);
+        $entity4->storeGeoLocation(56.3241, 44.0012);
+        $entity4->legalRequisite()->create([
+            'title' => $entity4->title,
+            'legal_name' => $entity4->title,
+            'email' => $entity4->email,
+            'phone' => $entity4->phone,
+        ]);
+        $entity4->attachTaxonomies([
+            $children[EntityChildrenTypes::MONASTERY->value],
+        ]);
+
         // Entity::factory(5)->create();
     }
 }
