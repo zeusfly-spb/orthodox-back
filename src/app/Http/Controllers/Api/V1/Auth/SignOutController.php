@@ -26,7 +26,8 @@ class SignOutController extends Controller
 
             return response()->json(['message' => 'Signed out successfully']);
         } catch (JWTException $e) {
-            return response()->json(['message' => $e->getMessage()], 400);
+            return response()->json(['message' => 'Signed out successfully']);
+            // return response()->json(['message' => $e->getMessage()], 400);
         }
     }
 }
