@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Requests\Auth;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 
 class SignUpRequest extends FormRequest
@@ -33,6 +34,9 @@ class SignUpRequest extends FormRequest
                     ->mixedCase()
                     ->numbers(),
             ],
+            'tour_operator_id' => ['required', 'numeric',
+                Rule::exists('tour_operators', 'id')->where('is_active', true),
+            ],
         ];
     }
 
@@ -58,6 +62,8 @@ class SignUpRequest extends FormRequest
             'password.mixed' => 'Пароль должен содержать хотя бы одну заглавную и одну строчную букву',
             'password.numbers' => 'Пароль должен содержать цифры',
             'password.symbols' => 'Пароль должен содержать специальные символы',
+            'numeric' => 'Поле должно быть числом',
+            'tour_operator_id' => 'Неверное значение',
         ];
     }
 }
