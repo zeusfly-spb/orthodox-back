@@ -61,7 +61,7 @@ class BookingController extends Controller
                         'lastname' => data_get($customerData, 'lastname'),
                         'passport_series' => data_get($customerData, 'passport_series'),
                         'passport_number' => data_get($customerData, 'passport_number'),
-                        'tour_operator_id' => $user->tourOperator->id,
+                        // 'tour_operator_id' => $user->tourOperator->id,
                     ],
                     $customerData
                 );
