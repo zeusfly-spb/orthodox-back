@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Resources\Tour;
 
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -21,9 +22,15 @@ class TourDateResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        $dateEnd = $this->resource->relationLoaded('tour')
+            ? Carbon::parse($this->resource->date)->copy()->addDays($this->resource->tour->duration)->format('Y-m-d')
+            : null;
+
         return [
             // 'tour_id' => $this->resource->tour_id,
             'date' => $this->resource->date,
+            'date_start' => $this->resource->date,
+            'date_end' => $dateEnd,
             // 'seats' => $this->resource->seats,
         ];
     }

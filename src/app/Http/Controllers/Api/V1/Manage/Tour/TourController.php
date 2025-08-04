@@ -26,7 +26,7 @@ class TourController extends Controller
         'taxonomies',
         'services',
         'days.images',
-        'dates',
+        'dates.tour',
         'points.entity',
         'bookings.customers',
         'images',
