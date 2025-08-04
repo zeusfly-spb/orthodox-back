@@ -125,6 +125,6 @@ class BookingController extends Controller
             $customerIds[] = $customer->id;
         }
 
-        $booking->customers()->sync(array_unique($customerIds));
+        $booking->customers()->sync($customerIds);
     }
 }
