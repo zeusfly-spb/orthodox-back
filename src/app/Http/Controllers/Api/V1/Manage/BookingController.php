@@ -41,7 +41,7 @@ class BookingController extends Controller
     public function store(TourBookingStoreRequest $request): TourBookingResource
     {
         $validated = $request->validated();
-        $customers = data_get($request->all(), 'customers', []);
+        $customers = data_get($request->validated(), 'customers', []);
 
         $booking = DB::transaction(function () use ($validated, $customers) {
             $booking = Booking::query()->create([
@@ -61,7 +61,7 @@ class BookingController extends Controller
                         'lastname' => data_get($customerData, 'lastname'),
                         'passport_series' => data_get($customerData, 'passport_series'),
                         'passport_number' => data_get($customerData, 'passport_number'),
-                        // 'tour_operator_id' => $user->tourOperator->id,
+                        'tour_operator_id' => $user->tourOperator->id,
                     ],
                     $customerData
                 );
@@ -94,11 +94,42 @@ class BookingController extends Controller
      */
     public function update(TourBookingStoreRequest $request, string $id): TourBookingResource
     {
-        $item = Booking::query()->with(['tour', 'customers'])->findOrFail($id);
+        $validated = $request->validated();
+        $customers = data_get($request->validated(), 'customers', []);
 
-        $item->update($request->validated());
+        $booking = DB::transaction(function () use ($validated, $customers, $id) {
+            $booking = Booking::with(['tour', 'customers'])->findOrFail($id);
 
-        return new TourBookingResource($item);
+            // Исключаем customers и id тура
+            $booking->update(collect($validated)->except('customers', 'tour_id')->toArray());
+
+            $customerIds = [];
+            foreach ($customers as $customerData) {
+                /** @var User $user */
+                $user = auth()->user();
+
+                $customer = Customer::query()->firstOrCreate(
+                    [
+                        'firstname' => data_get($customerData, 'firstname'),
+                        'lastname' => data_get($customerData, 'lastname'),
+                        'passport_series' => data_get($customerData, 'passport_series'),
+                        'passport_number' => data_get($customerData, 'passport_number'),
+                        'tour_operator_id' => $user->tourOperator->id,
+                    ],
+                    $customerData
+                );
+
+                if (! in_array($customer->id, $customerIds)) {
+                    $customerIds[] = $customer->id;
+                }
+            }
+
+            $booking->customers()->sync($customerIds);
+
+            return $booking->load('customers');
+        });
+
+        return new TourBookingResource($booking);
     }
 
     /**
