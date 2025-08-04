@@ -100,7 +100,7 @@ class EntitySeeder extends Seeder
             'is_active' => true,
             'tour_operator_id' => $operator->getKey(),
         ]);
-        $entity4->storeGeoLocation(56.3241, 44.0012);
+        $entity4->storeGeoLocation(27.6149844301401, 57.8099693034349);
         $entity4->legalRequisite()->create([
             'title' => $entity4->title,
             'legal_name' => $entity4->title,
