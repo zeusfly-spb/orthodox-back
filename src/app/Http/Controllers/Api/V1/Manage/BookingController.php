@@ -50,28 +50,7 @@ class BookingController extends Controller
                 'json_attributes' => data_get($validated, 'json_attributes'),
             ]);
 
-            $customerIds = [];
-            foreach ($customers as $customerData) {
-                /** @var User $user */
-                $user = auth()->user();
-
-                $customer = Customer::query()->firstOrCreate(
-                    [
-                        'firstname' => data_get($customerData, 'firstname'),
-                        'lastname' => data_get($customerData, 'lastname'),
-                        'passport_series' => data_get($customerData, 'passport_series'),
-                        'passport_number' => data_get($customerData, 'passport_number'),
-                        'tour_operator_id' => $user->tourOperator->id,
-                    ],
-                    $customerData
-                );
-
-                if (! in_array($customer->id, $customerIds)) {
-                    $customerIds[] = $customer->id;
-                }
-            }
-
-            $booking->customers()->sync($customerIds);
+            static::syncCustomers($customers, $booking);
 
             return $booking->load('customers');
         });
@@ -100,31 +79,12 @@ class BookingController extends Controller
         $booking = DB::transaction(function () use ($validated, $customers, $id) {
             $booking = Booking::with(['tour', 'customers'])->findOrFail($id);
 
-            // Исключаем customers и id тура
-            $booking->update(collect($validated)->except('customers', 'tour_id')->toArray());
+            $booking->update([
+                'description' => data_get($validated, 'description'),
+                'json_attributes' => data_get($validated, 'json_attributes'),
+            ]);
 
-            $customerIds = [];
-            foreach ($customers as $customerData) {
-                /** @var User $user */
-                $user = auth()->user();
-
-                $customer = Customer::query()->firstOrCreate(
-                    [
-                        'firstname' => data_get($customerData, 'firstname'),
-                        'lastname' => data_get($customerData, 'lastname'),
-                        'passport_series' => data_get($customerData, 'passport_series'),
-                        'passport_number' => data_get($customerData, 'passport_number'),
-                        'tour_operator_id' => $user->tourOperator->id,
-                    ],
-                    $customerData
-                );
-
-                if (! in_array($customer->id, $customerIds)) {
-                    $customerIds[] = $customer->id;
-                }
-            }
-
-            $booking->customers()->sync($customerIds);
+            static::syncCustomers($customers, $booking);
 
             return $booking->load('customers');
         });
@@ -138,5 +98,33 @@ class BookingController extends Controller
     public function destroy(string $id): void
     {
         //
+    }
+
+    /**
+     * Sync Customers
+     */
+    protected static function syncCustomers(mixed $customers, Booking $booking): void
+    {
+        $customerIds = [];
+
+        foreach ($customers as $customerData) {
+            /** @var User $user */
+            $user = auth()->user();
+
+            $customer = Customer::query()->firstOrCreate(
+                [
+                    'firstname' => data_get($customerData, 'firstname'),
+                    'lastname' => data_get($customerData, 'lastname'),
+                    'passport_series' => data_get($customerData, 'passport_series'),
+                    'passport_number' => data_get($customerData, 'passport_number'),
+                    'tour_operator_id' => $user->tourOperator->id,
+                ],
+                $customerData
+            );
+
+            $customerIds[] = $customer->id;
+        }
+
+        $booking->customers()->sync(array_unique($customerIds));
     }
 }
