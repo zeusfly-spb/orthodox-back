@@ -70,14 +70,18 @@ class EntityController extends Controller
      */
     public function store(EntityStoreRequest $request): EntityResource
     {
+        $validated = $request->validated();
+        $storeData = data_forget($validated, 'parameters');
+        $parameters = data_get($request->validated(), 'parameters', []);
+
         /** @var User $user */
         $user = Auth::user();
         $modelId = null;
 
-        DB::transaction(function () use ($request, $user, &$modelId): void {
+        DB::transaction(function () use ($storeData, $parameters, $user, &$modelId): void {
             /** @var Entity $model */
-            $model = $user->tourOperator->entities()->create($request->except(static::REQUEST_EXCEPTS));
-            $this->syncParameters($model, $request->input('parameters'));
+            $model = $user->tourOperator->entities()->create($storeData);
+            $this->syncParameters($model, $parameters);
             $modelId = $model->getKey();
         });
 
@@ -103,9 +107,13 @@ class EntityController extends Controller
     {
         $model = Entity::query()->findOrFail($id);
 
-        DB::transaction(function () use ($request, $model): void {
-            $model->update($request->except(static::REQUEST_EXCEPTS));
-            $this->syncParameters($model, $request->input('parameters'));
+        $validated = $request->validated();
+        $storeData = data_forget($validated, 'parameters');
+        $parameters = data_get($request->validated(), 'parameters', []);
+
+        DB::transaction(function () use ($storeData, $parameters, $model): void {
+            $model->update($storeData);
+            $this->syncParameters($model, $parameters);
         });
 
         $freshModel = Entity::with(static::RELATIONS)->findOrFail($model->getKey());
