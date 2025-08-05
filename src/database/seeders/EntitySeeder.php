@@ -39,7 +39,7 @@ class EntitySeeder extends Seeder
             'is_active' => true,
             'tour_operator_id' => $operator->getKey(),
         ]);
-        $entity->storeGeoLocation(56.3287, 44.0020);
+        $entity->storeGeoLocation(54.6269, 39.7126);
         $entity->storeGeoArea($polygonArr);
         $entity->legalRequisite()->create([
             'title' => $entity->title,
@@ -60,7 +60,7 @@ class EntitySeeder extends Seeder
             'is_active' => true,
             'tour_operator_id' => $operator->getKey(),
         ]);
-        $entity2->storeGeoLocation(56.3265, 44.0053);
+        $entity2->storeGeoLocation(55.7558, 37.6176);
         $entity2->legalRequisite()->create([
             'title' => $entity2->title,
             'legal_name' => $entity2->title,
@@ -80,7 +80,7 @@ class EntitySeeder extends Seeder
             'is_active' => true,
             'tour_operator_id' => $operator->getKey(),
         ]);
-        $entity3->storeGeoLocation(56.3241, 44.0012);
+        $entity3->storeGeoLocation(56.8389, 60.5975);
         $entity3->legalRequisite()->create([
             'title' => $entity3->title,
             'legal_name' => $entity3->title,
