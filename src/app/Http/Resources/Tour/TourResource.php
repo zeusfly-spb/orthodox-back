@@ -9,6 +9,7 @@ use App\Models\Tour\TourDate;
 use App\Models\Tour\TourDay;
 use App\Models\Tour\TourPoint;
 use App\Models\Tour\TourService;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -71,8 +72,8 @@ class TourResource extends JsonResource
             'images' => $this->whenLoaded('images'),
             'uploads' => $this->whenLoaded('uploads'),
             'is_active' => $this->resource->is_active,
-            'created_at' => $this->resource->created_at,
-            'updated_at' => $this->resource->updated_at,
+            'created_at' => Carbon::parse($this->resource->created_at)->format('Y-m-d'),
+            'updated_at' => Carbon::parse($this->resource->updated_at)->format('Y-m-d'),
         ];
     }
 

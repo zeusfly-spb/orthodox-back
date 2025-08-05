@@ -6,6 +6,7 @@ namespace App\Http\Resources\Customer;
 
 use App\Http\Resources\Tour\TourBookingResource;
 use App\Http\Resources\Tour\TourOperatorResource;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -28,9 +29,9 @@ use Illuminate\Http\Resources\Json\JsonResource;
  * @property string|null $passport_address
  * @property string $gender
  * @property string $snils
- * @property \Carbon\Carbon $created_at
- * @property \Carbon\Carbon $updated_at
- * @property \Carbon\Carbon|null $deleted_at
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
+ * @property Carbon|null $deleted_at
  */
 class CustomerResource extends JsonResource
 {
@@ -65,8 +66,8 @@ class CustomerResource extends JsonResource
             'tour_operator' => new TourOperatorResource($this->whenLoaded('tourOperator')),
             'bookings' => TourBookingResource::collection($this->whenLoaded('bookings')),
 
-            'created_at' => $this->created_at,
-            'updated_at' => $this->updated_at,
+            'created_at' => Carbon::parse($this->created_at)->format('Y-m-d'),
+            'updated_at' => Carbon::parse($this->updated_at)->format('Y-m-d'),
             'deleted_at' => $this->whenNotNull($this->deleted_at),
         ];
     }

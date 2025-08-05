@@ -52,7 +52,7 @@ class BookingController extends Controller
 
             static::syncCustomers($customers, $booking);
 
-            return $booking->load('customers');
+            return $booking->load('tour', 'customers');
         });
 
         return new TourBookingResource($booking);
@@ -77,7 +77,7 @@ class BookingController extends Controller
         $customers = data_get($request->validated(), 'customers', []);
 
         $booking = DB::transaction(function () use ($validated, $customers, $id) {
-            $booking = Booking::with(['tour', 'customers'])->findOrFail($id);
+            $booking = Booking::query()->findOrFail($id);
 
             $booking->update([
                 'description' => data_get($validated, 'description'),
@@ -86,7 +86,7 @@ class BookingController extends Controller
 
             static::syncCustomers($customers, $booking);
 
-            return $booking->load('customers');
+            return $booking->load('tour', 'customers');
         });
 
         return new TourBookingResource($booking);
