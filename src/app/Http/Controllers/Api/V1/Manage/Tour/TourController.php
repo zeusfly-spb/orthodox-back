@@ -15,6 +15,7 @@ use App\Models\Tour\Tour;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Spatie\QueryBuilder\AllowedFilter;
@@ -83,8 +84,11 @@ class TourController extends Controller
         $modelId = null;
 
         DB::transaction(function () use ($request, $user, &$modelId): void {
+            $validated = $request->validated();
+            $storeData = Arr::except($validated, static::REQUEST_EXCEPTS);
+
             /** @var Tour $model */
-            $model = $user->tourOperator->tours()->create($request->except(static::REQUEST_EXCEPTS));
+            $model = $user->tourOperator->tours()->create($storeData);
 
             $this->syncDates($model, $request->input('dates'));
             $this->syncDays($model, $request->input('days'));
@@ -115,7 +119,10 @@ class TourController extends Controller
         $model = Tour::query()->findOrFail($id);
 
         DB::transaction(function () use ($request, $model): void {
-            $model->update($request->except(static::REQUEST_EXCEPTS));
+            $validated = $request->validated();
+            $storeData = Arr::except($validated, static::REQUEST_EXCEPTS);
+
+            $model->update($storeData);
 
             $this->syncDates($model, $request->input('dates'), true);
             $this->syncDays($model, $request->input('days'), true);
