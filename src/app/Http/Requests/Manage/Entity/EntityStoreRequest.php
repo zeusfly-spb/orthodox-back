@@ -38,7 +38,10 @@ class EntityStoreRequest extends FormRequest
             'okpo' => ['nullable', 'digits_between:8,10'],
             'legal_address' => ['nullable', 'string', 'max:255'],
             'real_address' => ['nullable', 'string', 'max:255'],
+            'latitude' => ['nullable', 'numeric'],
+            'longitude' => ['nullable', 'numeric'],
             'parameters' => ['nullable', 'array'],
+            'parameters.entityType' => ['required', 'integer'],
             'parameters.*' => [
                 'required',
                 'integer',
@@ -90,6 +93,7 @@ class EntityStoreRequest extends FormRequest
             'string' => 'Поле должно быть строкой',
             'digits_between' => 'Поле должно содержать от :min до :max цифр.',
             'array' => 'Поле должно быть массивом',
+            'numeric' => 'Поле должно быть числом',
             'parameters.*.required' => 'Необходимо выбрать значение',
             'parameters.*.integer' => 'Значение должно быть числом',
         ];

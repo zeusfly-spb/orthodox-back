@@ -15,6 +15,7 @@ use App\Models\ReferenceTaxonomy;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Spatie\QueryBuilder\AllowedFilter;
@@ -34,6 +35,8 @@ class EntityController extends Controller
 
     protected const array REQUEST_EXCEPTS = [
         'parameters',
+        'latitude',
+        'longitude',
     ];
 
     /**
@@ -71,17 +74,20 @@ class EntityController extends Controller
     public function store(EntityStoreRequest $request): EntityResource
     {
         $validated = $request->validated();
-        $storeData = data_forget($validated, 'parameters');
+        $storeData = Arr::except($validated, static::REQUEST_EXCEPTS);
         $parameters = data_get($request->validated(), 'parameters', []);
+        $lat = data_get($request->validated(), 'latitude');
+        $lng = data_get($request->validated(), 'longitude');
 
         /** @var User $user */
         $user = Auth::user();
         $modelId = null;
 
-        DB::transaction(function () use ($storeData, $parameters, $user, &$modelId): void {
+        DB::transaction(function () use ($storeData, $parameters, $lat, $lng, $user, &$modelId): void {
             /** @var Entity $model */
             $model = $user->tourOperator->entities()->create($storeData);
             $this->syncParameters($model, $parameters);
+            $model->storeGeoLocation((float) $lat, (float) $lng);
             $modelId = $model->getKey();
         });
 
@@ -108,12 +114,15 @@ class EntityController extends Controller
         $model = Entity::query()->findOrFail($id);
 
         $validated = $request->validated();
-        $storeData = data_forget($validated, 'parameters');
+        $storeData = Arr::except($validated, static::REQUEST_EXCEPTS);
         $parameters = data_get($request->validated(), 'parameters', []);
+        $lat = data_get($request->validated(), 'latitude');
+        $lng = data_get($request->validated(), 'longitude');
 
-        DB::transaction(function () use ($storeData, $parameters, $model): void {
+        DB::transaction(function () use ($storeData, $parameters, $lat, $lng, $model): void {
             $model->update($storeData);
             $this->syncParameters($model, $parameters);
+            $model->storeGeoLocation((float) $lat, (float) $lng);
         });
 
         $freshModel = Entity::with(static::RELATIONS)->findOrFail($model->getKey());
