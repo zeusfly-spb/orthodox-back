@@ -28,7 +28,7 @@ class TourController extends Controller
         'services',
         'days.images',
         'dates.tour',
-        'points.entity',
+        'points.entity.geoLocation',
         'bookings.customers',
         'images',
         'uploads',
