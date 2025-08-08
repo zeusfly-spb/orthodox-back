@@ -20,6 +20,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Spatie\QueryBuilder\AllowedFilter;
 use Spatie\QueryBuilder\QueryBuilder;
+use Throwable;
 
 class TourController extends Controller
 {
@@ -47,7 +48,7 @@ class TourController extends Controller
     public function index(Request $request): PaginatedResourceWrapper
     {
         $collection = QueryBuilder::for(Tour::class)
-            ->with(static::RELATIONS)
+            ->with(array_filter(static::RELATIONS, static fn ($val): bool => $val !== 'bookings.customers'))
             ->allowedFilters([
                 AllowedFilter::exact('tourType.id'),
                 AllowedFilter::partial('tourType.title'),
@@ -76,6 +77,8 @@ class TourController extends Controller
 
     /**
      * Store a newly created resource in storage.
+     *
+     * @throws Throwable
      */
     public function store(TourStoreRequest $request): TourResource
     {
@@ -113,6 +116,8 @@ class TourController extends Controller
 
     /**
      * Update the specified resource in storage.
+     *
+     * @throws Throwable
      */
     public function update(TourStoreRequest $request, string $id): TourResource
     {

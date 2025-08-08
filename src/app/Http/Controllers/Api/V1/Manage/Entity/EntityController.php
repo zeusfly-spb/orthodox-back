@@ -20,6 +20,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Spatie\QueryBuilder\AllowedFilter;
 use Spatie\QueryBuilder\QueryBuilder;
+use Throwable;
 
 class EntityController extends Controller
 {
@@ -45,7 +46,7 @@ class EntityController extends Controller
     public function index(Request $request): PaginatedResourceWrapper
     {
         $collection = QueryBuilder::for(Entity::class)
-            ->with(static::RELATIONS)
+            ->with(array_filter(static::RELATIONS, static fn ($val): bool => $val !== 'bankAccounts'))
             ->allowedFilters([
                 AllowedFilter::exact('entityType.id'),
                 AllowedFilter::partial('entityType.title'),
@@ -70,6 +71,8 @@ class EntityController extends Controller
 
     /**
      * Store a newly created resource in storage.
+     *
+     * @throws Throwable
      */
     public function store(EntityStoreRequest $request): EntityResource
     {
@@ -108,6 +111,8 @@ class EntityController extends Controller
 
     /**
      * Update the specified resource in storage.
+     *
+     * @throws Throwable
      */
     public function update(EntityStoreRequest $request, string $id): EntityResource
     {
