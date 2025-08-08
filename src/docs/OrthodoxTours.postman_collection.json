@@ -51,6 +51,11 @@
 									],
 									"query": [
 										{
+											"key": "filter[tourTransport.id]",
+											"value": "38",
+											"disabled": true
+										},
+										{
 											"key": "filter[tourTransport.title]",
 											"value": "пеший",
 											"disabled": true
@@ -67,17 +72,22 @@
 										},
 										{
 											"key": "filter[tourType.title]",
-											"value": "Регулярный",
-											"disabled": true
-										},
-										{
-											"key": "filter[tourTransport.id]",
-											"value": "38",
+											"value": "Под запрос",
 											"disabled": true
 										},
 										{
 											"key": "filter[tourType.slug]",
 											"value": "periodiceski",
+											"disabled": true
+										},
+										{
+											"key": "filter[tourType.id]",
+											"value": "11",
+											"disabled": true
+										},
+										{
+											"key": "filter[title]",
+											"value": "Гастроном",
 											"disabled": true
 										}
 									]
@@ -155,6 +165,107 @@
 							"request": {
 								"method": "GET",
 								"header": [],
+								"url": {
+									"raw": "{{base_url}}/manage/tours/{{id}}",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"manage",
+										"tours",
+										"{{id}}"
+									]
+								},
+								"description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+							},
+							"response": []
+						},
+						{
+							"name": "Create Tour",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"title\": \"Вот вам новый тур\",\r\n    \"route\": \"Troyport - Winnifredmouth\",\r\n    \"price\": 7990,\r\n    \"duration\": 3,\r\n    \"description\": \"Tempore qui delectus dolores sint ut sit rem. Minus laborum voluptatibus fugit eum ut et sequi. Laborum est dolores nam quo sunt rerum.\",\r\n    \"is_active\": false,\r\n    \"dates\": [\r\n        \"2025-08-07\",\r\n        \"2025-08-14\",\r\n        \"2025-08-18\"\r\n    ],\r\n    \"days\": [\r\n        {\r\n            \"title\": \"День 1: Основная программа\",\r\n            \"description\": \"Основная экскурсионная программа\"\r\n        },\r\n        {\r\n            \"title\": \"День 2: Дополнительная программа\",\r\n            \"description\": \"Дополнительные экскурсии и мероприятия\"\r\n        }\r\n    ],\r\n    \"parameters\": {\r\n        \"tourType\": 17,\r\n        \"tourCategory\": 20,\r\n        \"tourTransport\": 26,\r\n        \"tourStatus\": 35\r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/manage/tours",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"manage",
+										"tours"
+									]
+								},
+								"description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+							},
+							"response": []
+						},
+						{
+							"name": "UpdateTour by ID",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"title\": \"Иной тур.\",\r\n    \"route\": \"Troyport - Winnifredmouth\",\r\n    \"price\": 7990,\r\n    \"duration\": 3,\r\n    \"description\": \"Tempore qui delectus dolores sint ut sit rem. Minus laborum voluptatibus fugit eum ut et sequi. Laborum est dolores nam quo sunt rerum.\",\r\n    \"is_active\": false,\r\n    \"dates\": [\r\n        \"2025-08-07\",\r\n        \"2025-08-14\",\r\n        \"2025-08-18\"\r\n    ],\r\n    \"days\": [\r\n        {\r\n            \"title\": \"День 1: Основная программа\",\r\n            \"description\": \"Основная экскурсионная программа\"\r\n        },\r\n        {\r\n            \"title\": \"День 2: Дополнительная программа\",\r\n            \"description\": \"Дополнительные экскурсии и мероприятия\"\r\n        }\r\n    ],\r\n    \"parameters\": {\r\n        \"tourType\": 17,\r\n        \"tourCategory\": 20,\r\n        \"tourTransport\": 26,\r\n        \"tourStatus\": 35\r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
 								"url": {
 									"raw": "{{base_url}}/manage/tours/{{id}}",
 									"host": [
@@ -443,6 +554,107 @@
 							"request": {
 								"method": "GET",
 								"header": [],
+								"url": {
+									"raw": "{{base_url}}/manage/entities/{{id}}",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"manage",
+										"entities",
+										"{{id}}"
+									]
+								},
+								"description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+							},
+							"response": []
+						},
+						{
+							"name": "Create Entity",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"title\": \"Гостиница Москва\",\r\n    \"description\": \"описание\",\r\n    \"phone\": \"+7 (911) 143-82-00\",\r\n    \"email\": \"notify@jkjkk.ru\",\r\n    \"latitude\": \"54.59\",\r\n    \"longitude\": \"61.80\",\r\n    \"parameters\": {\r\n        \"entityType\": 41\r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/manage/entities",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"manage",
+										"entities"
+									]
+								},
+								"description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+							},
+							"response": []
+						},
+						{
+							"name": "Update Entity By ID",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"title\": \"Гостиница Москва\",\r\n    \"description\": \"описание\",\r\n    \"phone\": \"+7 (911) 143-82-00\",\r\n    \"email\": \"notify@jkjkk.ru\",\r\n    \"latitude\": \"54.5986308300\",\r\n    \"longitude\": \"61.8031461607\",\r\n    \"parameters\": {\r\n        \"entityType\": 41\r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
 								"url": {
 									"raw": "{{base_url}}/manage/entities/{{id}}",
 									"host": [
@@ -1813,6 +2025,26 @@
 							"response": []
 						},
 						{
+							"name": "Manager by ID",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/manage/operator/managers/3",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"manage",
+										"operator",
+										"managers",
+										"3"
+									]
+								}
+							},
+							"response": []
+						},
+						{
 							"name": "Uploads",
 							"request": {
 								"method": "GET",
@@ -1917,26 +2149,6 @@
 								}
 							},
 							"response": []
-						},
-						{
-							"name": "Manager by ID",
-							"request": {
-								"method": "GET",
-								"header": [],
-								"url": {
-									"raw": "{{base_url}}/manage/operator/managers/3",
-									"host": [
-										"{{base_url}}"
-									],
-									"path": [
-										"manage",
-										"operator",
-										"managers",
-										"3"
-									]
-								}
-							},
-							"response": []
 						}
 					]
 				}
@@ -1974,7 +2186,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n\t\"email\": \"admin@example.com\",\r\n\t\"password\": \"password\"\r\n}",
+							"raw": "{\r\n\t\"email\": \"tour-admin@example.com\",\r\n\t\"password\": \"password\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -2024,7 +2236,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"name\": \"Slavmin\",\r\n\t\"email\": \"example20@example.com\",\r\n\t\"password\": \"passWord236\",\r\n    \"password_confirmation\": \"passWord236\",\r\n    \"tour_operator_id\": \"15\"\r\n}",
+							"raw": "{\r\n    \"name\": \"Slavmin\",\r\n    \"email\": \"example20@example.com\",\r\n    \"password\": \"passWord236\",\r\n    \"password_confirmation\": \"passWord236\",\r\n    \"tour_operator_id\": \"1\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -2138,66 +2350,6 @@
 				},
 				{
 					"name": "Reset password",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									""
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						},
-						{
-							"listen": "prerequest",
-							"script": {
-								"exec": [
-									""
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"password\": \"password\",\r\n    \"password_confirmation\": \"password\"\r\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{base_url}}/auth/reset-password?token=987e86f0bb7b51aee48b7fcb0679f154522df548bbc66f0846e9593e2624dbfb&email=admin@example.com",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"auth",
-								"reset-password"
-							],
-							"query": [
-								{
-									"key": "token",
-									"value": "987e86f0bb7b51aee48b7fcb0679f154522df548bbc66f0846e9593e2624dbfb"
-								},
-								{
-									"key": "email",
-									"value": "admin@example.com"
-								}
-							]
-						},
-						"description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
-					},
-					"response": []
-				},
-				{
-					"name": "Refresh token",
 					"event": [
 						{
 							"listen": "test",
@@ -2588,7 +2740,8 @@
 		{
 			"key": "auth-token",
 			"value": "",
-			"type": "string"
+			"type": "string",
+			"disabled": true
 		}
 	]
 }
