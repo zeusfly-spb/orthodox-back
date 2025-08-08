@@ -12,12 +12,25 @@ use Illuminate\Http\Request;
 
 class TourOperatorIndexController extends Controller
 {
+    protected const array RELATIONS = [
+        'legalRequisite',
+        'bankAccounts',
+        'managers',
+        'uploads',
+    ];
+
+    protected const array REQUEST_EXCEPTS = [
+        'requisites',
+        'latitude',
+        'longitude',
+    ];
+
     /**
      * Display a listing of the resource.
      */
     public function index(Request $request): TourOperatorResource
     {
-        $model = TourOperator::with(['legalRequisite', 'bankAccounts', 'managers'])->firstOrFail();
+        $model = TourOperator::with(array_filter(static::RELATIONS, static fn ($val): bool => $val !== 'uploads'))->firstOrFail();
 
         return new TourOperatorResource($model);
     }
@@ -35,7 +48,7 @@ class TourOperatorIndexController extends Controller
      */
     public function show(string $id): TourOperatorResource
     {
-        $model = TourOperator::with(['legalRequisite', 'bankAccounts', 'managers', 'uploads'])->findOrFail($id);
+        $model = TourOperator::with(static::RELATIONS)->findOrFail($id);
 
         return new TourOperatorResource($model);
     }
