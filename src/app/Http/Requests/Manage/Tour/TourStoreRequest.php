@@ -6,6 +6,7 @@ namespace App\Http\Requests\Manage\Tour;
 
 use App\Models\ReferenceTaxonomy;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class TourStoreRequest extends FormRequest
 {
@@ -55,6 +56,15 @@ class TourStoreRequest extends FormRequest
                     }
                 },
             ],
+            'points' => ['nullable', 'array'],
+            'points.*.entity' => ['required', 'array'],
+            'points.*.entity.id' => [
+                'required',
+                'integer',
+                Rule::exists('entities', 'id')
+                    ->where('tour_operator_id', $tourOperatorId)
+                    ->where(fn ($query) => $query->where('is_active', true)),
+            ],
         ];
     }
 
@@ -77,6 +87,8 @@ class TourStoreRequest extends FormRequest
             'array' => 'Поле должно быть массивом',
             'parameters.*.required' => 'Необходимо выбрать значение',
             'parameters.*.integer' => 'Значение должно быть числом',
+            'points.*.entity.id.integer' => 'Значение должно быть числом',
+            'points.*.entity.id.exists' => 'Неверное значение',
         ];
     }
 
