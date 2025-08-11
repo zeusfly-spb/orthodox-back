@@ -13,6 +13,7 @@ use App\Http\Resources\Tour\TourResource;
 use App\Models\ReferenceTaxonomy;
 use App\Models\Tour\Tour;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Arr;
@@ -131,6 +132,7 @@ class TourController extends Controller
 
             $this->syncDates($model, $request->input('dates'), true);
             $this->syncDays($model, $request->input('days'), true);
+            $this->syncPoints($model, $request->input('points'));
             $this->syncParameters($model, $request->input('parameters'));
         });
 
@@ -217,5 +219,33 @@ class TourController extends Controller
         }
 
         $tour->days()->createManyQuietly($daysData);
+    }
+
+    /**
+     * Создать или обновить объекты тура
+     */
+    protected function syncPoints(Tour $tour, ?array $points): void
+    {
+        if ($points === null || $points === []) {
+            return;
+        }
+
+        $tour->points()->delete();
+
+        $pointsData = [];
+
+        foreach ($points as $index => $point) {
+            $time = data_get($point, 'time');
+
+            $pointsData[] = [
+                'entity_id' => data_get($point, 'entity.id'),
+                'title' => data_get($point, 'title'),
+                'description' => data_get($point, 'description'),
+                'time' => $time ? Carbon::parse($time)->toTimeString() : null,
+                'order_column' => $index + 1,
+            ];
+        }
+
+        $tour->points()->createManyQuietly($pointsData);
     }
 }
