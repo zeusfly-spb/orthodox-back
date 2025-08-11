@@ -23,7 +23,7 @@ class TourDateResource extends JsonResource
     public function toArray(Request $request): array
     {
         $dateEnd = $this->resource->relationLoaded('tour')
-            ? Carbon::parse($this->resource->date)->copy()->addDays($this->resource->tour->duration)->format('Y-m-d')
+            ? Carbon::parse($this->resource->date)->copy()->addDays($this->resource->tour->duration - 1)->format('Y-m-d')
             : null;
 
         return [
