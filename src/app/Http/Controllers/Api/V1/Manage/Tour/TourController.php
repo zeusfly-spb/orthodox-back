@@ -96,6 +96,7 @@ class TourController extends Controller
 
             $this->syncDates($model, $request->input('dates'));
             $this->syncDays($model, $request->input('days'));
+            $this->syncPoints($model, $request->input('points'));
             $this->syncParameters($model, $request->input('parameters'));
             $modelId = $model->getKey();
         });
