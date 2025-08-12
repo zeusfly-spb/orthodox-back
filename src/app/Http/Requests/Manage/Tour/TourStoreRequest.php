@@ -57,8 +57,7 @@ class TourStoreRequest extends FormRequest
                 },
             ],
             'points' => ['nullable', 'array'],
-            'points.*.entity' => ['required', 'array'],
-            'points.*.entity.id' => [
+            'points.*.entity_id' => [
                 'required',
                 'integer',
                 Rule::exists('entities', 'id')
@@ -87,8 +86,8 @@ class TourStoreRequest extends FormRequest
             'array' => 'Поле должно быть массивом',
             'parameters.*.required' => 'Необходимо выбрать значение',
             'parameters.*.integer' => 'Значение должно быть числом',
-            'points.*.entity.id.integer' => 'Значение должно быть числом',
-            'points.*.entity.id.exists' => 'Неверное значение',
+            'points.*.entity_id.integer' => 'Значение должно быть числом',
+            'points.*.entity_id.exists' => 'Неверное значение',
         ];
     }
 

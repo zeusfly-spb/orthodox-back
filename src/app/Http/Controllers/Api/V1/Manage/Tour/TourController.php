@@ -239,7 +239,7 @@ class TourController extends Controller
             $time = data_get($point, 'time');
 
             $pointsData[] = [
-                'entity_id' => data_get($point, 'entity.id'),
+                'entity_id' => data_get($point, 'entity_id'),
                 'title' => data_get($point, 'title'),
                 'description' => data_get($point, 'description'),
                 'time' => $time ? Carbon::parse($time)->toTimeString() : null,
