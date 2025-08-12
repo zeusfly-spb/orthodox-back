@@ -231,7 +231,9 @@ class TourController extends Controller
             return;
         }
 
-        $tour->points()->delete();
+        if ($tour->points()->exists()) {
+            $tour->points()->delete();
+        }
 
         $pointsData = [];
 
