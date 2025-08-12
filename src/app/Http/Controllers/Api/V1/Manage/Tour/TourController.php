@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\V1\Manage\Tour;
 
+use App\Contracts\TourServiceInterface;
 use App\Enums\TourTypes;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Manage\Tour\TourStoreRequest;
@@ -13,7 +14,6 @@ use App\Http\Resources\Tour\TourResource;
 use App\Models\ReferenceTaxonomy;
 use App\Models\Tour\Tour;
 use App\Models\User;
-use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Arr;
@@ -42,6 +42,11 @@ class TourController extends Controller
         'points',
         'parameters',
     ];
+
+    public function __construct(private readonly TourServiceInterface $tourService)
+    {
+        //
+    }
 
     /**
      * Display a listing of the resource.
@@ -83,27 +88,7 @@ class TourController extends Controller
      */
     public function store(TourStoreRequest $request): TourResource
     {
-        /** @var User $user */
-        $user = Auth::user();
-        $modelId = null;
-
-        DB::transaction(function () use ($request, $user, &$modelId): void {
-            $validated = $request->validated();
-            $storeData = Arr::except($validated, static::REQUEST_EXCEPTS);
-
-            /** @var Tour $model */
-            $model = $user->tourOperator->tours()->create($storeData);
-
-            $this->syncDates($model, $request->input('dates'));
-            $this->syncDays($model, $request->input('days'));
-            $this->syncPoints($model, $request->input('points'));
-            $this->syncParameters($model, $request->input('parameters'));
-            $modelId = $model->getKey();
-        });
-
-        $freshModel = Tour::with(static::RELATIONS)->findOrFail($modelId);
-
-        return new TourResource($freshModel);
+        return $this->saveTour($request);
     }
 
     /**
@@ -125,21 +110,7 @@ class TourController extends Controller
     {
         $model = Tour::query()->findOrFail($id);
 
-        DB::transaction(function () use ($request, $model): void {
-            $validated = $request->validated();
-            $storeData = Arr::except($validated, static::REQUEST_EXCEPTS);
-
-            $model->update($storeData);
-
-            $this->syncDates($model, $request->input('dates'), true);
-            $this->syncDays($model, $request->input('days'), true);
-            $this->syncPoints($model, $request->input('points'));
-            $this->syncParameters($model, $request->input('parameters'));
-        });
-
-        $freshModel = Tour::with(static::RELATIONS)->find($model->getKey());
-
-        return new TourResource($freshModel);
+        return $this->saveTour($request, $model);
     }
 
     /**
@@ -165,90 +136,34 @@ class TourController extends Controller
     }
 
     /**
-     * Sync parameters of the resource.
+     * Save tour
+     *
+     * @throws Throwable
      */
-    protected function syncParameters(Tour $model, ?array $parameters): void
+    private function saveTour(TourStoreRequest $request, ?Tour $tour = null): TourResource
     {
-        if ($parameters === null || $parameters === []) {
-            return;
-        }
+        /** @var User $user */
+        $user = Auth::user();
 
-        $model->syncTaxonomies(array_values($parameters));
-    }
+        $model = DB::transaction(function () use ($request, $user, $tour) {
+            $validated = $request->validated();
+            $storeData = Arr::except($validated, static::REQUEST_EXCEPTS);
 
-    /**
-     * Создать или обновить даты тура
-     */
-    protected function syncDates(Tour $tour, ?array $dates, bool $isUpdate = false): void
-    {
-        if ($dates === null || $dates === []) {
-            return;
-        }
+            if ($tour instanceof Tour) {
+                $tour->update($storeData);
+                $model = $tour;
+            } else {
+                $model = $user->tourOperator->tours()->create($storeData);
+            }
 
-        if ($isUpdate && $tour->dates()->exists()) {
-            $tour->dates()->delete();
-        }
+            $this->tourService->syncDates($model, $request->input('dates'), (bool) $tour);
+            $this->tourService->syncDays($model, $request->input('days'), (bool) $tour);
+            $this->tourService->syncPoints($model, $request->input('points'), (bool) $tour);
+            $this->tourService->syncParameters($model, $request->input('parameters'));
 
-        $datesData = array_map(fn ($date): array => [
-            'date' => $date,
-        ], $dates);
+            return $model;
+        });
 
-        $tour->dates()->createManyQuietly($datesData);
-    }
-
-    /**
-     * Создать или обновить дни тура
-     */
-    protected function syncDays(Tour $tour, ?array $days, bool $isUpdate = false): void
-    {
-        if ($days === null || $days === []) {
-            return;
-        }
-
-        if ($isUpdate && $tour->days()->exists()) {
-            $tour->days()->delete();
-        }
-
-        $daysData = [];
-
-        foreach ($days as $index => $day) {
-            $daysData[] = [
-                'title' => data_get($day, 'title'),
-                'description' => data_get($day, 'description'),
-                'order_column' => $index + 1,
-            ];
-        }
-
-        $tour->days()->createManyQuietly($daysData);
-    }
-
-    /**
-     * Создать или обновить объекты тура
-     */
-    protected function syncPoints(Tour $tour, ?array $points): void
-    {
-        if ($points === null || $points === []) {
-            return;
-        }
-
-        if ($tour->points()->exists()) {
-            $tour->points()->delete();
-        }
-
-        $pointsData = [];
-
-        foreach ($points as $index => $point) {
-            $time = data_get($point, 'time');
-
-            $pointsData[] = [
-                'entity_id' => data_get($point, 'entity_id'),
-                'title' => data_get($point, 'title'),
-                'description' => data_get($point, 'description'),
-                'time' => $time ? Carbon::parse($time)->toTimeString() : null,
-                'order_column' => $index + 1,
-            ];
-        }
-
-        $tour->points()->createManyQuietly($pointsData);
+        return new TourResource($model->load(static::RELATIONS));
     }
 }
