@@ -35,12 +35,10 @@ return [
         ],
     ],
 
-    'auto_ru_api' => [
-        'client_id' => env('SERVICES_AUTORU_CLIENT_ID'),
-        'client_secret' => env('SERVICES_AUTORU_CLIENT_SECRET'),
-        'base_url' => env('SERVICES_AUTORU_BASE_URL'),
-        'auth_url' => env('SERVICES_AUTORU_AUTH_URL', '/oauth/token'),
-        'url_suffix' => env('SERVICES_AUTORU_URL_SUFFIX', '/api/v1'),
+    'dadata' => [
+        'api_key' => env('DADATA_API_KEY'),
+        'secret_key' => env('DADATA_SECRET_KEY'),
+        'geo_coding_url' => env('DADATA_GEO_CODING_URL', 'https://cleaner.dadata.ru/api/v1/clean/address'),
     ],
 
 ];
