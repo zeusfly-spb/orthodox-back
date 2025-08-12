@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Http;
 
 class DaDataService
 {
-    private int $timeout = 15;
+    private int $timeout = 10;
 
     private readonly ?PendingRequest $httpClient;
 
