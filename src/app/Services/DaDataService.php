@@ -6,6 +6,7 @@ namespace App\Services;
 
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\PendingRequest;
+use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\Http;
 
 class DaDataService
@@ -17,28 +18,26 @@ class DaDataService
     public function __construct()
     {
         $headers = [
-            'Content-Type' => 'application/json',
-            'Accept' => 'application/json',
             'Authorization' => 'Token '.static::getApiKey(),
+            'X-Secret' => static::getSecretKey(),
         ];
 
-        if (static::getSecretKey() !== null) {
-            $headers['X-Secret'] = static::getSecretKey();
-        }
-
-        $this->httpClient = Http::withHeaders($headers)->timeout($this->timeout);
+        $this->httpClient = Http::acceptJson()->withHeaders($headers)->timeout($this->timeout);
     }
 
     /**
-     * @throws ConnectionException
+     * @return array{lat: ?float, lon: ?float}
+     *
+     * @throws ConnectionException|RequestException
      */
     public function geoCodeAddress(string $address): array
     {
-        $response = $this->httpClient->post(static::getGeoCodingUrl(), [$address]);
+        $response = $this->httpClient
+            ->post(static::getGeoCodingUrl(), [$address])
+            ->throw()
+            ->json();
 
-        $responseArr = $response->json();
-
-        $firstElement = reset($responseArr);
+        $firstElement = reset($response);
 
         return [
             'lat' => data_get($firstElement, 'geo_lat'),
