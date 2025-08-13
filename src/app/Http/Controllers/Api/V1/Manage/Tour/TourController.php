@@ -71,16 +71,7 @@ class TourController extends Controller
         /** @var User $user */
         $user = Auth::user();
 
-        $model = $this->tourService->createOrUpdateTour(
-            $request->validated(),
-            [
-                'dates' => $request->input('dates', []),
-                'days' => $request->input('days', []),
-                'points' => $request->input('points', []),
-                'parameters' => $request->input('parameters', []),
-            ],
-            $user->tourOperator
-        );
+        $model = $this->tourService->createOrUpdateTour($request->validated(), $request->all(), $user->tourOperator);
 
         return new TourResource($model);
     }
