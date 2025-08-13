@@ -16,33 +16,13 @@ use App\Models\Tour\Tour;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
-use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 use Spatie\QueryBuilder\AllowedFilter;
 use Spatie\QueryBuilder\QueryBuilder;
 use Throwable;
 
 class TourController extends Controller
 {
-    protected const array RELATIONS = [
-        'taxonomies',
-        'services',
-        'days.images',
-        'dates.tour',
-        'points.entity.geoLocation',
-        'bookings.customers',
-        'images',
-        'uploads',
-    ];
-
-    protected const array REQUEST_EXCEPTS = [
-        'dates',
-        'days',
-        'points',
-        'parameters',
-    ];
-
     public function __construct(private readonly TourServiceInterface $tourService)
     {
         //
@@ -54,7 +34,7 @@ class TourController extends Controller
     public function index(Request $request): PaginatedResourceWrapper
     {
         $collection = QueryBuilder::for(Tour::class)
-            ->with(array_filter(static::RELATIONS, static fn ($val): bool => $val !== 'bookings.customers'))
+            ->with(array_filter(Tour::RELATIONS, static fn ($val): bool => $val !== 'bookings.customers'))
             ->allowedFilters([
                 AllowedFilter::exact('tourType.id'),
                 AllowedFilter::partial('tourType.title'),
@@ -88,7 +68,21 @@ class TourController extends Controller
      */
     public function store(TourStoreRequest $request): TourResource
     {
-        return $this->saveTour($request);
+        /** @var User $user */
+        $user = Auth::user();
+
+        $model = $this->tourService->createOrUpdateTour(
+            $request->validated(),
+            [
+                'dates' => $request->input('dates', []),
+                'days' => $request->input('days', []),
+                'points' => $request->input('points', []),
+                'parameters' => $request->input('parameters', []),
+            ],
+            $user->tourOperator
+        );
+
+        return new TourResource($model);
     }
 
     /**
@@ -96,7 +90,7 @@ class TourController extends Controller
      */
     public function show(string $id): TourResource
     {
-        $model = Tour::with(static::RELATIONS)->findOrFail($id);
+        $model = Tour::with(Tour::RELATIONS)->findOrFail($id);
 
         return new TourResource($model);
     }
@@ -108,9 +102,14 @@ class TourController extends Controller
      */
     public function update(TourStoreRequest $request, string $id): TourResource
     {
+        /** @var User $user */
+        $user = Auth::user();
+
         $model = Tour::query()->findOrFail($id);
 
-        return $this->saveTour($request, $model);
+        $model = $this->tourService->createOrUpdateTour($request->validated(), $request->all(), $user->tourOperator, $model);
+
+        return new TourResource($model);
     }
 
     /**
@@ -133,37 +132,5 @@ class TourController extends Controller
             ->get();
 
         return TaxonomyResource::collection($collection);
-    }
-
-    /**
-     * Save tour
-     *
-     * @throws Throwable
-     */
-    private function saveTour(TourStoreRequest $request, ?Tour $tour = null): TourResource
-    {
-        /** @var User $user */
-        $user = Auth::user();
-
-        $model = DB::transaction(function () use ($request, $user, $tour) {
-            $validated = $request->validated();
-            $storeData = Arr::except($validated, static::REQUEST_EXCEPTS);
-
-            if ($tour instanceof Tour) {
-                $tour->update($storeData);
-                $model = $tour;
-            } else {
-                $model = $user->tourOperator->tours()->create($storeData);
-            }
-
-            $this->tourService->syncDates($model, $request->input('dates'), (bool) $tour);
-            $this->tourService->syncDays($model, $request->input('days'), (bool) $tour);
-            $this->tourService->syncPoints($model, $request->input('points'), (bool) $tour);
-            $this->tourService->syncParameters($model, $request->input('parameters'));
-
-            return $model;
-        });
-
-        return new TourResource($model->load(static::RELATIONS));
     }
 }

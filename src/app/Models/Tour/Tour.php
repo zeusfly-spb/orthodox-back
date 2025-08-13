@@ -37,6 +37,24 @@ class Tour extends Model
     use HasUploads;
     use HasUuid;
 
+    public const array RELATIONS = [
+        'taxonomies',
+        'services',
+        'days.images',
+        'dates.tour',
+        'points.entity.geoLocation',
+        'bookings.customers',
+        'images',
+        'uploads',
+    ];
+
+    public const array REQUEST_EXCEPTS = [
+        'dates',
+        'days',
+        'points',
+        'parameters',
+    ];
+
     /**
      * The attributes that are mass assignable.
      *

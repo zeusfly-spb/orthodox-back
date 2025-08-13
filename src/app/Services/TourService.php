@@ -6,10 +6,39 @@ namespace App\Services;
 
 use App\Contracts\TourServiceInterface;
 use App\Models\Tour\Tour;
+use App\Models\TourOperator\TourOperator;
 use Carbon\Carbon;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\DB;
+use Throwable;
 
 class TourService implements TourServiceInterface
 {
+    /**
+     * Создать или обновить тур
+     *
+     * @throws Throwable
+     */
+    public function createOrUpdateTour($tourData, $allData, TourOperator $operator, ?Tour $tour = null): Tour
+    {
+        return DB::transaction(function () use ($tourData, $allData, $operator, $tour) {
+            $storeData = Arr::except($tourData, Tour::REQUEST_EXCEPTS);
+
+            if ($tour instanceof Tour) {
+                $tour->update($storeData);
+            } else {
+                $tour = $operator->tours()->create($storeData);
+            }
+
+            $this->syncDates($tour, $allData['dates'] ?? [], (bool) $tour);
+            $this->syncDays($tour, $allData['days'] ?? [], (bool) $tour);
+            $this->syncPoints($tour, $allData['points'] ?? [], (bool) $tour);
+            $this->syncParameters($tour, $allData['parameters'] ?? []);
+
+            return $tour->fresh(Tour::RELATIONS);
+        });
+    }
+
     /**
      * Создать или обновить даты тура
      */
