@@ -19,7 +19,7 @@ class TourService implements TourServiceInterface
      *
      * @throws Throwable
      */
-    public function createOrUpdateTour($tourData, $allData, TourOperator $operator, ?Tour $tour = null): Tour
+    public function createOrUpdateTour(array $tourData, array $allData, TourOperator $operator, ?Tour $tour = null): Tour
     {
         return DB::transaction(function () use ($tourData, $allData, $operator, $tour) {
             $storeData = Arr::except($tourData, Tour::REQUEST_EXCEPTS);
