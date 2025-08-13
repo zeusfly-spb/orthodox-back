@@ -24,29 +24,13 @@ use Throwable;
 
 class EntityController extends Controller
 {
-    protected const array RELATIONS = [
-        'taxonomies',
-        'legalRequisite',
-        'bankAccounts',
-        'geoLocation',
-        'geoArea',
-        'uploads',
-        'images',
-    ];
-
-    protected const array REQUEST_EXCEPTS = [
-        'parameters',
-        'latitude',
-        'longitude',
-    ];
-
     /**
      * Display a listing of the resource.
      */
     public function index(Request $request): PaginatedResourceWrapper
     {
         $collection = QueryBuilder::for(Entity::class)
-            ->with(array_filter(static::RELATIONS, static fn ($val): bool => $val !== 'bankAccounts'))
+            ->with(array_filter(Entity::RELATIONS, static fn ($val): bool => $val !== 'bankAccounts'))
             ->allowedFilters([
                 AllowedFilter::exact('entityType.id'),
                 AllowedFilter::partial('entityType.title'),
@@ -77,7 +61,7 @@ class EntityController extends Controller
     public function store(EntityStoreRequest $request): EntityResource
     {
         $validated = $request->validated();
-        $storeData = Arr::except($validated, static::REQUEST_EXCEPTS);
+        $storeData = Arr::except($validated, Entity::REQUEST_EXCEPTS);
         $parameters = data_get($request->validated(), 'parameters', []);
         $lat = data_get($request->validated(), 'latitude');
         $lng = data_get($request->validated(), 'longitude');
@@ -94,7 +78,7 @@ class EntityController extends Controller
             $modelId = $model->getKey();
         });
 
-        $freshModel = Entity::with(static::RELATIONS)->findOrFail($modelId);
+        $freshModel = Entity::with(Entity::RELATIONS)->findOrFail($modelId);
 
         return new EntityResource($freshModel);
     }
@@ -104,7 +88,7 @@ class EntityController extends Controller
      */
     public function show(string $id): EntityResource
     {
-        $model = Entity::query()->with(static::RELATIONS)->findOrFail($id);
+        $model = Entity::query()->with(Entity::RELATIONS)->findOrFail($id);
 
         return new EntityResource($model);
     }
@@ -119,7 +103,7 @@ class EntityController extends Controller
         $model = Entity::query()->findOrFail($id);
 
         $validated = $request->validated();
-        $storeData = Arr::except($validated, static::REQUEST_EXCEPTS);
+        $storeData = Arr::except($validated, Entity::REQUEST_EXCEPTS);
         $parameters = data_get($request->validated(), 'parameters', []);
         $lat = data_get($request->validated(), 'latitude');
         $lng = data_get($request->validated(), 'longitude');
@@ -130,7 +114,7 @@ class EntityController extends Controller
             $model->storeGeoLocation((float) $lat, (float) $lng);
         });
 
-        $freshModel = Entity::with(static::RELATIONS)->findOrFail($model->getKey());
+        $freshModel = Entity::with(Entity::RELATIONS)->findOrFail($model->getKey());
 
         return new EntityResource($freshModel);
     }

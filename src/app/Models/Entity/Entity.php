@@ -56,6 +56,22 @@ class Entity extends Model
     use HasUuid;
     use SoftDeletes;
 
+    public const array RELATIONS = [
+        'taxonomies',
+        'legalRequisite',
+        'bankAccounts',
+        'geoLocation',
+        'geoArea',
+        'uploads',
+        'images',
+    ];
+
+    public const array REQUEST_EXCEPTS = [
+        'parameters',
+        'latitude',
+        'longitude',
+    ];
+
     /**
      * The attributes that are mass assignable.
      *
