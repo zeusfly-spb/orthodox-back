@@ -38,7 +38,8 @@ return [
     'dadata' => [
         'api_key' => env('DADATA_API_KEY'),
         'secret_key' => env('DADATA_SECRET_KEY'),
-        'geo_coding_url' => env('DADATA_GEO_CODING_URL', 'https://cleaner.dadata.ru/api/v1/clean/address'),
+        'clean_url' => env('DADATA_GEO_CODING_URL', 'https://cleaner.dadata.ru/api/v1/clean'),
+        'suggestions_url' => env('DADATA_GEO_CODING_URL', 'https://suggestions.dadata.ru/suggestions/api/4_1/rs'),
         'timeout' => 10,
     ],
 

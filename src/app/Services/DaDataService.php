@@ -30,10 +30,10 @@ class DaDataService
      *
      * @throws ConnectionException|RequestException
      */
-    public function geoCodeAddress(string $address): array
+    public function geoCodeAddress(string $address, string $url = '/address'): array
     {
         $response = $this->httpClient
-            ->post(static::getGeoCodingUrl(), [$address])
+            ->post(static::getCleanUrl().$url, [$address])
             ->throw()
             ->json();
 
@@ -55,8 +55,8 @@ class DaDataService
         return config('services.dadata.secret_key');
     }
 
-    protected static function getGeoCodingUrl(): ?string
+    protected static function getCleanUrl(): ?string
     {
-        return config('services.dadata.geo_coding_url');
+        return config('services.dadata.clean_url');
     }
 }
