@@ -56,7 +56,7 @@ class DaDataService
         return config('services.dadata.secret_key');
     }
 
-    protected static function getGeoCodingUrl()
+    protected static function getGeoCodingUrl(): ?string
     {
         return config('services.dadata.geo_coding_url');
     }
