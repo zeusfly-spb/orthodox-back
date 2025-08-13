@@ -5,9 +5,12 @@ declare(strict_types=1);
 namespace App\Contracts;
 
 use App\Models\Tour\Tour;
+use App\Models\TourOperator\TourOperator;
 
 interface TourServiceInterface
 {
+    public function createOrUpdateTour(array $tourData, array $allData, TourOperator $operator, ?Tour $tour = null): Tour;
+
     public function syncDates(Tour $model, ?array $dates, bool $isUpdate = false): void;
 
     public function syncDays(Tour $model, ?array $days, bool $isUpdate = false): void;
