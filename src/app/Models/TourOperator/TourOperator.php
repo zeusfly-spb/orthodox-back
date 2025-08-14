@@ -56,6 +56,19 @@ class TourOperator extends Model
     use HasUuid;
     use SoftDeletes;
 
+    public const array RELATIONS = [
+        'legalRequisite',
+        'bankAccounts',
+        'managers',
+        'uploads',
+    ];
+
+    public const array REQUEST_EXCEPTS = [
+        'requisites',
+        'latitude',
+        'longitude',
+    ];
+
     /**
      * The attributes that are mass assignable.
      *
