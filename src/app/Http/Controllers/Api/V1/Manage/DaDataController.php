@@ -13,16 +13,21 @@ use Illuminate\Http\Request;
 
 class DaDataController extends Controller
 {
+    protected DaDataService $daDataService;
+
+    public function __construct()
+    {
+        $this->daDataService = resolve(DaDataService::class);
+    }
+
     /**
      * @throws RequestException
      * @throws ConnectionException
      */
     public function geoCodeAddress(Request $request): JsonResponse
     {
-        $DaDataService = resolve(DaDataService::class);
-
         return response()->json([
-            'data' => $DaDataService->geoCodeAddress($request->input('address')),
+            'data' => $this->daDataService->geoCodeAddress($request->input('address')),
         ]);
     }
 }

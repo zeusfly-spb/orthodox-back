@@ -113,7 +113,7 @@ Route::group([
     });
 
     Route::group(['prefix' => 'suggestions'], static function (): void {
-        Route::post('/address', [DaDataController::class, 'geoCodeAddress']);
+        Route::post('/address', [DaDataController::class, 'geoCodeAddress'])->middleware('throttle:10,1');
     });
 });
 
