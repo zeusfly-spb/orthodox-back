@@ -74,7 +74,9 @@ class EntityController extends Controller
             /** @var Entity $model */
             $model = $user->tourOperator->entities()->create($storeData);
             $this->syncParameters($model, $parameters);
-            $model->storeGeoLocation((float) $lat, (float) $lng);
+            if ($lat && $lng) {
+                $model->storeGeoLocation((float) $lat, (float) $lng);
+            }
             $modelId = $model->getKey();
         });
 
@@ -111,7 +113,9 @@ class EntityController extends Controller
         DB::transaction(function () use ($storeData, $parameters, $lat, $lng, $model): void {
             $model->update($storeData);
             $this->syncParameters($model, $parameters);
-            $model->storeGeoLocation((float) $lat, (float) $lng);
+            if ($lat && $lng) {
+                $model->storeGeoLocation((float) $lat, (float) $lng);
+            }
         });
 
         $freshModel = Entity::with(Entity::RELATIONS)->findOrFail($model->getKey());

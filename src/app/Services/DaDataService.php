@@ -40,8 +40,8 @@ class DaDataService
         $firstElement = reset($response);
 
         return [
-            'lat' => data_get($firstElement, 'geo_lat'),
-            'lon' => data_get($firstElement, 'geo_lon'),
+            'latitude' => data_get($firstElement, 'geo_lat'),
+            'longitude' => data_get($firstElement, 'geo_lon'),
         ];
     }
 

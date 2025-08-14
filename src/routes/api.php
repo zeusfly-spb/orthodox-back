@@ -12,6 +12,7 @@ use App\Http\Controllers\Api\V1\Auth\SignUpController;
 use App\Http\Controllers\Api\V1\Auth\UserProfileController;
 use App\Http\Controllers\Api\V1\Manage\BookingController;
 use App\Http\Controllers\Api\V1\Manage\CustomerController;
+use App\Http\Controllers\Api\V1\Manage\DaDataController;
 use App\Http\Controllers\Api\V1\Manage\Entity\EntityController;
 use App\Http\Controllers\Api\V1\Manage\Entity\EntityUploadController;
 use App\Http\Controllers\Api\V1\Manage\Partners\CounterPartyController;
@@ -109,6 +110,10 @@ Route::group([
     Route::group(['prefix' => 'taxonomies'], static function (): void {
         Route::match([SymfonyRequest::METHOD_PUT, SymfonyRequest::METHOD_PATCH], '/{taxonomy}/restore', [TaxonomyController::class, 'restore'])->name('taxonomies.restore');
         Route::delete('/{taxonomy}/force', [TaxonomyController::class, 'delete'])->name('taxonomies.delete');
+    });
+
+    Route::group(['prefix' => 'suggestions'], static function (): void {
+        Route::post('/address', [DaDataController::class, 'geoCodeAddress']);
     });
 });
 

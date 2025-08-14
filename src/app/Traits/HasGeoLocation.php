@@ -37,6 +37,10 @@ trait HasGeoLocation
 
     public function storeGeoLocation(float $latitude, float $longitude, ?float $altitude = null, ?float $m = null): GeoLocation
     {
+        if (empty($latitude) || empty($longitude)) {
+            throw new RuntimeException('Location coordinates must not be empty');
+        }
+
         try {
             $point = Point::makeGeodetic($latitude, $longitude, $altitude, $m);
             $location = $this->geoLocation()->updateOrCreate([], [

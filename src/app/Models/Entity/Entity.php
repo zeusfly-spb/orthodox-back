@@ -70,6 +70,7 @@ class Entity extends Model
         'parameters',
         'latitude',
         'longitude',
+        'requisites',
     ];
 
     /**
