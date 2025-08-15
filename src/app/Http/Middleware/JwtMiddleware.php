@@ -31,6 +31,10 @@ readonly class JwtMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
+        $traceId = Str::uuid()->toString();
+        app()->instance('trace_id', $traceId);
+        Context::add(['trace_id' => $traceId]);
+
         $response = $next($request);
 
         if ($request->route()->named('auth.logout')) {
@@ -40,6 +44,7 @@ readonly class JwtMiddleware
         try {
             /** @var Authenticatable $authenticatable */
             $authenticatable = JWTAuth::parseToken()->authenticate();
+            Context::add(['authenticatable' => $authenticatable->toArray()]);
         } catch (TokenBlacklistedException|TokenInvalidException) {
             abort(Response::HTTP_UNAUTHORIZED, 'Token invalid');
         } catch (TokenExpiredException) {
@@ -48,15 +53,6 @@ readonly class JwtMiddleware
         } catch (JWTException|Throwable $e) {
             abort(Response::HTTP_UNAUTHORIZED, $e->getMessage());
         }
-
-        $traceId = Str::uuid()->toString();
-
-        app()->instance('trace_id', $traceId);
-
-        Context::add([
-            'trace_id' => $traceId,
-            'authenticatable' => $authenticatable->toArray(),
-        ]);
 
         return $response;
     }

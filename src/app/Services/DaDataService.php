@@ -7,11 +7,14 @@ namespace App\Services;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Http\Client\RequestException;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use RuntimeException;
 
 class DaDataService
 {
+    protected const int CACHE_TTL = 60 * 3;
+
     private int $timeout = 10;
 
     private readonly ?PendingRequest $httpClient;
@@ -33,6 +36,15 @@ class DaDataService
      */
     public function geoCodeAddress(string $address, string $url = '/address'): array
     {
+        // Проверяем кэш
+        $cacheKey = hash('sha256', $address);
+
+        $cachedData = Cache::get($cacheKey);
+
+        if ($cachedData) {
+            return $cachedData;
+        }
+
         $response = $this->httpClient
             ->post(static::getCleanUrl().$url, [$address])
             ->throw(fn ($response) => throw new RuntimeException($response->json('message'), $response->json('status') ?? 500))
@@ -40,10 +52,15 @@ class DaDataService
 
         $firstElement = reset($response);
 
-        return [
+        $coordinates = [
             'latitude' => data_get($firstElement, 'geo_lat'),
             'longitude' => data_get($firstElement, 'geo_lon'),
         ];
+
+        // Сохраняем в кэш
+        Cache::put($cacheKey, $coordinates, static::CACHE_TTL);
+
+        return $coordinates;
     }
 
     protected static function getApiKey(): ?string
