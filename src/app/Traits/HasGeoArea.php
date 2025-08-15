@@ -40,6 +40,9 @@ trait HasGeoArea
 
     public function storeGeoArea(array $coordinates): GeoArea
     {
+        if ($coordinates === []) {
+            throw new RuntimeException('Area coordinates must not be empty');
+        }
         try {
             $points = array_map(fn ($coordinate): Point => Point::makeGeodetic($coordinate[0], $coordinate[1]), $coordinates);
             $polygon = Polygon::make([LineString::make($points)]);
