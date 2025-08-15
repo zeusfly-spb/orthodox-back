@@ -60,7 +60,7 @@ class DaDataService
         }
 
         if ($formattedResponse === []) {
-            throw new RuntimeException('Ничего не найдено', 400);
+            throw new RuntimeException('Ничего не найдено', 404);
         }
 
         return reset($formattedResponse);
