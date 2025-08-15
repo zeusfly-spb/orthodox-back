@@ -30,6 +30,42 @@ class DaDataService
     }
 
     /**
+     * @throws ConnectionException|RequestException
+     */
+    public function suggestAddressFromInput(string $query, string $url = '/suggest/address'): array
+    {
+        $response = $this->httpClient
+            ->post(static::getSuggestionsUrl().$url, [
+                'query' => $query,
+                'count' => 5,
+            ])
+            ->throw(fn ($response) => throw new RuntimeException($response->json('message'), $response->json('status') ?? 500))
+            ->json();
+
+        $formattedResponse = [];
+
+        if (! empty($response['suggestions'])) {
+            $formattedResponse = array_map(fn ($item): array => [
+                'value' => data_get($item, 'value'),
+                'region' => data_get($item, 'data.region').' '.data_get($item, 'data.region_type_full'),
+                'city_with_type' => data_get($item, 'data.city_with_type'),
+                'settlement_with_type' => data_get($item, 'data.settlement_with_type'),
+                'area_with_type' => data_get($item, 'data.area_with_type'),
+                'latitude' => data_get($item, 'data.geo_lat'),
+                'longitude' => data_get($item, 'data.geo_lon'),
+                'fias_id' => data_get($item, 'data.fias_id'),
+                'fias_level' => data_get($item, 'data.fias_level'),
+            ], $response['suggestions']);
+        }
+
+        if ($formattedResponse === []) {
+            throw new RuntimeException('Ничего не найдено', 400);
+        }
+
+        return reset($formattedResponse);
+    }
+
+    /**
      * @return array{lat: ?float, lon: ?float}
      *
      * @throws ConnectionException|RequestException

@@ -23,10 +23,10 @@ class DaDataController extends Controller
     /**
      * @throws ConnectionException|RequestException
      */
-    public function geoCodeAddress(Request $request): JsonResponse
+    public function suggestAddress(Request $request): JsonResponse
     {
         return response()->json([
-            'data' => $this->daDataService->geoCodeAddress($request->input('address')),
+            'data' => $this->daDataService->suggestAddressFromInput($request->input('address')),
         ]);
     }
 }
