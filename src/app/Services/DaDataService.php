@@ -8,6 +8,7 @@ use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\Http;
+use RuntimeException;
 
 class DaDataService
 {
@@ -34,7 +35,7 @@ class DaDataService
     {
         $response = $this->httpClient
             ->post(static::getCleanUrl().$url, [$address])
-            ->throw()
+            ->throw(fn ($response) => throw new RuntimeException($response->json('message'), $response->json('status') ?? 500))
             ->json();
 
         $firstElement = reset($response);
