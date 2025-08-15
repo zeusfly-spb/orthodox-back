@@ -15,9 +15,9 @@ class DaDataService
 {
     protected const int CACHE_TTL = 60 * 3;
 
-    private int $timeout = 10;
+    protected int $timeout = 10;
 
-    private readonly ?PendingRequest $httpClient;
+    protected readonly ?PendingRequest $httpClient;
 
     public function __construct()
     {
@@ -76,5 +76,10 @@ class DaDataService
     protected static function getCleanUrl(): ?string
     {
         return config('services.dadata.clean_url');
+    }
+
+    protected static function getSuggestionsUrl(): ?string
+    {
+        return config('services.dadata.suggestions_url');
     }
 }
