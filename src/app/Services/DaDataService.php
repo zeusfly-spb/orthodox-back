@@ -49,11 +49,13 @@ class DaDataService
                 'value' => data_get($item, 'value'),
                 'latitude' => data_get($item, 'data.geo_lat'),
                 'longitude' => data_get($item, 'data.geo_lon'),
-                // 'region' => data_get($item, 'data.region').' '.data_get($item, 'data.region_type_full'),
-                'region_with_type' => data_get($item, 'data.region_with_type'),
-                'city_with_type' => data_get($item, 'data.city_with_type'),
-                'area_with_type' => data_get($item, 'data.area_with_type'),
-                'settlement_with_type' => data_get($item, 'data.settlement_with_type'),
+                'country' => data_get($item, 'data.country'),
+                'region' => data_get($item, 'data.region'),
+                // 'region_with_type' => data_get($item, 'data.region_with_type'),
+                // 'city' => data_get($item, 'data.city'),
+                // 'city_with_type' => data_get($item, 'data.city_with_type'),
+                // 'area_with_type' => data_get($item, 'data.area_with_type'),
+                // 'settlement_with_type' => data_get($item, 'data.settlement_with_type'),
             ], $response['suggestions']);
         }
 
