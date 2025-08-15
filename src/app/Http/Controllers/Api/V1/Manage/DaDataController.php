@@ -21,8 +21,7 @@ class DaDataController extends Controller
     }
 
     /**
-     * @throws RequestException
-     * @throws ConnectionException
+     * @throws ConnectionException|RequestException
      */
     public function geoCodeAddress(Request $request): JsonResponse
     {
