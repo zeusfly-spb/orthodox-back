@@ -47,14 +47,13 @@ class DaDataService
         if (! empty($response['suggestions'])) {
             $formattedResponse = array_map(fn ($item): array => [
                 'value' => data_get($item, 'value'),
-                'region' => data_get($item, 'data.region').' '.data_get($item, 'data.region_type_full'),
-                'city_with_type' => data_get($item, 'data.city_with_type'),
-                'settlement_with_type' => data_get($item, 'data.settlement_with_type'),
-                'area_with_type' => data_get($item, 'data.area_with_type'),
                 'latitude' => data_get($item, 'data.geo_lat'),
                 'longitude' => data_get($item, 'data.geo_lon'),
-                'fias_id' => data_get($item, 'data.fias_id'),
-                'fias_level' => data_get($item, 'data.fias_level'),
+                // 'region' => data_get($item, 'data.region').' '.data_get($item, 'data.region_type_full'),
+                'region_with_type' => data_get($item, 'data.region_with_type'),
+                'city_with_type' => data_get($item, 'data.city_with_type'),
+                'area_with_type' => data_get($item, 'data.area_with_type'),
+                'settlement_with_type' => data_get($item, 'data.settlement_with_type'),
             ], $response['suggestions']);
         }
 

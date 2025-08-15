@@ -44,7 +44,7 @@ class EntityResource extends JsonResource
             'is_active' => $this->resource->is_active,
             // 'taxonomies' => TaxonomyResource::collection($this->whenLoaded('taxonomies')),
             'entityType' => data_get($this->formatTaxonomies(), 'entityType'),
-            'requisites' => new LegalRequisiteResource($this->whenLoaded('legalRequisite')),
+            'requisite' => new LegalRequisiteResource($this->whenLoaded('legalRequisite')),
             'accounts' => BankAccountResource::collection($this->whenLoaded('bankAccounts')),
             'location' => new GeoCoordinatesResource($this->whenLoaded('geoLocation')),
             'area' => new GeoCoordinatesResource($this->whenLoaded('geoArea')),
