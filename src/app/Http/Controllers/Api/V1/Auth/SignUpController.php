@@ -59,7 +59,7 @@ class SignUpController extends Controller
             if ($token = JWTAuth::fromUser($user)) {
                 $mergedRequest = $request->merge(['token' => $token]);
 
-                // $user->notify(new UserWelcomeNotification());
+                $user->notify(new UserWelcomeNotification());
 
                 return response()->json(['message' => 'Success'], Response::HTTP_CREATED);
 

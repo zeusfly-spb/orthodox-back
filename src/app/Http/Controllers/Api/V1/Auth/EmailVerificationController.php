@@ -6,7 +6,6 @@ namespace App\Http\Controllers\Api\V1\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
-use App\Notifications\Auth\UserWelcomeNotification;
 use App\Services\OneTimePasswordService;
 use Illuminate\Auth\Events\Verified;
 use Illuminate\Http\JsonResponse;
@@ -70,8 +69,6 @@ class EmailVerificationController extends Controller
         if ($user->markEmailAsVerified()) {
             event(new Verified($user));
         }
-
-        $user->notify(new UserWelcomeNotification());
 
         return new JsonResponse(['message' => 'Email успешно верифицирован']);
     }

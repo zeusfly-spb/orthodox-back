@@ -24,6 +24,11 @@ return Application::configure(basePath: dirname(__DIR__))
             'tour_operator' => App\Http\Middleware\ToutOperatorMiddleware::class,
             'rate_limit' => App\Http\Middleware\RateLimitRequestMiddleware::class,
         ]);
+
+        $middleware->prepend([
+            App\Http\Middleware\EnsureJsonResponseMiddleware::class,
+        ]);
+
         $middleware->append([
             App\Http\Middleware\PaginationMiddleware::class,
         ]);
