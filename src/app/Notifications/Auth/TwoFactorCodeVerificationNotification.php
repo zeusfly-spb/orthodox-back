@@ -46,7 +46,7 @@ class TwoFactorCodeVerificationNotification extends Notification
         /** @var User $notifiable */
         $otp = $otpService->getOtpCode($notifiable->getKey(), $notifiable->getIdentityKey());
 
-        $expireTime = config('auth.totp.expires') / 60;
+        $expireTime = (int) ceil(config('auth.totp.expires') / 60);
 
         return (new MailMessage)
             ->subject('Ваш код верификации')
