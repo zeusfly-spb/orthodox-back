@@ -69,7 +69,7 @@ Route::group([
 
 Route::group([
     'prefix' => 'manage',
-    'middleware' => ['throttle:60,1', 'jwt', 'verified', 'tour_operator'],
+    'middleware' => ['throttle:60,1', 'jwt', 'tour_operator', 'verified'],
 ], static function (): void {
     Route::group(['prefix' => 'operator'], static function (): void {
         Route::get('/images', [TourOperatorUploadController::class, 'getImages']);
