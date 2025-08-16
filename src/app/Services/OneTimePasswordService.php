@@ -55,7 +55,7 @@ class OneTimePasswordService
         $cachedCode = Cache::get($cacheKey);
 
         if ($cachedCode) {
-            $canSendAt = $cachedCode['set_at']->addSeconds(config('auth.totp.timeout'));
+            $canSendAt = $cachedCode['stored_at']->addSeconds(config('auth.totp.timeout'));
             $time = $canSendAt->diffInSeconds(now());
 
             if (now()->lt($canSendAt)) {
@@ -65,7 +65,7 @@ class OneTimePasswordService
             Cache::forget($cacheKey);
         }
 
-        Cache::put($cacheKey, ['code' => $otpCode, 'set_at' => now()], config('auth.totp.expires'));
+        Cache::put($cacheKey, ['code' => $otpCode, 'stored_at' => now()], config('auth.totp.expires'));
 
         return (string) $otpCode;
     }
