@@ -48,13 +48,13 @@ class EmailVerificationController extends Controller
         return new JsonResponse(['message' => 'Email для верификации отправлен']);
     }
 
-    public function verifyOtp(Request $request, int|string $id): JsonResponse
+    public function verifyOtp(Request $request): JsonResponse
     {
         $validated = $request->validate([
             'code' => 'required|digits:6',
         ]);
 
-        $user = User::query()->findOrFail($id);
+        $user = $request->user();
 
         if ($user->hasVerifiedEmail()) {
             abort(Response::HTTP_UNPROCESSABLE_ENTITY, 'Email уже верифицирован');

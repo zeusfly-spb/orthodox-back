@@ -41,12 +41,13 @@ Route::group([
         ->middleware(['signed', 'rate_limit:1,1'])
         ->name('verification.verify');
 
-    Route::post('/verify/{id}/code', [EmailVerificationController::class, 'verifyOtp'])
-        ->name('verification.verify-code');
-
-    Route::post('/resend', [EmailVerificationController::class, 'resend'])
-        ->middleware(['jwt', 'rate_limit:1,1'])
-        ->name('verification.resend');
+    Route::group(['middleware' => ['jwt']], static function (): void {
+        Route::post('/verify/code', [EmailVerificationController::class, 'verifyOtp'])
+            ->name('verification.verify-code');
+        Route::post('/resend', [EmailVerificationController::class, 'resend'])
+            ->middleware(['rate_limit:1,1'])
+            ->name('verification.resend');
+    });
 });
 
 Route::group([
