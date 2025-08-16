@@ -52,7 +52,8 @@ Route::group([
 ], static function (): void {
     Route::group(['middleware' => ['guest:api']], static function (): void {
         Route::post('/register', SignUpController::class)->name('auth.register');
-        Route::post('/login', SignInController::class)->name('auth.login');
+        Route::post('/login', SignInController::class)->name('auth.login')
+            ->middleware('rate_limit:5,5');
         Route::post('/forgot-password', PasswordResetLinkController::class)->name('auth.password.email');
         Route::post('/reset-password', NewPasswordController::class)->name('auth.password.store');
     });

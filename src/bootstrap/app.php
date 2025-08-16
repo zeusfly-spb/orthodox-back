@@ -22,10 +22,19 @@ return Application::configure(basePath: dirname(__DIR__))
             'permission' => Spatie\Permission\Middleware\PermissionMiddleware::class,
             'role_or_permission' => Spatie\Permission\Middleware\RoleOrPermissionMiddleware::class,
             'tour_operator' => App\Http\Middleware\ToutOperatorMiddleware::class,
+            'rate_limit' => App\Http\Middleware\RateLimitRequestMiddleware::class,
         ]);
         $middleware->append([
             App\Http\Middleware\PaginationMiddleware::class,
         ]);
+
+        $middleware->redirectUsersTo(static function (Request $request) {
+            if ($request->is('api/*') || $request->expectsJson()) {
+                return route('api.home');
+            }
+
+            return null;
+        });
     })
     ->withExceptions(function (Exceptions $exceptions) {
         $exceptions->dontReportDuplicates();
