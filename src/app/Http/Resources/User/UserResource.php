@@ -13,6 +13,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 /**
  * @property int $id
  * @property string $uuid
+ * @property string|null $email_verified_at
  * @property string $email
  * @property string $name
  * @property string $full_name
@@ -36,6 +37,7 @@ class UserResource extends JsonResource
         return [
             'id' => $this->id,
             // 'uuid' => $this->uuid,
+            'email_verified' => ! is_null($this->email_verified_at),
             'email' => $this->email,
             'name' => $this->name,
             'full_name' => $this->full_name,
