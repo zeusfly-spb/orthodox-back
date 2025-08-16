@@ -7,8 +7,8 @@ namespace App\Models;
 use App\Contracts\JwtTokenAuthenticatable;
 use App\Models\TourOperator\TourOperator;
 use App\Models\TourOperator\TourOperatorManager;
+use App\Notifications\Auth\EmailVerificationNotification;
 use App\Notifications\Auth\ResetPasswordNotification;
-use App\Notifications\Auth\TwoFactorCodeVerificationNotification;
 use App\Traits\HasJsonAttributes;
 use App\Traits\HasUuid;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
@@ -135,7 +135,7 @@ class User extends Authenticatable implements JWTSubject, JwtTokenAuthenticatabl
      */
     public function sendEmailVerificationNotification(): void
     {
-        $this->notify(new TwoFactorCodeVerificationNotification());
+        $this->notify(new EmailVerificationNotification());
     }
 
     /**
