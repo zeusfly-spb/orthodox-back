@@ -38,7 +38,7 @@ Route::group([
     'middleware' => ['throttle:10,1'],
 ], static function (): void {
     Route::get('/verify/{id}/{hash}', [EmailVerificationController::class, 'verify'])
-        ->middleware(['signed', 'rate_limit:1,1'])
+        ->middleware(['signed'])
         ->name('verification.verify');
 
     Route::group(['middleware' => ['jwt']], static function (): void {
