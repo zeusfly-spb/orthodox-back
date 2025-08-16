@@ -38,14 +38,14 @@ Route::group([
     'middleware' => ['throttle:10,1'],
 ], static function (): void {
     Route::get('/verify/{id}/{hash}', [EmailVerificationController::class, 'verify'])
-        ->middleware(['signed'])
+        ->middleware(['signed', 'rate_limit:1,1'])
         ->name('verification.verify');
 
     Route::post('/verify/{id}/code', [EmailVerificationController::class, 'verifyOtp'])
         ->name('verification.verify-code');
 
     Route::post('/resend', [EmailVerificationController::class, 'resend'])
-        ->middleware('jwt')
+        ->middleware(['jwt', 'rate_limit:1,1'])
         ->name('verification.resend');
 });
 
@@ -53,10 +53,9 @@ Route::group([
     'prefix' => 'auth',
     'middleware' => ['throttle:10,1'],
 ], static function (): void {
-    Route::group(['middleware' => ['guest:api']], static function (): void {
+    Route::group(['middleware' => ['guest:api', 'rate_limit:5,5']], static function (): void {
         Route::post('/register', SignUpController::class)->name('auth.register');
-        Route::post('/login', SignInController::class)->name('auth.login')
-            ->middleware('rate_limit:5,5');
+        Route::post('/login', SignInController::class)->name('auth.login');
         Route::post('/forgot-password', PasswordResetLinkController::class)->name('auth.password.email');
         Route::post('/reset-password', NewPasswordController::class)->name('auth.password.store');
     });

@@ -49,18 +49,18 @@ class OneTimePasswordService
     {
         $otpCode = static::generateOtpCode();
 
-        $cachedCode = Cache::get($cacheKey);
-
-        if ($cachedCode) {
-            $canSendAt = $cachedCode['stored_at']->addSeconds(config('auth.totp.timeout'));
-            $time = abs(ceil($canSendAt->diffInSeconds(now())));
-
-            if (now()->lt($canSendAt)) {
-                throw new Exception('Повторная отправка кода возможна через '.$time.' секунд', 400);
-            }
-
-            Cache::forget($cacheKey);
-        }
+        //        $cachedCode = Cache::get($cacheKey);
+        //
+        //        if ($cachedCode) {
+        //            $canSendAt = $cachedCode['stored_at']->addSeconds(config('auth.totp.timeout'));
+        //            $time = abs(ceil($canSendAt->diffInSeconds(now())));
+        //
+        //            if (now()->lt($canSendAt)) {
+        //                throw new Exception('Повторная отправка кода возможна через '.$time.' секунд', 400);
+        //            }
+        //
+        //            Cache::forget($cacheKey);
+        //        }
 
         Cache::put($cacheKey, ['code' => $otpCode, 'stored_at' => now()], config('auth.totp.expires'));
 

@@ -19,13 +19,14 @@ class RateLimitRequestMiddleware
      */
     public function handle(Request $request, Closure $next, $maxAttempts = 5, $decayMinutes = 1): Response
     {
-        $key = Str::transliterate($request->input('email').'|'.$request->ip());
+        $key = Str::transliterate($request->route()->getName().'|'.$request->ip());
 
         if (RateLimiter::tooManyAttempts($key, $maxAttempts)) {
             $seconds = RateLimiter::availableIn($key);
             $minutes = (int) ceil($seconds / 60);
+            $timeText = $seconds > 60 ? "{$minutes} minutes" : "{$seconds} seconds";
 
-            return response()->json(['message' => "Too many attempts. Try again in {$minutes} minutes."], 429);
+            return response()->json(['message' => "Too many attempts. Try again in {$timeText}"], Response::HTTP_TOO_MANY_REQUESTS);
         }
 
         RateLimiter::hit($key, $decayMinutes * 60);
