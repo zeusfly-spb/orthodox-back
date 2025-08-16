@@ -44,7 +44,7 @@ class TwoFactorCodeVerificationNotification extends Notification
         $otpService = resolve(OneTimePasswordService::class);
 
         /** @var User $notifiable */
-        $otp = $otpService->getOtpCode($notifiable, $notifiable->getIdentityKey());
+        $otp = $otpService->getOtpCode($notifiable->getKey(), $notifiable->getIdentityKey());
 
         $expireTime = config('auth.totp.expires') / 60;
 

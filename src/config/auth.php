@@ -114,7 +114,7 @@ return [
     |
     */
 
-    'password_timeout' => env('AUTH_PASSWORD_TIMEOUT', 10800),
+    'password_timeout' => (int)env('AUTH_PASSWORD_TIMEOUT', 10800),
 
 
     /*
@@ -125,8 +125,8 @@ return [
     */
 
     'totp' => [
-        'expires' => env('AUTH_TOTP_TTL', 10800),
-        'timeout' => env('AUTH_TOTP_TIMEOUT', 60),
+        'expires' => (int)env('AUTH_TOTP_TTL', 10800),
+        'timeout' => (int)env('AUTH_TOTP_TIMEOUT', 60),
     ],
 
 ];

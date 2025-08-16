@@ -4,9 +4,7 @@ declare(strict_types=1);
 
 namespace App\Services;
 
-use App\Models\User;
 use Exception;
-use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Support\Facades\Cache;
 use Random\RandomException;
 
@@ -17,10 +15,9 @@ class OneTimePasswordService
      *
      * @throws RandomException|Exception
      */
-    public function getOtpCode(Authenticatable $authenticatable, string $subject = 'user'): string
+    public function getOtpCode(int|string $identifier, string $subject = 'user'): string
     {
-        /** @var User $authenticatable */
-        $cacheKey = static::getOtpKey($authenticatable->getKey(), $subject);
+        $cacheKey = static::getOtpKey($identifier, $subject);
 
         return static::setOtpCode($cacheKey);
     }
@@ -56,7 +53,7 @@ class OneTimePasswordService
 
         if ($cachedCode) {
             $canSendAt = $cachedCode['stored_at']->addSeconds(config('auth.totp.timeout'));
-            $time = $canSendAt->diffInSeconds(now());
+            $time = abs(ceil($canSendAt->diffInSeconds(now())));
 
             if (now()->lt($canSendAt)) {
                 throw new Exception('Повторная отправка кода возможна через '.$time.' секунд', 400);
