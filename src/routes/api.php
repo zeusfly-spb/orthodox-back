@@ -41,6 +41,9 @@ Route::group([
         ->middleware(['signed'])
         ->name('verification.verify');
 
+    Route::post('/verify/{id}/code', [EmailVerificationController::class, 'verifyOtp'])
+        ->name('verification.verify-code');
+
     Route::post('/resend', [EmailVerificationController::class, 'resend'])
         ->middleware('jwt')
         ->name('verification.resend');
@@ -66,7 +69,7 @@ Route::group([
 
 Route::group([
     'prefix' => 'manage',
-    'middleware' => ['throttle:60,1', 'jwt', 'tour_operator'],
+    'middleware' => ['throttle:60,1', 'jwt', 'verified', 'tour_operator'],
 ], static function (): void {
     Route::group(['prefix' => 'operator'], static function (): void {
         Route::get('/images', [TourOperatorUploadController::class, 'getImages']);

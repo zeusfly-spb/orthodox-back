@@ -116,4 +116,17 @@ return [
 
     'password_timeout' => env('AUTH_PASSWORD_TIMEOUT', 10800),
 
+
+    /*
+    |--------------------------------------------------------------------------
+    | 2FA configuration
+    |--------------------------------------------------------------------------
+    |
+    */
+
+    'totp' => [
+        'expires' => env('AUTH_TOTP_TTL', 10800),
+        'timeout' => env('AUTH_TOTP_TIMEOUT', 60),
+    ],
+
 ];

@@ -4,9 +4,13 @@ declare(strict_types=1);
 
 namespace App\Notifications\Auth;
 
+use App\Models\User;
+use App\Services\OneTimePasswordService;
 use Illuminate\Bus\Queueable;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
+use Random\RandomException;
 
 class TwoFactorCodeVerificationNotification extends Notification
 {
@@ -25,21 +29,26 @@ class TwoFactorCodeVerificationNotification extends Notification
      *
      * @return array<int, string>
      */
-    public function via(object $notifiable): array
+    public function via(Authenticatable $notifiable): array
     {
         return ['mail'];
     }
 
     /**
      * Get the mail representation of the notification.
+     *
+     * @throws RandomException
      */
-    public function toMail(object $notifiable): MailMessage
+    public function toMail(Authenticatable $notifiable): MailMessage
     {
-        $code = $notifiable->generateTwoFactorCode();
+        $otpService = resolve(OneTimePasswordService::class);
+
+        /** @var User $notifiable */
+        $otp = $otpService->getOtpCode($notifiable, $notifiable->getIdentityKey());
 
         return (new MailMessage)
             ->subject('Ваш код верификации')
-            ->line("Ваш код: **$code**")
+            ->line("Ваш код: **$otp**")
             ->line('Код действителен 5 минут.');
     }
 
@@ -48,7 +57,7 @@ class TwoFactorCodeVerificationNotification extends Notification
      *
      * @return array<string, mixed>
      */
-    public function toArray(object $notifiable): array
+    public function toArray(Authenticatable $notifiable): array
     {
         return [
             //

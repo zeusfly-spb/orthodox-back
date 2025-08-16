@@ -16,12 +16,15 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpFoundation\Response;
+use Throwable;
 use Tymon\JWTAuth\Facades\JWTAuth;
 
 class SignUpController extends Controller
 {
     /**
      * Handle the incoming request.
+     *
+     * @throws Throwable
      */
     public function __invoke(SignUpRequest $request): JsonResponse
     {
@@ -56,7 +59,7 @@ class SignUpController extends Controller
             if ($token = JWTAuth::fromUser($user)) {
                 $mergedRequest = $request->merge(['token' => $token]);
 
-                $user->notify(new UserWelcomeNotification());
+                // $user->notify(new UserWelcomeNotification());
 
                 return response()->json(['message' => 'Success'], Response::HTTP_CREATED);
 
