@@ -7,11 +7,11 @@ namespace App\Models;
 use App\Contracts\JwtTokenAuthenticatable;
 use App\Models\TourOperator\TourOperator;
 use App\Models\TourOperator\TourOperatorManager;
-use App\Notifications\Auth\EmailVerificationNotification;
 use App\Notifications\Auth\ResetPasswordNotification;
+use App\Notifications\Auth\TwoFactorCodeVerificationNotification;
 use App\Traits\HasJsonAttributes;
 use App\Traits\HasUuid;
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Casts\AsArrayObject;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -34,7 +34,7 @@ use Tymon\JWTAuth\Contracts\JWTSubject;
  * @property bool $is_active
  * @property-read TourOperator|null $tourOperator
  */
-class User extends Authenticatable implements JWTSubject, JwtTokenAuthenticatable
+class User extends Authenticatable implements JWTSubject, JwtTokenAuthenticatable, MustVerifyEmail
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory;
@@ -135,7 +135,7 @@ class User extends Authenticatable implements JWTSubject, JwtTokenAuthenticatabl
      */
     public function sendEmailVerificationNotification(): void
     {
-        $this->notify(new EmailVerificationNotification());
+        $this->notify(new TwoFactorCodeVerificationNotification());
     }
 
     /**
