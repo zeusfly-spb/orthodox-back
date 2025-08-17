@@ -125,6 +125,7 @@ return [
     */
 
     'totp' => [
+        'length' => (int)env('AUTH_TOTP_LENGTH', 6),
         'expires' => (int)env('AUTH_TOTP_TTL', 10800),
         'timeout' => (int)env('AUTH_TOTP_TIMEOUT', 60),
     ],

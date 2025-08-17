@@ -52,7 +52,7 @@ Route::group([
 
 Route::group([
     'prefix' => 'auth',
-    'middleware' => ['throttle:10,1'],
+    'middleware' => ['throttle:20,1'],
 ], static function (): void {
     Route::group(['middleware' => ['guest:api', 'rate_limit:5,5']], static function (): void {
         Route::post('/register', SignUpController::class)->name('auth.register');

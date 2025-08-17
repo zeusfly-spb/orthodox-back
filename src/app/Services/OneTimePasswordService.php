@@ -6,6 +6,7 @@ namespace App\Services;
 
 use Exception;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Str;
 use Random\RandomException;
 
 class OneTimePasswordService
@@ -47,20 +48,7 @@ class OneTimePasswordService
      */
     protected static function setOtpCode(string $cacheKey): string
     {
-        $otpCode = static::generateOtpCode();
-
-        //        $cachedCode = Cache::get($cacheKey);
-        //
-        //        if ($cachedCode) {
-        //            $canSendAt = $cachedCode['stored_at']->addSeconds(config('auth.totp.timeout'));
-        //            $time = abs(ceil($canSendAt->diffInSeconds(now())));
-        //
-        //            if (now()->lt($canSendAt)) {
-        //                throw new Exception('Повторная отправка кода возможна через '.$time.' секунд', 400);
-        //            }
-        //
-        //            Cache::forget($cacheKey);
-        //        }
+        $otpCode = static::generateOtpCode(config('auth.totp.length'));
 
         Cache::put($cacheKey, ['code' => $otpCode, 'stored_at' => now()], config('auth.totp.expires'));
 
@@ -75,8 +63,8 @@ class OneTimePasswordService
     /**
      * @throws RandomException
      */
-    protected static function generateOtpCode(): int
+    protected static function generateOtpCode(int $length = 6): int|string
     {
-        return random_int(100000, 999999);
+        return Str::padLeft(random_int(0, 10 ** $length - 1), $length, '0');
     }
 }

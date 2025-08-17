@@ -26,7 +26,17 @@ class RateLimitRequestMiddleware
             $minutes = (int) ceil($seconds / 60);
             $timeText = $seconds > 60 ? "{$minutes} minutes" : "{$seconds} seconds";
 
-            return response()->json(['message' => "Too many attempts. Try again in {$timeText}"], Response::HTTP_TOO_MANY_REQUESTS);
+            $response = response()->json([
+                'message' => "Too many attempts. Try again in {$timeText}",
+                'retry_after' => $seconds,
+            ], Response::HTTP_TOO_MANY_REQUESTS);
+
+            return $response->withHeaders([
+                'Retry-After' => $seconds,
+                'X-RateLimit-Limit' => $maxAttempts,
+                'X-RateLimit-Remaining' => 0,
+                'X-RateLimit-Reset' => now()->addSeconds($seconds)->getTimestamp(),
+            ]);
         }
 
         RateLimiter::hit($key, $decayMinutes * 60);
