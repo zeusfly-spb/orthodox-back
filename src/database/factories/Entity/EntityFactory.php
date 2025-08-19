@@ -28,7 +28,7 @@ class EntityFactory extends Factory
             'title' => $this->faker->company,
             'email' => $this->faker->companyEmail,
             'phone' => $this->faker->phoneNumber,
-            'entity_type_id' => EntityType::factory(),
+            // 'entity_type_id' => EntityType::factory(),
             'seats' => $this->faker->numberBetween(10, 100),
             'is_active' => $this->faker->boolean(90),
         ];

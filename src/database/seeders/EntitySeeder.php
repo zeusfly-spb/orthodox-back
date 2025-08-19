@@ -32,7 +32,7 @@ class EntitySeeder extends Seeder
 
         $entity = Entity::factory()->create([
             'title' => 'Гостиница "Волга"',
-            'entity_type_id' => $dbEntityTypes[EntityChildrenTypes::ACCOMMODATION->value],
+            // 'entity_type_id' => $dbEntityTypes[EntityChildrenTypes::ACCOMMODATION->value],
             'email' => 'hotel-volga@example.com',
             'phone' => '+79991234567',
             'seats' => 100,
@@ -54,7 +54,7 @@ class EntitySeeder extends Seeder
 
         $entity2 = Entity::factory()->create([
             'title' => 'Ресторан "Русская кухня"',
-            'entity_type_id' => $dbEntityTypes[EntityChildrenTypes::MEAL->value],
+            // 'entity_type_id' => $dbEntityTypes[EntityChildrenTypes::MEAL->value],
             'email' => 'ruskuhnya@example.com',
             'phone' => '+79997654321',
             'seats' => 50,
@@ -75,7 +75,7 @@ class EntitySeeder extends Seeder
 
         $entity3 = Entity::factory()->create([
             'title' => 'Музей истории',
-            'entity_type_id' => $dbEntityTypes[EntityChildrenTypes::GUIDE->value],
+            // 'entity_type_id' => $dbEntityTypes[EntityChildrenTypes::GUIDE->value],
             'email' => 'museum-history@example.com',
             'phone' => '+79994567890',
             'seats' => 30,
@@ -96,7 +96,7 @@ class EntitySeeder extends Seeder
 
         $entity4 = Entity::factory()->create([
             'title' => 'Псково-Печерский монастырь',
-            'entity_type_id' => $dbEntityTypes[EntityChildrenTypes::MONASTERY->value],
+            // 'entity_type_id' => $dbEntityTypes[EntityChildrenTypes::MONASTERY->value],
             'email' => 'monastery@example.com',
             'phone' => '+79994500247',
             'seats' => 30,
