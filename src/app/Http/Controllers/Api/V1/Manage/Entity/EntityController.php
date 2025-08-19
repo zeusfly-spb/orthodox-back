@@ -62,21 +62,23 @@ class EntityController extends Controller
     {
         $validated = $request->validated();
         $storeData = Arr::except($validated, Entity::REQUEST_EXCEPTS);
-        $parameters = data_get($request->validated(), 'parameters', []);
-        $lat = data_get($request->validated(), 'latitude');
-        $lng = data_get($request->validated(), 'longitude');
+        $parameters = data_get($validated, 'parameters', []);
+        $requisite = data_get($validated, 'requisite', []);
+        $lat = data_get($validated, 'latitude');
+        $lng = data_get($validated, 'longitude');
 
         /** @var User $user */
         $user = Auth::user();
         $modelId = null;
 
-        DB::transaction(function () use ($storeData, $parameters, $lat, $lng, $user, &$modelId): void {
+        DB::transaction(function () use ($storeData, $parameters, $requisite, $lat, $lng, $user, &$modelId): void {
             /** @var Entity $model */
             $model = $user->tourOperator->entities()->create($storeData);
             $this->syncParameters($model, $parameters);
             if ($lat && $lng) {
                 $model->storeGeoLocation((float) $lat, (float) $lng);
             }
+            $model->legalRequisite()->updateOrCreate([], [...$requisite, ...['legal_name' => data_get($requisite, 'legal_name', $model->getAttribute('title'))]]);
             $modelId = $model->getKey();
         });
 
@@ -106,16 +108,18 @@ class EntityController extends Controller
 
         $validated = $request->validated();
         $storeData = Arr::except($validated, Entity::REQUEST_EXCEPTS);
-        $parameters = data_get($request->validated(), 'parameters', []);
-        $lat = data_get($request->validated(), 'latitude');
-        $lng = data_get($request->validated(), 'longitude');
+        $parameters = data_get($validated, 'parameters', []);
+        $requisite = data_get($validated, 'requisite', []);
+        $lat = data_get($validated, 'latitude');
+        $lng = data_get($validated, 'longitude');
 
-        DB::transaction(function () use ($storeData, $parameters, $lat, $lng, $model): void {
+        DB::transaction(function () use ($storeData, $parameters, $requisite, $lat, $lng, $model): void {
             $model->update($storeData);
             $this->syncParameters($model, $parameters);
             if ($lat && $lng) {
                 $model->storeGeoLocation((float) $lat, (float) $lng);
             }
+            $model->legalRequisite()->updateOrCreate([], [...$requisite, ...['legal_name' => data_get($requisite, 'legal_name', $model->getAttribute('title'))]]);
         });
 
         $freshModel = Entity::with(Entity::RELATIONS)->findOrFail($model->getKey());

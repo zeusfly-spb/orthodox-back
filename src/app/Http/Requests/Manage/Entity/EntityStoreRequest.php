@@ -56,12 +56,15 @@ class EntityStoreRequest extends FormRequest
                 },
             ],
             'requisite' => ['nullable', 'array'],
-            'requisite.*.inn' => ['nullable', 'digits_between:10,12'],
-            'requisite.*.ogrn' => ['nullable', 'digits_between:13,15'],
-            'requisite.*.kpp' => ['nullable', 'digits:9'],
-            'requisite.*.okpo' => ['nullable', 'digits_between:8,10'],
-            'requisite.*.legal_address' => ['nullable', 'string', 'max:255'],
-            'requisite.*.real_address' => ['nullable', 'string', 'max:255'],
+            'requisite.legal_name' => ['nullable', 'string', 'max:255'],
+            'requisite.description' => ['nullable', 'string', 'max:1500'],
+            'requisite.inn' => ['nullable', 'digits_between:10,12'],
+            'requisite.ogrn' => ['nullable', 'digits_between:13,15'],
+            'requisite.kpp' => ['nullable', 'digits:9'],
+            'requisite.okpo' => ['nullable', 'digits_between:8,10'],
+            'requisite.legal_address' => ['nullable', 'string', 'max:255'],
+            'requisite.real_address' => ['nullable', 'string', 'max:255'],
+            'requisite.postal_address' => ['nullable', 'string', 'max:255'],
         ];
     }
 
