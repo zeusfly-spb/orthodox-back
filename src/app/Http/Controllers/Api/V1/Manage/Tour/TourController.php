@@ -17,6 +17,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Spatie\QueryBuilder\AllowedFilter;
 use Spatie\QueryBuilder\QueryBuilder;
 use Throwable;
@@ -35,6 +36,14 @@ class TourController extends Controller
     {
         $collection = QueryBuilder::for(Tour::class)
             ->with(array_filter(Tour::RELATIONS, static fn ($val): bool => $val !== 'bookings.customers'))
+            ->addSelect([
+                'customers_count' => function ($query): void {
+                    $query->select(DB::raw('count(distinct booking_customer.customer_id)'))
+                        ->from('bookings')
+                        ->join('booking_customer', 'bookings.id', '=', 'booking_customer.booking_id')
+                        ->whereColumn('bookings.tour_id', 'tours.id');
+                },
+            ])
             ->allowedFilters([
                 AllowedFilter::exact('tourType.id'),
                 AllowedFilter::partial('tourType.title'),

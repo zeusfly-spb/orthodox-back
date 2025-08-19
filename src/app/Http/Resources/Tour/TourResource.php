@@ -59,6 +59,7 @@ class TourResource extends JsonResource
             'time' => $this->resource->time,
             'day_count' => $this->resource->day_count,
             'night_count' => $this->resource->night_count,
+            'customers_count' => $this->resource->customers_count ?? null,
             // 'taxonomies' => TaxonomyResource::collection($this->whenLoaded('taxonomies')),
             'tourType' => data_get($this->formatTaxonomies(), 'tourType'),
             'tourTransport' => data_get($this->formatTaxonomies(), 'tourTransport'),
