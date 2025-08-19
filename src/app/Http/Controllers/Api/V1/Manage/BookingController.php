@@ -15,6 +15,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Spatie\QueryBuilder\AllowedFilter;
 use Spatie\QueryBuilder\QueryBuilder;
+use Throwable;
 
 class BookingController extends Controller
 {
@@ -24,7 +25,7 @@ class BookingController extends Controller
     public function index(Request $request): PaginatedResourceWrapper
     {
         $collection = QueryBuilder::for(Booking::class)
-            ->with(['tour', 'customers'])
+            ->with(['tour.dates.tour', 'customers'])
             ->allowedFilters([
                 AllowedFilter::exact('tour.id'),
             ])
@@ -37,6 +38,8 @@ class BookingController extends Controller
 
     /**
      * Store a newly created resource in storage.
+     *
+     * @throws Throwable
      */
     public function store(TourBookingStoreRequest $request): TourBookingResource
     {
@@ -52,7 +55,7 @@ class BookingController extends Controller
 
             static::syncCustomers($customers, $booking);
 
-            return $booking->load('tour', 'customers');
+            return $booking->load('tour.dates.tour', 'customers');
         });
 
         return new TourBookingResource($booking);
@@ -63,13 +66,15 @@ class BookingController extends Controller
      */
     public function show(string $id): TourBookingResource
     {
-        $item = Booking::query()->with(['tour', 'customers'])->findOrFail($id);
+        $item = Booking::query()->with(['tour.dates.tour', 'customers'])->findOrFail($id);
 
         return new TourBookingResource($item);
     }
 
     /**
      * Update the specified resource in storage.
+     *
+     * @throws Throwable
      */
     public function update(TourBookingStoreRequest $request, string $id): TourBookingResource
     {
@@ -86,7 +91,7 @@ class BookingController extends Controller
 
             static::syncCustomers($customers, $booking);
 
-            return $booking->load('tour', 'customers');
+            return $booking->load('tour.dates.tour', 'customers');
         });
 
         return new TourBookingResource($booking);

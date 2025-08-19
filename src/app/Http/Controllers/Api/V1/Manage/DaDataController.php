@@ -25,8 +25,12 @@ class DaDataController extends Controller
      */
     public function suggestAddress(Request $request): JsonResponse
     {
+        $validated = $request->validate([
+            'address' => 'string|max:255',
+        ]);
+
         return response()->json([
-            'data' => $this->daDataService->suggestAddressFromInput($request->input('address')),
+            'data' => $this->daDataService->suggestAddressFromInput(data_get($validated, 'address')),
         ]);
     }
 }

@@ -49,13 +49,22 @@ class DaDataService
                 'value' => data_get($item, 'value'),
                 'latitude' => data_get($item, 'data.geo_lat'),
                 'longitude' => data_get($item, 'data.geo_lon'),
+                'postal_code' => data_get($item, 'data.postal_code'),
                 'country' => data_get($item, 'data.country'),
                 'region' => data_get($item, 'data.region'),
-                // 'region_with_type' => data_get($item, 'data.region_with_type'),
-                // 'city' => data_get($item, 'data.city'),
-                // 'city_with_type' => data_get($item, 'data.city_with_type'),
-                // 'area_with_type' => data_get($item, 'data.area_with_type'),
-                // 'settlement_with_type' => data_get($item, 'data.settlement_with_type'),
+                'region_with_type' => data_get($item, 'data.region_with_type'),
+                'city' => data_get($item, 'data.city'),
+                'city_with_type' => data_get($item, 'data.city_with_type'),
+                'street' => data_get($item, 'data.street'),
+                'street_with_type' => data_get($item, 'data.street_with_type'),
+                'house' => data_get($item, 'data.house'),
+                'house_type' => data_get($item, 'data.house_type'),
+                'flat' => data_get($item, 'data.flat'),
+                'flat_type' => data_get($item, 'data.flat_type'),
+                'area' => data_get($item, 'data.area'),
+                'area_with_type' => data_get($item, 'data.area_with_type'),
+                'settlement' => data_get($item, 'data.settlement'),
+                'settlement_with_type' => data_get($item, 'data.settlement_with_type'),
             ], $response['suggestions']);
         }
 
@@ -63,7 +72,7 @@ class DaDataService
             throw new RuntimeException('Ничего не найдено', 404);
         }
 
-        return reset($formattedResponse);
+        return $formattedResponse;
     }
 
     /**
