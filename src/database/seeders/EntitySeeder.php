@@ -39,13 +39,14 @@ class EntitySeeder extends Seeder
             'is_active' => true,
             'tour_operator_id' => $operator->getKey(),
         ]);
-        $entity->storeGeoLocation(54.6269, 39.7126);
+        $entity->storeGeoLocation(54.626774, 39.71281);
         $entity->storeGeoArea($polygonArr);
         $entity->legalRequisite()->create([
             'title' => $entity->title,
             'legal_name' => $entity->title,
             'email' => $entity->email,
             'phone' => $entity->phone,
+            'real_address' => 'г Рязань, ул МОГЭС, д 13',
         ]);
         $entity->attachTaxonomies([
             $children[EntityChildrenTypes::ACCOMMODATION->value],
@@ -60,12 +61,13 @@ class EntitySeeder extends Seeder
             'is_active' => true,
             'tour_operator_id' => $operator->getKey(),
         ]);
-        $entity2->storeGeoLocation(55.7558, 37.6176);
+        $entity2->storeGeoLocation(55.755623, 37.618084);
         $entity2->legalRequisite()->create([
             'title' => $entity2->title,
             'legal_name' => $entity2->title,
             'email' => $entity2->email,
             'phone' => $entity2->phone,
+            'real_address' => 'г Москва, проезд Воскресенские Ворота, д 1А',
         ]);
         $entity2->attachTaxonomies([
             $children[EntityChildrenTypes::MEAL->value],
@@ -80,12 +82,13 @@ class EntitySeeder extends Seeder
             'is_active' => true,
             'tour_operator_id' => $operator->getKey(),
         ]);
-        $entity3->storeGeoLocation(56.8389, 60.5975);
+        $entity3->storeGeoLocation(56.838853, 60.597052);
         $entity3->legalRequisite()->create([
             'title' => $entity3->title,
             'legal_name' => $entity3->title,
             'email' => $entity3->email,
             'phone' => $entity3->phone,
+            'real_address' => 'г Екатеринбург, ул Володарского, д 2',
         ]);
         $entity3->attachTaxonomies([
             $children[EntityChildrenTypes::GUIDE->value],
@@ -106,6 +109,7 @@ class EntitySeeder extends Seeder
             'legal_name' => $entity4->title,
             'email' => $entity4->email,
             'phone' => $entity4->phone,
+            'real_address' => 'Псковская обл, г Печоры, ул Международная, д 5',
         ]);
         $entity4->attachTaxonomies([
             $children[EntityChildrenTypes::MONASTERY->value],
