@@ -598,7 +598,7 @@
 								"header": [],
 								"body": {
 									"mode": "raw",
-									"raw": "{\r\n    \"title\": \"Гостиница Москва\",\r\n    \"description\": \"описание\",\r\n    \"phone\": \"+7 (911) 143-82-00\",\r\n    \"email\": \"notify@jkjkk.ru\",\r\n    \"latitude\": \"54.59\",\r\n    \"longitude\": \"61.80\",\r\n    \"parameters\": {\r\n        \"entityType\": 41\r\n    }\r\n}",
+									"raw": "{\r\n    \"title\": \"Церковь Сретения Господня\",\r\n    \"description\": null,\r\n    \"phone\": null,\r\n    \"email\": null,\r\n    \"latitude\": 60.024752,\r\n    \"longitude\": 30.411045,\r\n    \"parameters\": {\r\n        \"entityType\": 39\r\n    },\r\n    \"requisite\": {\r\n        \"legal_name\": null,\r\n        \"real_address\": \"г Санкт-Петербург, Гражданский пр-кт, д 101\"\r\n    }\r\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -648,7 +648,7 @@
 								"header": [],
 								"body": {
 									"mode": "raw",
-									"raw": "{\r\n    \"title\": \"Гостиница Москва\",\r\n    \"description\": \"описание\",\r\n    \"phone\": \"+7 (911) 143-82-00\",\r\n    \"email\": \"notify@jkjkk.ru\",\r\n    \"latitude\": \"54.5986308300\",\r\n    \"longitude\": \"61.8031461607\",\r\n    \"parameters\": {\r\n        \"entityType\": 41\r\n    }\r\n}",
+									"raw": "{\r\n    \"title\": \"Церковь Сретения Господня\",\r\n    \"description\": null,\r\n    \"phone\": null,\r\n    \"email\": null,\r\n    \"latitude\": 60.024752,\r\n    \"longitude\": 30.411045,\r\n    \"parameters\": {\r\n        \"entityType\": 39\r\n    },\r\n    \"requisite\": {\r\n        \"legal_name\": null,\r\n        \"real_address\": \"г Санкт-Петербург, Гражданский пр-кт, д 101\"\r\n    }\r\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -2151,6 +2151,152 @@
 							"response": []
 						}
 					]
+				},
+				{
+					"name": "Suggestions",
+					"item": [
+						{
+							"name": "Get Adress",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"address\": \"Москва, Тверская 6\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/manage/suggestions/address",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"manage",
+										"suggestions",
+										"address"
+									],
+									"query": [
+										{
+											"key": "filter[tourTransport.id]",
+											"value": "38",
+											"disabled": true
+										},
+										{
+											"key": "filter[tourTransport.title]",
+											"value": "пеший",
+											"disabled": true
+										},
+										{
+											"key": "sort",
+											"value": "-id",
+											"disabled": true
+										},
+										{
+											"key": "sort",
+											"value": "id",
+											"disabled": true
+										},
+										{
+											"key": "filter[tourType.title]",
+											"value": "Под запрос",
+											"disabled": true
+										},
+										{
+											"key": "filter[tourType.slug]",
+											"value": "periodiceski",
+											"disabled": true
+										},
+										{
+											"key": "filter[tourType.id]",
+											"value": "11",
+											"disabled": true
+										},
+										{
+											"key": "filter[title]",
+											"value": "Гастроном",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Adress From Coordinates",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"lat\": \"60.024752\",\r\n    \"lon\": \"30.411045\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/manage/suggestions/geo/reverse",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"manage",
+										"suggestions",
+										"geo",
+										"reverse"
+									],
+									"query": [
+										{
+											"key": "filter[tourTransport.id]",
+											"value": "38",
+											"disabled": true
+										},
+										{
+											"key": "filter[tourTransport.title]",
+											"value": "пеший",
+											"disabled": true
+										},
+										{
+											"key": "sort",
+											"value": "-id",
+											"disabled": true
+										},
+										{
+											"key": "sort",
+											"value": "id",
+											"disabled": true
+										},
+										{
+											"key": "filter[tourType.title]",
+											"value": "Под запрос",
+											"disabled": true
+										},
+										{
+											"key": "filter[tourType.slug]",
+											"value": "periodiceski",
+											"disabled": true
+										},
+										{
+											"key": "filter[tourType.id]",
+											"value": "11",
+											"disabled": true
+										},
+										{
+											"key": "filter[title]",
+											"value": "Гастроном",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
 				}
 			]
 		},
@@ -2236,7 +2382,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"name\": \"Slavmin\",\r\n    \"email\": \"example20@example.com\",\r\n    \"password\": \"passWord236\",\r\n    \"password_confirmation\": \"passWord236\",\r\n    \"tour_operator_id\": \"1\"\r\n}",
+							"raw": "{\r\n    \"name\": \"Slavmin\",\r\n    \"email\": \"example1@example.com\",\r\n    \"password\": \"passWord236\",\r\n    \"password_confirmation\": \"passWord236\",\r\n    \"tour_operator_id\": \"1\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -2402,6 +2548,98 @@
 									"key": "email",
 									"value": "admin@example.com"
 								}
+							]
+						},
+						"description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+					},
+					"response": []
+				},
+				{
+					"name": "Verify Email Code",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"code\": \"186595\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/email/verify/code",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"email",
+								"verify",
+								"code"
+							]
+						},
+						"description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+					},
+					"response": []
+				},
+				{
+					"name": "Resend Email Verification Code",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/email/resend",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"email",
+								"resend"
 							]
 						},
 						"description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
@@ -2739,8 +2977,7 @@
 		},
 		{
 			"key": "auth-token",
-			"value": "",
-			"type": "string"
+			"value": ""
 		}
 	]
 }

@@ -118,6 +118,7 @@ Route::group([
 
     Route::group(['prefix' => 'suggestions'], static function (): void {
         Route::post('/address', [DaDataController::class, 'suggestAddress']);
+        Route::post('/geo/reverse', [DaDataController::class, 'suggestAddressFromLatLng']);
     });
 });
 

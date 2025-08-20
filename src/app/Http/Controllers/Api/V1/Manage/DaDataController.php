@@ -30,7 +30,29 @@ class DaDataController extends Controller
         ]);
 
         return response()->json([
-            'data' => $this->daDataService->suggestAddressFromInput(data_get($validated, 'address'), 7),
+            'data' => $this->daDataService->suggestAddressFromString(data_get($validated, 'address'), 5),
+        ]);
+    }
+
+    /**
+     * @throws ConnectionException|RequestException
+     */
+    public function suggestAddressFromLatLng(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'lat' => 'required|numeric|max:255',
+            'lon' => 'required|numeric|max:255',
+            'radius' => 'nullable|numeric|max:100',
+            'count' => 'nullable|numeric|max:10',
+        ]);
+
+        $lat = (float) data_get($validated, 'lat');
+        $lon = (float) data_get($validated, 'lon');
+        $radius = (int) data_get($validated, 'radius', 50);
+        $count = (int) data_get($validated, 'count', 5);
+
+        return response()->json([
+            'data' => $this->daDataService->suggestAddressFromGeoPoint($lat, $lon, $radius, $count),
         ]);
     }
 }
