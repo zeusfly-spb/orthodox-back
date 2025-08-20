@@ -2232,7 +2232,7 @@
 								"header": [],
 								"body": {
 									"mode": "raw",
-									"raw": "{\r\n    \"lat\": \"60.024752\",\r\n    \"lon\": \"30.411045\"\r\n}",
+									"raw": "{\r\n    \"lat\": \"60.024752\",\r\n    \"lng\": \"30.411045\"\r\n}",
 									"options": {
 										"raw": {
 											"language": "json"

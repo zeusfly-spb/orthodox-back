@@ -41,18 +41,18 @@ class DaDataController extends Controller
     {
         $validated = $request->validate([
             'lat' => 'required|numeric|max:255',
-            'lon' => 'required|numeric|max:255',
+            'lng' => 'required|numeric|max:255',
             'radius' => 'nullable|numeric|max:100',
             'count' => 'nullable|numeric|max:10',
         ]);
 
         $lat = (float) data_get($validated, 'lat');
-        $lon = (float) data_get($validated, 'lon');
+        $lng = (float) data_get($validated, 'lng');
         $radius = (int) data_get($validated, 'radius', 50);
         $count = (int) data_get($validated, 'count', 5);
 
         return response()->json([
-            'data' => $this->daDataService->suggestAddressFromGeoPoint($lat, $lon, $radius, $count),
+            'data' => $this->daDataService->suggestAddressFromGeoPoint($lat, $lng, $radius, $count),
         ]);
     }
 }
