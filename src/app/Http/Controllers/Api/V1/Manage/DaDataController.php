@@ -30,7 +30,7 @@ class DaDataController extends Controller
         ]);
 
         return response()->json([
-            'data' => $this->daDataService->suggestAddressFromInput(data_get($validated, 'address')),
+            'data' => $this->daDataService->suggestAddressFromInput(data_get($validated, 'address'), 7),
         ]);
     }
 }

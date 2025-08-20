@@ -32,12 +32,12 @@ class DaDataService
     /**
      * @throws ConnectionException|RequestException
      */
-    public function suggestAddressFromInput(string $query, string $url = '/suggest/address'): array
+    public function suggestAddressFromInput(string $query, int $count = 5, string $url = '/suggest/address'): array
     {
         $response = $this->httpClient
             ->post(static::getSuggestionsUrl().$url, [
                 'query' => $query,
-                'count' => 5,
+                'count' => $count,
             ])
             ->throw(fn ($response) => throw new RuntimeException($response->json('message'), $response->json('status') ?? 500))
             ->json();
