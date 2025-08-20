@@ -39,7 +39,7 @@ class DaDataService
             ->throw(fn ($response) => throw new RuntimeException($response->json('message'), $response->json('status') ?? 500))
             ->json();
 
-        return $this->formatArrayResponse(data_get($response, 'suggestions', []));
+        return static::formatResponseArray(data_get($response, 'suggestions', []));
     }
 
     /**
@@ -57,33 +57,13 @@ class DaDataService
             ->throw(fn ($response) => throw new RuntimeException($response->json('message'), $response->json('status') ?? 500))
             ->json();
 
-        return $this->formatArrayResponse(data_get($response, 'suggestions', []));
-    }
-
-    protected static function getApiKey(): ?string
-    {
-        return config('services.dadata.api_key');
-    }
-
-    protected static function getSecretKey(): ?string
-    {
-        return config('services.dadata.secret_key');
-    }
-
-    protected static function getCleanUrl(): ?string
-    {
-        return config('services.dadata.clean_url');
-    }
-
-    protected static function getSuggestionsUrl(): ?string
-    {
-        return config('services.dadata.suggestions_url');
+        return static::formatResponseArray(data_get($response, 'suggestions', []));
     }
 
     /**
      * @return array|array[]
      */
-    protected function formatArrayResponse(array $suggestions): array
+    protected static function formatResponseArray(array $suggestions): array
     {
         $formattedResponse = [];
 
@@ -116,5 +96,25 @@ class DaDataService
         }
 
         return $formattedResponse;
+    }
+
+    protected static function getApiKey(): ?string
+    {
+        return config('services.dadata.api_key');
+    }
+
+    protected static function getSecretKey(): ?string
+    {
+        return config('services.dadata.secret_key');
+    }
+
+    protected static function getCleanUrl(): ?string
+    {
+        return config('services.dadata.clean_url');
+    }
+
+    protected static function getSuggestionsUrl(): ?string
+    {
+        return config('services.dadata.suggestions_url');
     }
 }
