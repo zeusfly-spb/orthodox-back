@@ -44,7 +44,7 @@ trait HasGeoArea
             throw new RuntimeException('Area coordinates must not be empty');
         }
         try {
-            $points = array_map(fn ($coordinate): Point => Point::makeGeodetic($coordinate[0], $coordinate[1]), $coordinates);
+            $points = array_map(fn (array $coordinate): Point => Point::makeGeodetic($coordinate[0], $coordinate[1]), $coordinates);
             $polygon = Polygon::make([LineString::make($points)]);
             $geoArea = $this->geoArea()->updateOrCreate([], [
                 'points' => $coordinates,

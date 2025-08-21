@@ -91,8 +91,21 @@ enum TaxonomyData: string
         "По заявке"
     ]';
 
+    case PAYMENT_STATUS_PARENT = '{
+        "title": "Статусы оплаты",
+        "slug": "payment-statuses",
+        "type": "paymentStatus"
+    }';
+
+    case PAYMENT_STATUS_CHILDREN = '[
+        {"title": "Не оплачено", "slug": "pending"},
+        {"title": "Оплачено", "slug": "paid"},
+        {"title": "Аннулировано", "slug": "cancelled"},
+        {"title": "Возвращено", "slug": "refunded"}
+    ]';
+
     /**
-     * Get all taxonomy data as associative array
+     * Get all taxonomy data as an associative array
      */
     public static function getAllData(): array
     {

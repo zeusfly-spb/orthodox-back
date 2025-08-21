@@ -17,7 +17,7 @@ class TourOperatorIndexController extends Controller
      */
     public function index(Request $request): TourOperatorResource
     {
-        $model = TourOperator::with(array_filter(TourOperator::RELATIONS, static fn ($val): bool => $val !== 'uploads'))->firstOrFail();
+        $model = TourOperator::with(array_filter(TourOperator::RELATIONS, static fn (string $val): bool => $val !== 'uploads'))->firstOrFail();
 
         return new TourOperatorResource($model);
     }

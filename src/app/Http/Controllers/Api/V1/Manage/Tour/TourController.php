@@ -35,7 +35,7 @@ class TourController extends Controller
     public function index(Request $request): PaginatedResourceWrapper
     {
         $collection = QueryBuilder::for(Tour::class)
-            ->with(array_filter(Tour::RELATIONS, static fn ($val): bool => $val !== 'bookings.customers'))
+            ->with(array_filter(Tour::RELATIONS, static fn (string $val): bool => $val !== 'bookings.customers'))
             ->addSelect([
                 'customers_count' => function ($query): void {
                     $query->select(DB::raw('count(distinct booking_customer.customer_id)'))

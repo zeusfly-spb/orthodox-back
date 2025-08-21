@@ -30,7 +30,7 @@ class EntityController extends Controller
     public function index(Request $request): PaginatedResourceWrapper
     {
         $collection = QueryBuilder::for(Entity::class)
-            ->with(array_filter(Entity::RELATIONS, static fn ($val): bool => $val !== 'bankAccounts'))
+            ->with(array_filter(Entity::RELATIONS, static fn (string $val): bool => $val !== 'bankAccounts'))
             ->allowedFilters([
                 AllowedFilter::exact('entityType.id'),
                 AllowedFilter::partial('entityType.title'),

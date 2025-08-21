@@ -67,6 +67,6 @@ final readonly class CreateUserAction
             'phone' => $instance->phone,
         ];
 
-        return array_filter($arr, static fn ($value): bool => $value !== null);
+        return array_filter($arr, static fn (?string $value): bool => $value !== null);
     }
 }
