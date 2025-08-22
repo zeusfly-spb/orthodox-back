@@ -13,11 +13,9 @@ use Illuminate\Http\Request;
 
 class DaDataController extends Controller
 {
-    protected DaDataService $daDataService;
-
-    public function __construct()
+    public function __construct(private readonly DaDataService $daDataService)
     {
-        $this->daDataService = resolve(DaDataService::class);
+        //
     }
 
     /**
