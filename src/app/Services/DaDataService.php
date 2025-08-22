@@ -108,13 +108,13 @@ class DaDataService
         return config('services.dadata.secret_key');
     }
 
-    protected static function getCleanUrl(): ?string
-    {
-        return config('services.dadata.clean_url');
-    }
-
     protected static function getSuggestionsUrl(): ?string
     {
         return config('services.dadata.suggestions_url');
+    }
+
+    protected static function getCleanUrl(): ?string
+    {
+        return config('services.dadata.clean_url');
     }
 }
