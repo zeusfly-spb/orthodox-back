@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Notifications\Auth;
 
+use App\Facades\OneTimePasswordFacade;
 use App\Models\User;
-use App\Services\OneTimePasswordService;
 use Illuminate\Bus\Queueable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -41,10 +41,8 @@ class TwoFactorCodeVerificationNotification extends Notification
      */
     public function toMail(Authenticatable $notifiable): MailMessage
     {
-        $otpService = resolve(OneTimePasswordService::class);
-
         /** @var User $notifiable */
-        $otp = $otpService->getOtpCode($notifiable->getKey(), $notifiable->getIdentityKey());
+        $otp = OneTimePasswordFacade::getOtpCode($notifiable->getKey(), $notifiable->getIdentityKey());
 
         $expireTime = (int) ceil(config('auth.totp.expires') / 60);
 

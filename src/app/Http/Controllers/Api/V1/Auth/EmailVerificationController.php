@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\V1\Auth;
 
+use App\Facades\OneTimePasswordFacade;
 use App\Http\Controllers\Controller;
 use App\Models\User;
-use App\Services\OneTimePasswordService;
 use Illuminate\Auth\Events\Verified;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -60,9 +60,7 @@ class EmailVerificationController extends Controller
             abort(Response::HTTP_UNPROCESSABLE_ENTITY, 'Email уже верифицирован');
         }
 
-        $otpService = app(OneTimePasswordService::class);
-
-        if (! $otpService->verifyOtpCode($validated['code'], $user->getKey(), $user->getIdentityKey())) {
+        if (! OneTimePasswordFacade::verifyOtpCode($validated['code'], $user->getKey(), $user->getIdentityKey())) {
             abort(Response::HTTP_UNPROCESSABLE_ENTITY, 'Неверный код верификации');
         }
 
