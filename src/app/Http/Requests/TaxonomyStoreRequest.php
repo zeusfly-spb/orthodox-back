@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Requests;
 
+use App\Enums\TaxonomyTypes;
 use App\Models\ReferenceTaxonomy;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Foundation\Http\FormRequest;
@@ -38,7 +39,7 @@ class TaxonomyStoreRequest extends FormRequest
                 Rule::unique('taxonomies', 'slug')
                     ->where(fn (Builder $query) => $query->where('tour_operator_id', $this->user()->tourOperator->id))->ignore($id),
             ],
-            'type' => ['sometimes', 'string', 'max:255'],
+            'type' => ['sometimes', 'string', Rule::in(TaxonomyTypes::getValues())],
             'description' => ['nullable', 'string'],
             'parent_id' => [
                 'nullable',
@@ -61,6 +62,8 @@ class TaxonomyStoreRequest extends FormRequest
      */
     public function messages(): array
     {
+        $taxonomyTypes = implode(', ', TaxonomyTypes::getValues());
+
         return [
             'title.required' => 'Не указано имя',
             'title.min' => 'Поле должно превышать 3 символа',
@@ -68,6 +71,7 @@ class TaxonomyStoreRequest extends FormRequest
             'type.required' => 'Не указан тип',
             'type.min' => 'Поле должно превышать 3 символа',
             'type.max' => 'Поле не должно превышать 255 символов',
+            'type.in' => "Неверное значение :attribute. Допустимые значения: {$taxonomyTypes}",
             'parent_id.exists' => 'Неверное значение',
             'parent_id.not_in' => 'Неверное значение',
             'required' => 'Поле не должно быть пустым',

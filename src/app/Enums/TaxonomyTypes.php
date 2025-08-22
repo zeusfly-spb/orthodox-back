@@ -13,6 +13,8 @@ enum TaxonomyTypes: string
     case TOUR_CATEGORY = 'tourCategory';
     case TOUR_TRANSPORT = 'tourTransport';
     case TOUR_STATUS = 'tourStatus';
+    case BOOKING_STATUS = 'bookingStatus';
+    case PAYMENT_STATUS = 'paymentStatus';
 
     /**
      * @return string[]

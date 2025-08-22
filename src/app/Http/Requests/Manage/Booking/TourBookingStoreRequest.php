@@ -56,8 +56,8 @@ class TourBookingStoreRequest extends FormRequest
         return [
             'tour_id.required' => 'Не указан тур',
             'tour_id.exists' => 'Тур не найден',
-            'status.in' => "Такое значение :attribute не найдено. Допустимые значения: {$bookingStatuses}",
-            'payment_status.in' => "Такое значение :attribute не найдено. Допустимые значения: {$paymentStatuses}",
+            'status.in' => "Неверное значение :attribute. Допустимые значения: {$bookingStatuses}",
+            'payment_status.in' => "Неверное значение :attribute. Допустимые значения: {$paymentStatuses}",
             'description.max' => 'Поле не должно превышать 500 символов',
             'customers.required' => 'Не указан заказчик',
             'customers.min' => 'Не указан заказчик',
