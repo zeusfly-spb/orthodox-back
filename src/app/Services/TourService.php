@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Services;
 
-use App\Contracts\TourServiceInterface;
+use App\Contracts\Services\TourServiceInterface;
 use App\Models\Tour\Tour;
 use App\Models\TourOperator\TourOperator;
 use Carbon\Carbon;

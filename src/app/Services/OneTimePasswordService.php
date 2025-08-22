@@ -4,12 +4,13 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use App\Contracts\Services\OneTimePasswordServiceInterface;
 use Exception;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 use Random\RandomException;
 
-class OneTimePasswordService
+class OneTimePasswordService implements OneTimePasswordServiceInterface
 {
     /**
      * Создание кода
