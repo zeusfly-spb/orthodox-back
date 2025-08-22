@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\V1\Manage;
 
+use App\Enums\BookingStatuses;
+use App\Enums\PaymentStatuses;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Manage\Booking\TourBookingStoreRequest;
 use App\Http\Resources\PaginatedResourceWrapper;
@@ -11,6 +13,7 @@ use App\Http\Resources\Tour\TourBookingResource;
 use App\Models\Booking;
 use App\Models\Customer;
 use App\Models\User;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Spatie\QueryBuilder\AllowedFilter;
@@ -28,6 +31,9 @@ class BookingController extends Controller
             ->with(['tour.dates.tour', 'customers'])
             ->allowedFilters([
                 AllowedFilter::exact('tour.id'),
+                AllowedFilter::exact('customers.id'),
+                AllowedFilter::partial('status'),
+                AllowedFilter::partial('payment_status'),
             ])
             ->allowedSorts('id')
             ->defaultSort('-id')
@@ -103,6 +109,27 @@ class BookingController extends Controller
     public function destroy(string $id): void
     {
         //
+    }
+
+    /**
+     * Display available parameters of the resource.
+     */
+    public function getParameters(Request $request): JsonResponse
+    {
+        return response()->json([
+            'data' => [
+                [
+                    'title' => 'Статусы заявок',
+                    'type' => 'status',
+                    'children' => BookingStatuses::toArray(),
+                ],
+                [
+                    'title' => 'Статусы оплаты',
+                    'type' => 'payment_status',
+                    'children' => PaymentStatuses::toArray(),
+                ],
+            ],
+        ]);
     }
 
     /**

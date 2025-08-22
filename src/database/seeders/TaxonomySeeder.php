@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
+use Aliziodev\LaravelTaxonomy\Exceptions\DuplicateSlugException;
+use Aliziodev\LaravelTaxonomy\Exceptions\MissingSlugException;
 use App\Enums\TaxonomyData;
 use App\Models\ReferenceTaxonomy;
 use App\Models\TourOperator\TourOperator;
@@ -23,6 +25,9 @@ class TaxonomySeeder extends Seeder
         $this->createChildrenTaxonomies($operator, $parentTaxonomies);
     }
 
+    /**
+     * @throws DuplicateSlugException|MissingSlugException
+     */
     protected function createParentTaxonomies(TourOperator $operator): array
     {
         $parentTaxonomies = [];
@@ -33,6 +38,8 @@ class TaxonomySeeder extends Seeder
             'TOUR_TRANSPORT',
             'TOUR_STATUS',
             'ENTITY_TYPE',
+            // 'BOOKING_STATUS',
+            // 'PAYMENT_STATUS',
         ];
 
         foreach ($parentTypes as $type) {
@@ -45,6 +52,9 @@ class TaxonomySeeder extends Seeder
         return $parentTaxonomies;
     }
 
+    /**
+     * @throws MissingSlugException|DuplicateSlugException
+     */
     protected function createChildrenTaxonomies(TourOperator $operator, array $parentTaxonomies): void
     {
         foreach ($parentTaxonomies as $type => $parentTaxonomy) {

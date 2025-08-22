@@ -35,6 +35,7 @@ class Booking extends Model
     protected $fillable = [
         'tour_id',
         'status',
+        'payment_status',
         'description',
         'json_attributes',
     ];

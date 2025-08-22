@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\PaymentStatuses;
 use App\Models\Customer;
 use App\Models\Tour\Tour;
 use Illuminate\Database\Migrations\Migration;
@@ -20,7 +21,12 @@ return new class extends Migration {
                 ->index()
                 ->constrained()
                 ->cascadeOnDelete();
-            $table->string('status')->default(BookingStatuses::PENDING_STATUS);
+            $table->string('status')
+                ->default(BookingStatuses::PENDING_STATUS)
+                ->index();
+            $table->string('payment_status')
+                ->default(PaymentStatuses::PENDING_STATUS)
+                ->index();
             $table->text('description')->nullable();
             $table->jsonb('json_attributes')->nullable();
             $table->timestamps();

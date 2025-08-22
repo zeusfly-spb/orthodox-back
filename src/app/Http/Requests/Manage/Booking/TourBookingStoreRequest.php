@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Manage\Booking;
 
+use App\Enums\BookingStatuses;
+use App\Enums\PaymentStatuses;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -30,6 +32,8 @@ class TourBookingStoreRequest extends FormRequest
                     ->where('tour_operator_id', $this->user()->tourOperator->id)
                     ->where(fn ($query) => $query->where('is_active', true)),
             ],
+            'status' => ['nullable', 'string', Rule::in(BookingStatuses::getValues())],
+            'payment_status' => ['nullable', 'string', Rule::in(PaymentStatuses::getValues())],
             'customers' => ['required', 'array', 'min:1'],
             'customers.*.firstname' => ['required', 'string', 'min:2', 'max:255'],
             'customers.*.lastname' => ['required', 'string', 'min:2', 'max:255'],
@@ -46,9 +50,14 @@ class TourBookingStoreRequest extends FormRequest
      */
     public function messages(): array
     {
+        $bookingStatuses = implode(', ', BookingStatuses::getValues());
+        $paymentStatuses = implode(', ', PaymentStatuses::getValues());
+
         return [
             'tour_id.required' => 'Не указан тур',
             'tour_id.exists' => 'Тур не найден',
+            'status.in' => "Такое значение :attribute не найдено. Допустимые значения: {$bookingStatuses}",
+            'payment_status.in' => "Такое значение :attribute не найдено. Допустимые значения: {$paymentStatuses}",
             'description.max' => 'Поле не должно превышать 500 символов',
             'customers.required' => 'Не указан заказчик',
             'customers.min' => 'Не указан заказчик',

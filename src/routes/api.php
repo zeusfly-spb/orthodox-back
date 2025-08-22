@@ -89,6 +89,7 @@ Route::group([
         Route::post('/{id}/uploads', [TourUploadController::class, 'uploadFile']);
     })->whereNumber('id');
 
+    Route::get('/bookings/parameters', [BookingController::class, 'getParameters']);
     Route::apiResource('/bookings', BookingController::class);
 
     Route::apiResource('/partners', CounterPartyController::class);

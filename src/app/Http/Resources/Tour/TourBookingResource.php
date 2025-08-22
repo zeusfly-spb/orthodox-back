@@ -12,6 +12,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 /**
  * @property int $id
  * @property string $status
+ * @property string $payment_status
  * @property string $description
  * @property string $created_at
  * @property string $updated_at
@@ -29,6 +30,7 @@ class TourBookingResource extends JsonResource
         return [
             'id' => $this->resource->id,
             'status' => $this->resource->status,
+            'payment_status' => $this->resource->payment_status,
             'description' => $this->resource->description,
             'customers' => CustomerResource::collection($this->whenLoaded('customers')),
             'tour' => new TourResource($this->whenLoaded('tour')),

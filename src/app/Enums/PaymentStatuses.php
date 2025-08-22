@@ -8,13 +8,14 @@ enum PaymentStatuses: string
 {
     case PENDING_STATUS = 'pending';
     case PAID_STATUS = 'paid';
+    case PAID_PARTIALLY_STATUS = 'paid_partially';
     case CANCELED_STATUS = 'cancelled';
     case REFUNDED_STATUS = 'refunded';
 
     /**
      * @return string[]
      */
-    public static function valuesList(): array
+    public static function getValues(): array
     {
         return array_column(self::cases(), 'value');
     }
@@ -27,8 +28,9 @@ enum PaymentStatuses: string
         return [
             'pending' => 'Не оплачено',
             'paid' => 'Оплачено',
+            'paid_partially' => 'Частично оплачено',
             'cancelled' => 'Аннулировано',
-            'refunded' => 'Возвращено',
+            'refunded' => 'Возврат',
         ];
     }
 }

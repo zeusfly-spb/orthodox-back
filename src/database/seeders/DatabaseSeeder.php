@@ -25,7 +25,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             TourOperatorSeeder::class,
-            TaxonomySeeder::class,
+            TaxonomyMassSeeder::class,
             EntityTypeSeeder::class,
             EntitySeeder::class,
             UserSeeder::class,

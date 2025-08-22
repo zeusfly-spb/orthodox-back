@@ -1354,7 +1354,7 @@
 								"method": "GET",
 								"header": [],
 								"url": {
-									"raw": "{{base_url}}/manage/bookings?filter[tour.id]=1",
+									"raw": "{{base_url}}/manage/bookings?filter[tour.id]=1&filter[status]=confirmed&filter[payment_status]=paid",
 									"host": [
 										"{{base_url}}"
 									],
@@ -1366,7 +1366,62 @@
 										{
 											"key": "filter[tour.id]",
 											"value": "1"
+										},
+										{
+											"key": "filter[customers.id]",
+											"value": "2",
+											"disabled": true
+										},
+										{
+											"key": "filter[status]",
+											"value": "confirmed"
+										},
+										{
+											"key": "filter[payment_status]",
+											"value": "paid"
 										}
+									]
+								},
+								"description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+							},
+							"response": []
+						},
+						{
+							"name": "Get Bookings Parameters",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/manage/bookings/parameters",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"manage",
+										"bookings",
+										"parameters"
 									]
 								},
 								"description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
@@ -1400,6 +1455,107 @@
 							"request": {
 								"method": "GET",
 								"header": [],
+								"url": {
+									"raw": "{{base_url}}/manage/bookings/{{id}}",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"manage",
+										"bookings",
+										"{{id}}"
+									]
+								},
+								"description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+							},
+							"response": []
+						},
+						{
+							"name": "Create Booking",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"tour_id\": 1,\r\n    \"status\": \"confirmed\",\r\n    \"description\": null,\r\n    \"customers\": [\r\n        {\r\n            \"firstname\": \"Мария\",\r\n            \"lastname\": \"Сидорова\",\r\n            \"patronymic\": \"Ивановна\",\r\n            \"email\": \"maria.sidorova@example.com\",\r\n            \"phone\": \"+79994445566\",\r\n            \"passport_series\": \"9876\",\r\n            \"passport_number\": \"543210\",\r\n            \"passport_issue_date\": null,\r\n            \"passport_unit_name\": null,\r\n            \"passport_unit_code\": null,\r\n            \"passport_birth_date\": null,\r\n            \"passport_birth_place\": null,\r\n            \"passport_address\": null\r\n        }\r\n    ]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/manage/bookings",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"manage",
+										"bookings"
+									]
+								},
+								"description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+							},
+							"response": []
+						},
+						{
+							"name": "Update Booking By ID",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"tour_id\": 1,\r\n    \"status\": \"confirmed\",\r\n    \"payment_status\": \"paid\",\r\n    \"description\": null,\r\n    \"customers\": [\r\n        {\r\n            \"firstname\": \"Мария\",\r\n            \"lastname\": \"Сидорова\",\r\n            \"patronymic\": \"Ивановна\",\r\n            \"email\": \"maria.sidorova@example.com\",\r\n            \"phone\": \"+79994445566\",\r\n            \"passport_series\": \"9876\",\r\n            \"passport_number\": \"543210\",\r\n            \"passport_issue_date\": null,\r\n            \"passport_unit_name\": null,\r\n            \"passport_unit_code\": null,\r\n            \"passport_birth_date\": null,\r\n            \"passport_birth_place\": null,\r\n            \"passport_address\": null\r\n        }\r\n    ]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
 								"url": {
 									"raw": "{{base_url}}/manage/bookings/{{id}}",
 									"host": [
@@ -1823,7 +1979,7 @@
 								"header": [],
 								"body": {
 									"mode": "raw",
-									"raw": "{\r\n    \"title\": \"Tag updated again\",\r\n    \"slug\": \"new-tag-22\",\r\n    \"type\": \"tag\"\r\n}",
+									"raw": "{\r\n    \"title\": \"Групповой\"\r\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -1831,14 +1987,14 @@
 									}
 								},
 								"url": {
-									"raw": "{{base_url}}/manage/taxonomies/47",
+									"raw": "{{base_url}}/manage/taxonomies/{{id}}",
 									"host": [
 										"{{base_url}}"
 									],
 									"path": [
 										"manage",
 										"taxonomies",
-										"47"
+										"{{id}}"
 									]
 								},
 								"description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
@@ -1846,7 +2002,7 @@
 							"response": []
 						},
 						{
-							"name": "Delete Dictionary",
+							"name": "Delete Dictionary Item",
 							"event": [
 								{
 									"listen": "test",
@@ -1882,14 +2038,14 @@
 									}
 								},
 								"url": {
-									"raw": "{{base_url}}/manage/taxonomies/47",
+									"raw": "{{base_url}}/manage/taxonomies/{{id}}",
 									"host": [
 										"{{base_url}}"
 									],
 									"path": [
 										"manage",
 										"taxonomies",
-										"47"
+										"{{id}}"
 									]
 								},
 								"description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
@@ -1897,7 +2053,7 @@
 							"response": []
 						},
 						{
-							"name": "Restore Dictionary",
+							"name": "Restore Dictionary Item",
 							"event": [
 								{
 									"listen": "test",
@@ -1924,14 +2080,14 @@
 								"method": "PUT",
 								"header": [],
 								"url": {
-									"raw": "{{base_url}}/manage/taxonomies/47/restore",
+									"raw": "{{base_url}}/manage/taxonomies/{{id}}/restore",
 									"host": [
 										"{{base_url}}"
 									],
 									"path": [
 										"manage",
 										"taxonomies",
-										"47",
+										"{{id}}",
 										"restore"
 									]
 								},
@@ -1967,14 +2123,14 @@
 								"method": "DELETE",
 								"header": [],
 								"url": {
-									"raw": "{{base_url}}/manage/taxonomies/47/force",
+									"raw": "{{base_url}}/manage/taxonomies/{{id}}/force",
 									"host": [
 										"{{base_url}}"
 									],
 									"path": [
 										"manage",
 										"taxonomies",
-										"47",
+										"{{id}}",
 										"force"
 									]
 								},

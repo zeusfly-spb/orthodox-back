@@ -91,6 +91,19 @@ enum TaxonomyData: string
         "По заявке"
     ]';
 
+    case BOOKING_STATUS_PARENT = '{
+        "title": "Статусы заявок",
+        "slug": "booking-statuses",
+        "type": "bookingStatus"
+    }';
+
+    case BOOKING_STATUS_CHILDREN = '[
+        {"title": "Новая", "slug": "pending"},
+        {"title": "В работе", "slug": "confirmed"},
+        {"title": "Аннулировано", "slug": "cancelled"},
+        {"title": "Завершено", "slug": "completed"},
+    ]';
+
     case PAYMENT_STATUS_PARENT = '{
         "title": "Статусы оплаты",
         "slug": "payment-statuses",
@@ -100,8 +113,9 @@ enum TaxonomyData: string
     case PAYMENT_STATUS_CHILDREN = '[
         {"title": "Не оплачено", "slug": "pending"},
         {"title": "Оплачено", "slug": "paid"},
+        {"title": "Частично оплачено", "slug": "paid-partially"},
         {"title": "Аннулировано", "slug": "cancelled"},
-        {"title": "Возвращено", "slug": "refunded"}
+        {"title": "Возврат", "slug": "refunded"}
     ]';
 
     /**

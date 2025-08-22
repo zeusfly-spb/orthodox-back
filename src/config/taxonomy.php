@@ -85,7 +85,8 @@ return [
     | - Integrate with other packages or systems
     |
     */
-    'model' => \Aliziodev\LaravelTaxonomy\Models\Taxonomy::class,
+    'model' => \App\Models\ReferenceTaxonomy::class,
+    // 'model' => \Aliziodev\LaravelTaxonomy\Models\Taxonomy::class,
 
     /*
     |--------------------------------------------------------------------------
