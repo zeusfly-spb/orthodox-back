@@ -6,6 +6,7 @@ namespace App\Http\Resources\Traits;
 
 use App\Enums\TaxonomyTypes;
 use App\Http\Resources\TaxonomyResource;
+use Illuminate\Support\Str;
 
 trait FormatTaxonomiesTrait
 {
@@ -14,7 +15,7 @@ trait FormatTaxonomiesTrait
         foreach ($this->whenLoaded('taxonomies') ?? [] as $item) {
             if (! empty($item['type'])) {
                 if ($item['type'] === TaxonomyTypes::TAG->value) {
-                    $formattedTaxonomies[$item['type']][] = new TaxonomyResource($item);
+                    $formattedTaxonomies[Str::plural(TaxonomyTypes::TAG->value)][] = new TaxonomyResource($item);
                 } else {
                     $formattedTaxonomies[$item['type']] = new TaxonomyResource($item);
                 }
