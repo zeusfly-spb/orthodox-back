@@ -15,6 +15,7 @@ use App\Models\Customer;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Spatie\QueryBuilder\AllowedFilter;
 use Spatie\QueryBuilder\QueryBuilder;
@@ -53,11 +54,7 @@ class BookingController extends Controller
         $customers = data_get($request->validated(), 'customers', []);
 
         $booking = DB::transaction(function () use ($validated, $customers) {
-            $booking = Booking::query()->create([
-                'tour_id' => data_get($validated, 'tour_id'),
-                'description' => data_get($validated, 'description'),
-                'json_attributes' => data_get($validated, 'json_attributes'),
-            ]);
+            $booking = Booking::query()->create(Arr::except($validated, ['customers']));
 
             static::syncCustomers($customers, $booking);
 
@@ -90,10 +87,7 @@ class BookingController extends Controller
         $booking = DB::transaction(function () use ($validated, $customers, $id) {
             $booking = Booking::query()->findOrFail($id);
 
-            $booking->update([
-                'description' => data_get($validated, 'description'),
-                'json_attributes' => data_get($validated, 'json_attributes'),
-            ]);
+            $booking->update(Arr::except($validated, ['customers', 'tour_id']));
 
             static::syncCustomers($customers, $booking);
 
@@ -143,16 +137,16 @@ class BookingController extends Controller
             /** @var User $user */
             $user = auth()->user();
 
-            $customer = Customer::query()->firstOrCreate(
-                [
-                    'firstname' => data_get($customerData, 'firstname'),
-                    'lastname' => data_get($customerData, 'lastname'),
-                    'passport_series' => data_get($customerData, 'passport_series'),
-                    'passport_number' => data_get($customerData, 'passport_number'),
-                    'tour_operator_id' => $user->tourOperator->id,
-                ],
-                $customerData
-            );
+            $customer = Customer::query()
+                ->firstOrCreate(
+                    [
+                        'firstname' => data_get($customerData, 'firstname'),
+                        'lastname' => data_get($customerData, 'lastname'),
+                        'passport_series' => data_get($customerData, 'passport_series'),
+                        'passport_number' => data_get($customerData, 'passport_number'),
+                    ],
+                    $customerData
+                );
 
             $customerIds[] = $customer->id;
         }

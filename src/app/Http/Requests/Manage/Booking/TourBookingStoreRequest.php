@@ -6,6 +6,7 @@ namespace App\Http\Requests\Manage\Booking;
 
 use App\Enums\BookingStatuses;
 use App\Enums\PaymentStatuses;
+use App\Http\Requests\Manage\Customer\CustomerStoreRequest;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -26,7 +27,12 @@ class TourBookingStoreRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
+        $customerRules = [];
+        foreach (CustomerStoreRequest::getCustomerRules() as $field => $rules) {
+            $customerRules["customers.*.{$field}"] = $rules;
+        }
+
+        return array_merge([
             'tour_id' => ['required', 'numeric',
                 Rule::exists('tours', 'id')
                     ->where('tour_operator_id', $this->user()->tourOperator->id)
@@ -34,15 +40,10 @@ class TourBookingStoreRequest extends FormRequest
             ],
             'status' => ['nullable', 'string', Rule::in(BookingStatuses::getValues())],
             'payment_status' => ['nullable', 'string', Rule::in(PaymentStatuses::getValues())],
-            'customers' => ['required', 'array', 'min:1'],
-            'customers.*.firstname' => ['required', 'string', 'min:2', 'max:255'],
-            'customers.*.lastname' => ['required', 'string', 'min:2', 'max:255'],
-            'customers.*.patronymic' => ['nullable', 'string', 'min:3', 'max:255'],
-            'customers.*.passport_series' => ['required', 'digits:4'],
-            'customers.*.passport_number' => ['required', 'digits:6'],
             'description' => ['nullable', 'string', 'max:500'],
             'json_attributes' => ['nullable', 'array'],
-        ];
+            'customers' => ['required', 'array', 'min:1'],
+        ], $customerRules);
     }
 
     /**
@@ -53,29 +54,23 @@ class TourBookingStoreRequest extends FormRequest
         $bookingStatuses = implode(', ', BookingStatuses::getValues());
         $paymentStatuses = implode(', ', PaymentStatuses::getValues());
 
-        return [
+        $customerMessages = [];
+        foreach (CustomerStoreRequest::getCustomerMessages() as $key => $message) {
+            $customerMessages["customers.*.{$key}"] = $message;
+        }
+
+        return array_merge([
             'tour_id.required' => 'Не указан тур',
             'tour_id.exists' => 'Тур не найден',
             'status.in' => "Неверное значение :attribute. Допустимые значения: {$bookingStatuses}",
             'payment_status.in' => "Неверное значение :attribute. Допустимые значения: {$paymentStatuses}",
-            'description.max' => 'Поле не должно превышать 500 символов',
+            'description.max' => 'Поле не должно превышать :max символов',
             'customers.required' => 'Не указан заказчик',
             'customers.min' => 'Не указан заказчик',
-            'customers.*.firstname.required' => 'Не указано имя',
-            'customers.*.firstname.min' => 'Поле должно превышать 3 символа',
-            'customers.*.firstname.max' => 'Поле не должно превышать 255 символов',
-            'customers.*.lastname.required' => 'Не указана фамилия',
-            'customers.*.lastname.min' => 'Поле должно превышать 3 символа',
-            'customers.*.lastname.max' => 'Поле не должно превышать 255 символов',
-            'customers.*.patronymic.required' => 'Не указано отчество',
-            'customers.*.patronymic.min' => 'Поле должно превышать 3 символа',
-            'customers.*.patronymic.max' => 'Поле не должно превышать 255 символов',
-            'customers.*.passport_series.digits' => 'Поле должно содержать 4 цифры',
-            'customers.*.passport_number.digits' => 'Поле должно содержать 6 цифр',
             'numeric' => 'Поле должно быть числом',
             'array' => 'Поле должно быть массивом',
             'string' => 'Поле должно быть строкой',
             'date' => 'Поле должно быть датой',
-        ];
+        ], $customerMessages);
     }
 }

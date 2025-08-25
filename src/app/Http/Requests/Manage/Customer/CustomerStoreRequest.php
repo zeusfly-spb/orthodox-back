@@ -9,22 +9,13 @@ use Illuminate\Foundation\Http\FormRequest;
 class CustomerStoreRequest extends FormRequest
 {
     /**
-     * Determine if the user is authorized to make this request.
-     */
-    public function authorize(): bool
-    {
-        return true;
-    }
-
-    /**
-     * Get the validation rules that apply to the request.
+     * Get customer validation rules
      *
      * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
      */
-    public function rules(): array
+    public static function getCustomerRules(): array
     {
         return [
-            'name' => ['nullable', 'string', 'min:3', 'max:255'],
             'firstname' => ['required', 'string', 'min:3', 'max:255'],
             'lastname' => ['required', 'string', 'min:3', 'max:255'],
             'patronymic' => ['nullable', 'string', 'min:3', 'max:255'],
@@ -44,30 +35,29 @@ class CustomerStoreRequest extends FormRequest
     }
 
     /**
+     * Get customer validation messages
+     *
      * @return array<string, string>
      */
-    public function messages(): array
+    public static function getCustomerMessages(): array
     {
         return [
-            'name.required' => 'Не указано имя',
-            'name.min' => 'Поле должно превышать 3 символа',
-            'name.max' => 'Поле не должно превышать 255 символов',
             'firstname.required' => 'Не указано имя',
-            'firstname.min' => 'Поле должно превышать 3 символа',
-            'firstname.max' => 'Поле не должно превышать 255 символов',
+            'firstname.min' => 'Поле должно превышать :min символа',
+            'firstname.max' => 'Поле не должно превышать :max символов',
             'lastname.required' => 'Не указана фамилия',
-            'lastname.min' => 'Поле должно превышать 3 символа',
-            'lastname.max' => 'Поле не должно превышать 255 символов',
+            'lastname.min' => 'Поле должно превышать :min символа',
+            'lastname.max' => 'Поле не должно превышать :max символов',
             'patronymic.required' => 'Не указано отчество',
-            'patronymic.min' => 'Поле должно превышать 3 символа',
-            'patronymic.max' => 'Поле не должно превышать 255 символов',
+            'patronymic.min' => 'Поле должно превышать :min символа',
+            'patronymic.max' => 'Поле не должно превышать :max символов',
             'email.required' => 'Не указан email',
             'email.email' => 'Недействительный email',
-            'email.max' => 'Email не должен превышать 100 символов',
+            'email.max' => 'Email не должен превышать :max символов',
             'phone.required' => 'Не указан телефон',
-            'phone.max' => 'Телефон не должен превышать 100 символов',
-            'passport_series.digits' => 'Поле должно содержать 4 цифры',
-            'passport_number.digits' => 'Поле должно содержать 6 цифр',
+            'phone.max' => 'Телефон не должен превышать :max символов',
+            'passport_series.digits' => 'Поле должно содержать :digits цифры',
+            'passport_number.digits' => 'Поле должно содержать :digits цифр',
             'passport_unit_name.required' => 'Не указано кем выдан',
             'passport_unit_code.required' => 'Не указан код подразделения',
             'passport_issue_date.required' => 'Не указана дата выдачи',
@@ -75,10 +65,34 @@ class CustomerStoreRequest extends FormRequest
             'passport_birth_place.required' => 'Не указано место рождения',
             'passport_address.required' => 'Не указан адрес',
             'gender.required' => 'Не указан пол',
-            'gender.max' => 'Поле не должно превышать 255 символов',
-            'snils.digits' => 'Поле должно содержать 11 цифр',
-            'string' => 'Поле должно быть строкой',
-            'date' => 'Поле должно быть датой',
+            'gender.max' => 'Поле не должно превышать :max символов',
+            'snils.digits' => 'Поле должно содержать :digits цифр',
         ];
+    }
+
+    /**
+     * Determine if the user is authorized to make this request.
+     */
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     */
+    public function rules(): array
+    {
+        return static::getCustomerRules();
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return static::getCustomerMessages();
     }
 }
