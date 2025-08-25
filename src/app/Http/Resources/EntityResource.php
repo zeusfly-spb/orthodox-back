@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Resources;
 
 use App\Http\Resources\Geo\GeoCoordinatesResource;
+use App\Http\Resources\Traits\FormatTaxonomiesTrait;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -25,6 +26,8 @@ use Illuminate\Http\Resources\Json\JsonResource;
  */
 class EntityResource extends JsonResource
 {
+    use FormatTaxonomiesTrait;
+
     /**
      * Transform the resource into an array.
      *
@@ -44,26 +47,16 @@ class EntityResource extends JsonResource
             'is_active' => $this->resource->is_active,
             // 'taxonomies' => TaxonomyResource::collection($this->whenLoaded('taxonomies')),
             'entityType' => data_get($this->formatTaxonomies(), 'entityType'),
+            'tags' => data_get($this->formatTaxonomies(), 'tag'),
             'requisite' => new LegalRequisiteResource($this->whenLoaded('legalRequisite')),
             'accounts' => BankAccountResource::collection($this->whenLoaded('bankAccounts')),
             'location' => new GeoCoordinatesResource($this->whenLoaded('geoLocation')),
             'area' => new GeoCoordinatesResource($this->whenLoaded('geoArea')),
             'uploads' => $this->whenLoaded('uploads'),
             'images' => $this->whenLoaded('images'),
-            'created_at' => $this->resource->created_at?->toDateTimeString(),
-            'updated_at' => $this->resource->updated_at?->toDateTimeString(),
+            'created_at' => Carbon::parse($this->resource->created_at)->format('Y-m-d'),
+            'updated_at' => Carbon::parse($this->resource->updated_at)->format('Y-m-d'),
             'deleted_at' => $this->resource->deleted_at ? Carbon::parse($this->deleted_at)->format('Y-m-d H:i:s') : null,
         ];
-    }
-
-    public function formatTaxonomies(): array
-    {
-        foreach ($this->whenLoaded('taxonomies') ?? [] as $item) {
-            if (! empty($item['type'])) {
-                $formattedTaxonomies[$item['type']] = new TaxonomyResource($item);
-            }
-        }
-
-        return $formattedTaxonomies ?? [];
     }
 }

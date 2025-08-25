@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Resources\Tour;
 
 use App\Http\Resources\TaxonomyResource;
+use App\Http\Resources\Traits\FormatTaxonomiesTrait;
 use App\Models\Tour\TourDate;
 use App\Models\Tour\TourDay;
 use App\Models\Tour\TourPoint;
@@ -40,6 +41,8 @@ use Illuminate\Http\Resources\Json\JsonResource;
  */
 class TourResource extends JsonResource
 {
+    use FormatTaxonomiesTrait;
+
     /**
      * Transform the resource into an array.
      *
@@ -65,6 +68,7 @@ class TourResource extends JsonResource
             'tourTransport' => data_get($this->formatTaxonomies(), 'tourTransport'),
             'tourCategory' => data_get($this->formatTaxonomies(), 'tourCategory'),
             'tourStatus' => data_get($this->formatTaxonomies(), 'tourStatus'),
+            'tags' => data_get($this->formatTaxonomies(), 'tag'),
             'services' => TourServiceResource::collection($this->whenLoaded('services')),
             'dates' => TourDateResource::collection($this->whenLoaded('dates')),
             'days' => TourDayResource::collection($this->whenLoaded('days')),
@@ -76,16 +80,5 @@ class TourResource extends JsonResource
             'created_at' => Carbon::parse($this->resource->created_at)->format('Y-m-d'),
             'updated_at' => Carbon::parse($this->resource->updated_at)->format('Y-m-d'),
         ];
-    }
-
-    public function formatTaxonomies(): array
-    {
-        foreach ($this->whenLoaded('taxonomies') ?? [] as $item) {
-            if (! empty($item['type'])) {
-                $formattedTaxonomies[$item['type']] = new TaxonomyResource($item);
-            }
-        }
-
-        return $formattedTaxonomies ?? [];
     }
 }

@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 trait HasReferenceTaxonomy
 {
     use HasTaxonomy;
+    use HasTaxonomyTags;
 
     /**
      * Get all taxonomies for this model.

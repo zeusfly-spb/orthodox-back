@@ -35,6 +35,7 @@ class EntityController extends Controller
                 AllowedFilter::exact('entityType.id'),
                 AllowedFilter::partial('entityType.title'),
                 AllowedFilter::partial('entityType.slug'),
+                AllowedFilter::exact('tags.slug'),
                 'title',
                 'type',
                 'inn',

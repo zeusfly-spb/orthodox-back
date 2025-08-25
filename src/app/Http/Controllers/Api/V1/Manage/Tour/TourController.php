@@ -57,6 +57,7 @@ class TourController extends Controller
                 AllowedFilter::exact('tourStatus.id'),
                 AllowedFilter::partial('tourStatus.title'),
                 AllowedFilter::partial('tourStatus.slug'),
+                AllowedFilter::exact('tags.slug'),
                 'title',
                 'route',
                 'duration',
