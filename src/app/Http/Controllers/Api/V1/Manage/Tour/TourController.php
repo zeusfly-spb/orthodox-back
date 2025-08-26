@@ -81,7 +81,7 @@ class TourController extends Controller
         /** @var User $user */
         $user = Auth::user();
 
-        $model = $this->tourService->createOrUpdateTour($request->validated(), $request->all(), $user->tourOperator);
+        $model = $this->tourService->createOrUpdateModel($request->validated(), $request->all(), $user->tourOperator);
 
         return new TourResource($model);
     }
@@ -108,7 +108,7 @@ class TourController extends Controller
 
         $model = Tour::query()->findOrFail($id);
 
-        $model = $this->tourService->createOrUpdateTour($request->validated(), $request->all(), $user->tourOperator, $model);
+        $model = $this->tourService->createOrUpdateModel($request->validated(), $request->all(), $user->tourOperator, $model);
 
         return new TourResource($model);
     }

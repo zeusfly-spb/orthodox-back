@@ -19,24 +19,24 @@ class TourService implements TourServiceInterface
      *
      * @throws Throwable
      */
-    public function createOrUpdateTour(array $tourData, array $allData, TourOperator $operator, ?Tour $tour = null): Tour
+    public function createOrUpdateModel(array $validData, array $allData, TourOperator $operator, ?Tour $model = null): Tour
     {
-        return DB::transaction(function () use ($tourData, $allData, $operator, $tour) {
-            $storeData = Arr::except($tourData, Tour::REQUEST_EXCEPTS);
+        return DB::transaction(function () use ($validData, $allData, $operator, $model) {
+            $storeData = Arr::except($validData, Tour::REQUEST_EXCEPTS);
 
-            $tour = $tour instanceof Tour
-                ? tap($tour)->update($storeData)
+            $model = $model instanceof Tour
+                ? tap($model)->update($storeData)
                 : $operator->tours()->create($storeData);
 
-            $this->syncDates($tour, data_get($allData, 'dates'), (bool) $tour);
-            $this->syncDays($tour, data_get($allData, 'days'), (bool) $tour);
-            $this->syncPoints($tour, data_get($allData, 'points'), (bool) $tour);
-            $this->syncParameters($tour, [
+            $this->syncDates($model, data_get($allData, 'dates'), (bool) $model);
+            $this->syncDays($model, data_get($allData, 'days'), (bool) $model);
+            $this->syncPoints($model, data_get($allData, 'points'), (bool) $model);
+            $this->syncParameters($model, [
                 ...data_get($allData, 'parameters', []),
                 ...data_get($allData, 'tags', []),
             ]);
 
-            return $tour->fresh(Tour::RELATIONS);
+            return $model->fresh(Tour::RELATIONS);
         });
     }
 

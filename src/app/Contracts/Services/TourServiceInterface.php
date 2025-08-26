@@ -9,7 +9,7 @@ use App\Models\TourOperator\TourOperator;
 
 interface TourServiceInterface
 {
-    public function createOrUpdateTour(array $tourData, array $allData, TourOperator $operator, ?Tour $tour = null): Tour;
+    public function createOrUpdateModel(array $validData, array $allData, TourOperator $operator, ?Tour $model = null): Tour;
 
     public function syncDates(Tour $model, ?array $dates, bool $isUpdate = false): void;
 
