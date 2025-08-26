@@ -6,6 +6,7 @@ namespace App\Http\Controllers\Api\V1\Manage;
 
 use Aliziodev\LaravelTaxonomy\Exceptions\DuplicateSlugException;
 use Aliziodev\LaravelTaxonomy\Exceptions\MissingSlugException;
+use App\Enums\TaxonomyTypes;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\TaxonomyStoreRequest;
 use App\Http\Resources\TaxonomyResource;
@@ -23,6 +24,18 @@ class TaxonomyController extends Controller
     public function index(Request $request): AnonymousResourceCollection
     {
         $collection = ReferenceTaxonomy::query()->paginate($request->query('per_page', 15));
+
+        return TaxonomyResource::collection($collection);
+    }
+
+    /**
+     * Display a listing of the resource type tag.
+     */
+    public function getTags(Request $request): AnonymousResourceCollection
+    {
+        $collection = ReferenceTaxonomy::query()
+            ->where('type', TaxonomyTypes::TAG->value)
+            ->get();
 
         return TaxonomyResource::collection($collection);
     }

@@ -111,11 +111,12 @@ Route::group([
         Route::post('/{id}/uploads', [EntityUploadController::class, 'uploadFile']);
     })->whereNumber('id');
 
+    Route::get('/taxonomies/tags', [TaxonomyController::class, 'getTags']);
     Route::apiResource('/taxonomies', TaxonomyController::class);
     Route::group(['prefix' => 'taxonomies'], static function (): void {
         Route::match([SymfonyRequest::METHOD_PUT, SymfonyRequest::METHOD_PATCH], '/{taxonomy}/restore', [TaxonomyController::class, 'restore'])->name('taxonomies.restore');
         Route::delete('/{taxonomy}/force', [TaxonomyController::class, 'delete'])->name('taxonomies.delete');
-    });
+    })->whereNumber('taxonomy');
 
     Route::group(['prefix' => 'suggestions'], static function (): void {
         Route::post('/address', [DaDataController::class, 'suggestAddress']);
