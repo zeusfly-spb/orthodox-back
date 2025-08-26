@@ -64,13 +64,13 @@ class TourBookingStoreRequest extends FormRequest
             'tour_id.exists' => 'Тур не найден',
             'status.in' => "Неверное значение :attribute. Допустимые значения: {$bookingStatuses}",
             'payment_status.in' => "Неверное значение :attribute. Допустимые значения: {$paymentStatuses}",
-            'description.max' => 'Поле не должно превышать :max символов',
+            'description.max' => 'Значение не должно превышать :max символов',
             'customers.required' => 'Не указан заказчик',
             'customers.min' => 'Не указан заказчик',
-            'numeric' => 'Поле должно быть числом',
-            'array' => 'Поле должно быть массивом',
-            'string' => 'Поле должно быть строкой',
-            'date' => 'Поле должно быть датой',
+            'numeric' => 'Значение должно быть числом',
+            'array' => 'Значение должно быть массивом',
+            'string' => 'Значение должно быть строкой',
+            'date' => 'Значение должно быть датой',
         ], $customerMessages);
     }
 }
