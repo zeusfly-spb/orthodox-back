@@ -12,6 +12,10 @@ trait FormatTaxonomiesTrait
 {
     public function formatTaxonomies(): array
     {
+        $formattedTaxonomies = [
+            Str::plural(TaxonomyTypes::TAG->value) => [],
+        ];
+
         foreach ($this->whenLoaded('taxonomies') ?? [] as $item) {
             if (! empty($item['type'])) {
                 if ($item['type'] === TaxonomyTypes::TAG->value) {

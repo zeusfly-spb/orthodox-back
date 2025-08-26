@@ -24,11 +24,9 @@ class TourService implements TourServiceInterface
         return DB::transaction(function () use ($tourData, $allData, $operator, $tour) {
             $storeData = Arr::except($tourData, Tour::REQUEST_EXCEPTS);
 
-            if ($tour instanceof Tour) {
-                $tour->update($storeData);
-            } else {
-                $tour = $operator->tours()->create($storeData);
-            }
+            $tour = $tour instanceof Tour
+                ? tap($tour)->update($storeData)
+                : $operator->tours()->create($storeData);
 
             $this->syncDates($tour, data_get($allData, 'dates'), (bool) $tour);
             $this->syncDays($tour, data_get($allData, 'days'), (bool) $tour);
@@ -119,7 +117,7 @@ class TourService implements TourServiceInterface
     }
 
     /**
-     * Sync parameters of the resource.
+     * Sync parameters of the model.
      */
     public function syncParameters(Tour $model, ?array $parameters): void
     {

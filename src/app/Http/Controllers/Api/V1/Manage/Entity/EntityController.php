@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\V1\Manage\Entity;
 
+use App\Contracts\Services\EntityServiceInterface;
 use App\Enums\EntityTypes;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Manage\Entity\EntityStoreRequest;
@@ -15,15 +16,18 @@ use App\Models\ReferenceTaxonomy;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
-use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 use Spatie\QueryBuilder\AllowedFilter;
 use Spatie\QueryBuilder\QueryBuilder;
 use Throwable;
 
 class EntityController extends Controller
 {
+    public function __construct(private readonly EntityServiceInterface $entityService)
+    {
+        //
+    }
+
     /**
      * Display a listing of the resource.
      */
@@ -61,32 +65,12 @@ class EntityController extends Controller
      */
     public function store(EntityStoreRequest $request): EntityResource
     {
-        $validated = $request->validated();
-        $storeData = Arr::except($validated, Entity::REQUEST_EXCEPTS);
-        $parameters = data_get($validated, 'parameters', []);
-        $tags = data_get($validated, 'tags', []);
-        $requisite = data_get($validated, 'requisite', []);
-        $lat = data_get($validated, 'latitude');
-        $lng = data_get($validated, 'longitude');
-
         /** @var User $user */
         $user = Auth::user();
-        $modelId = null;
 
-        DB::transaction(function () use ($storeData, $parameters, $tags, $requisite, $lat, $lng, $user, &$modelId): void {
-            /** @var Entity $model */
-            $model = $user->tourOperator->entities()->create($storeData);
-            $this->syncParameters($model, [...$parameters, ...$tags]);
-            if ($lat && $lng) {
-                $model->storeGeoLocation((float) $lat, (float) $lng);
-            }
-            $model->legalRequisite()->updateOrCreate([], [...$requisite, ...['legal_name' => data_get($requisite, 'legal_name', $model->getAttribute('title'))]]);
-            $modelId = $model->getKey();
-        });
+        $model = $this->entityService->createOrUpdateModel($request->validated(), $request->all(), $user->tourOperator);
 
-        $freshModel = Entity::with(Entity::RELATIONS)->findOrFail($modelId);
-
-        return new EntityResource($freshModel);
+        return new EntityResource($model);
     }
 
     /**
@@ -106,28 +90,14 @@ class EntityController extends Controller
      */
     public function update(EntityStoreRequest $request, string $id): EntityResource
     {
+        /** @var User $user */
+        $user = Auth::user();
+
         $model = Entity::query()->findOrFail($id);
 
-        $validated = $request->validated();
-        $storeData = Arr::except($validated, Entity::REQUEST_EXCEPTS);
-        $parameters = data_get($validated, 'parameters', []);
-        $tags = data_get($validated, 'tags', []);
-        $requisite = data_get($validated, 'requisite', []);
-        $lat = data_get($validated, 'latitude');
-        $lng = data_get($validated, 'longitude');
+        $model = $this->entityService->createOrUpdateModel($request->validated(), $request->all(), $user->tourOperator, $model);
 
-        DB::transaction(function () use ($storeData, $parameters, $tags, $requisite, $lat, $lng, $model): void {
-            $model->update($storeData);
-            $this->syncParameters($model, [...$parameters, ...$tags]);
-            if ($lat && $lng) {
-                $model->storeGeoLocation((float) $lat, (float) $lng);
-            }
-            $model->legalRequisite()->updateOrCreate([], [...$requisite, ...['legal_name' => data_get($requisite, 'legal_name', $model->getAttribute('title'))]]);
-        });
-
-        $freshModel = Entity::with(Entity::RELATIONS)->findOrFail($model->getKey());
-
-        return new EntityResource($freshModel);
+        return new EntityResource($model);
     }
 
     /**
@@ -150,17 +120,5 @@ class EntityController extends Controller
             ->get();
 
         return TaxonomyResource::collection($collection);
-    }
-
-    /**
-     * Sync parameters of the resource.
-     */
-    protected function syncParameters(Entity $model, ?array $parameters): void
-    {
-        if ($parameters === null || $parameters === []) {
-            return;
-        }
-
-        $model->syncTaxonomies(array_values($parameters));
     }
 }
