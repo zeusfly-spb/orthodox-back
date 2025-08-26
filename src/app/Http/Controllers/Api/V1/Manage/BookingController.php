@@ -12,6 +12,7 @@ use App\Http\Resources\PaginatedResourceWrapper;
 use App\Http\Resources\Tour\TourBookingResource;
 use App\Models\Booking;
 use App\Models\Customer;
+use App\Models\Tour\Tour;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -51,10 +52,13 @@ class BookingController extends Controller
     public function store(TourBookingStoreRequest $request): TourBookingResource
     {
         $validated = $request->validated();
-        $customers = data_get($request->validated(), 'customers', []);
 
-        $booking = DB::transaction(function () use ($validated, $customers) {
-            $booking = Booking::query()->create(Arr::except($validated, ['customers']));
+        $booking = DB::transaction(function () use ($validated) {
+            $tour = Tour::query()->findOrFail(data_get($validated, 'tour_id'));
+
+            $booking = $tour->bookings()->create(Arr::except($validated, ['customers', 'tour_id']));
+
+            $customers = data_get($validated, 'customers', []);
 
             static::syncCustomers($customers, $booking);
 
@@ -82,12 +86,13 @@ class BookingController extends Controller
     public function update(TourBookingStoreRequest $request, string $id): TourBookingResource
     {
         $validated = $request->validated();
-        $customers = data_get($request->validated(), 'customers', []);
 
-        $booking = DB::transaction(function () use ($validated, $customers, $id) {
+        $booking = DB::transaction(function () use ($validated, $id) {
             $booking = Booking::query()->findOrFail($id);
 
             $booking->update(Arr::except($validated, ['customers', 'tour_id']));
+
+            $customers = data_get($validated, 'customers', []);
 
             static::syncCustomers($customers, $booking);
 

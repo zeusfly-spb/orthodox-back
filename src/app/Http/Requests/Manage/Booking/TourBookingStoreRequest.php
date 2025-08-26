@@ -7,6 +7,7 @@ namespace App\Http\Requests\Manage\Booking;
 use App\Enums\BookingStatuses;
 use App\Enums\PaymentStatuses;
 use App\Http\Requests\Manage\Customer\CustomerStoreRequest;
+use App\Models\Tour\Tour;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -34,7 +35,7 @@ class TourBookingStoreRequest extends FormRequest
 
         return array_merge([
             'tour_id' => ['required', 'numeric',
-                Rule::exists('tours', 'id')
+                Rule::exists(Tour::getModel()->getTable(), 'id')
                     ->where('tour_operator_id', $this->user()->tourOperator->id)
                     ->where(fn ($query) => $query->where('is_active', true)),
             ],

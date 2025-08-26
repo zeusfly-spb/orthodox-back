@@ -33,7 +33,6 @@ class Booking extends Model
      * @var list<string>
      */
     protected $fillable = [
-        'tour_id',
         'status',
         'payment_status',
         'description',
