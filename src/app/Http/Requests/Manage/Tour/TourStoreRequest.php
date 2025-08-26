@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Manage\Tour;
 
+use App\Enums\TaxonomyTypes;
+use App\Models\Entity\Entity;
 use App\Models\ReferenceTaxonomy;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -56,11 +58,19 @@ class TourStoreRequest extends FormRequest
                     }
                 },
             ],
+            'tags' => ['nullable', 'array'],
+            'tags.*' => [
+                'required',
+                'integer',
+                Rule::exists(ReferenceTaxonomy::getModel()->getTable(), 'id')
+                    ->where('tour_operator_id', $tourOperatorId)
+                    ->where('type', TaxonomyTypes::TAG->value),
+            ],
             'points' => ['nullable', 'array'],
             'points.*.entity_id' => [
                 'required',
                 'integer',
-                Rule::exists('entities', 'id')
+                Rule::exists(Entity::getModel()->getTable(), 'id')
                     ->where('tour_operator_id', $tourOperatorId)
                     ->where(fn ($query) => $query->where('is_active', true)),
             ],
@@ -84,10 +94,12 @@ class TourStoreRequest extends FormRequest
             'numeric' => 'Значение должно быть числом',
             'date' => 'Значение должно быть датой',
             'array' => 'Значение должно быть массивом',
-            'parameters.*.required' => 'Необходимо выбрать значение',
-            'parameters.*.integer' => 'Значение должно быть числом',
             'points.*.entity_id.integer' => 'Значение должно быть числом',
             'points.*.entity_id.exists' => 'Неверное значение',
+            'parameters.*.required' => 'Необходимо выбрать значение',
+            'parameters.*.integer' => 'Значение должно быть числом',
+            'tags.*.integer' => 'Значение :attribute должно быть числом',
+            'tags.*.exists' => 'Неверное :attribute значение',
         ];
     }
 

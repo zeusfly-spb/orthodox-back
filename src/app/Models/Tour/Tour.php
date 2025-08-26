@@ -52,7 +52,9 @@ class Tour extends Model
         'dates',
         'days',
         'points',
+        'services',
         'parameters',
+        'tags',
     ];
 
     /**

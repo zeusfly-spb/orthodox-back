@@ -33,7 +33,10 @@ class TourService implements TourServiceInterface
             $this->syncDates($tour, data_get($allData, 'dates'), (bool) $tour);
             $this->syncDays($tour, data_get($allData, 'days'), (bool) $tour);
             $this->syncPoints($tour, data_get($allData, 'points'), (bool) $tour);
-            $this->syncParameters($tour, data_get($allData, 'parameters'));
+            $this->syncParameters($tour, [
+                ...data_get($allData, 'parameters', []),
+                ...data_get($allData, 'tags', []),
+            ]);
 
             return $tour->fresh(Tour::RELATIONS);
         });

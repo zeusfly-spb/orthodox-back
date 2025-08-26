@@ -67,10 +67,11 @@ class Entity extends Model
     ];
 
     public const array REQUEST_EXCEPTS = [
-        'parameters',
         'latitude',
         'longitude',
         'requisite',
+        'parameters',
+        'tags',
     ];
 
     /**

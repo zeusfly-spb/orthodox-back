@@ -64,6 +64,7 @@ class EntityController extends Controller
         $validated = $request->validated();
         $storeData = Arr::except($validated, Entity::REQUEST_EXCEPTS);
         $parameters = data_get($validated, 'parameters', []);
+        $tags = data_get($validated, 'tags', []);
         $requisite = data_get($validated, 'requisite', []);
         $lat = data_get($validated, 'latitude');
         $lng = data_get($validated, 'longitude');
@@ -72,10 +73,10 @@ class EntityController extends Controller
         $user = Auth::user();
         $modelId = null;
 
-        DB::transaction(function () use ($storeData, $parameters, $requisite, $lat, $lng, $user, &$modelId): void {
+        DB::transaction(function () use ($storeData, $parameters, $tags, $requisite, $lat, $lng, $user, &$modelId): void {
             /** @var Entity $model */
             $model = $user->tourOperator->entities()->create($storeData);
-            $this->syncParameters($model, $parameters);
+            $this->syncParameters($model, [...$parameters, ...$tags]);
             if ($lat && $lng) {
                 $model->storeGeoLocation((float) $lat, (float) $lng);
             }
@@ -110,13 +111,14 @@ class EntityController extends Controller
         $validated = $request->validated();
         $storeData = Arr::except($validated, Entity::REQUEST_EXCEPTS);
         $parameters = data_get($validated, 'parameters', []);
+        $tags = data_get($validated, 'tags', []);
         $requisite = data_get($validated, 'requisite', []);
         $lat = data_get($validated, 'latitude');
         $lng = data_get($validated, 'longitude');
 
-        DB::transaction(function () use ($storeData, $parameters, $requisite, $lat, $lng, $model): void {
+        DB::transaction(function () use ($storeData, $parameters, $tags, $requisite, $lat, $lng, $model): void {
             $model->update($storeData);
-            $this->syncParameters($model, $parameters);
+            $this->syncParameters($model, [...$parameters, ...$tags]);
             if ($lat && $lng) {
                 $model->storeGeoLocation((float) $lat, (float) $lng);
             }

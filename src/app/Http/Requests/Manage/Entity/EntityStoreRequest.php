@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Manage\Entity;
 
+use App\Enums\TaxonomyTypes;
 use App\Models\ReferenceTaxonomy;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class EntityStoreRequest extends FormRequest
 {
@@ -55,6 +57,14 @@ class EntityStoreRequest extends FormRequest
                     }
                 },
             ],
+            'tags' => ['nullable', 'array'],
+            'tags.*' => [
+                'required',
+                'integer',
+                Rule::exists(ReferenceTaxonomy::getModel()->getTable(), 'id')
+                    ->where('tour_operator_id', $tourOperatorId)
+                    ->where('type', TaxonomyTypes::TAG->value),
+            ],
             'requisite' => ['nullable', 'array'],
             'requisite.legal_name' => ['nullable', 'string', 'max:255'],
             'requisite.description' => ['nullable', 'string', 'max:1500'],
@@ -75,31 +85,33 @@ class EntityStoreRequest extends FormRequest
     {
         return [
             'title.required' => 'Не указано название',
-            'title.min' => 'Поле должно превышать 3 символа',
-            'title.max' => 'Поле не должно превышать 255 символов',
+            'title.min' => 'Поле должно превышать :min символа',
+            'title.max' => 'Поле не должно превышать :max символов',
             'type.required' => 'Не указан тип',
-            'type.min' => 'Поле должно превышать 3 символа',
-            'type.max' => 'Поле не должно превышать 255 символов',
-            'description.max' => 'Поле не должно превышать 1500 символов',
+            'type.min' => 'Поле должно превышать :min символа',
+            'type.max' => 'Поле не должно превышать :max символов',
+            'description.max' => 'Поле не должно превышать :max символов',
             'email.required' => 'Не указан email',
             'email.email' => 'Недействительный email',
-            'email.max' => 'Email не должен превышать 100 символов',
+            'email.max' => 'Email не должен превышать :max символов',
             'phone.required' => 'Не указан телефон',
-            'phone.max' => 'Поле не должно превышать 100 символов',
+            'phone.max' => 'Поле не должно превышать :max символов',
             'requisite.*.inn.required' => 'Не указан ИНН',
             'requisite.*.ogrn.required' => 'Не указан ОГРН',
             'requisite.*.kpp.required' => 'Не указан КПП',
             'requisite.*.okpo.required' => 'Не указан ОКПО',
             'requisite.*.legal_address.required' => 'Не указан юридический адрес',
-            'requisite.*.legal_address.max' => 'Юридический адрес не должен превышать 255 символов',
+            'requisite.*.legal_address.max' => 'Юридический адрес не должен превышать :max символов',
             'requisite.*.real_address.required' => 'Не указан фактический адрес',
-            'requisite.*.real_address.max' => 'Фактический адрес не должен превышать 255 символов',
+            'requisite.*.real_address.max' => 'Фактический адрес не должен превышать :max символов',
             'string' => 'Поле должно быть строкой',
             'digits_between' => 'Поле должно содержать от :min до :max цифр.',
             'array' => 'Поле должно быть массивом',
             'numeric' => 'Поле должно быть числом',
             'parameters.*.required' => 'Необходимо выбрать значение',
             'parameters.*.integer' => 'Значение должно быть числом',
+            'tags.*.integer' => 'Значение :attribute должно быть числом',
+            'tags.*.exists' => 'Неверное :attribute значение',
         ];
     }
 
