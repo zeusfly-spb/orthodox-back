@@ -35,6 +35,7 @@ class TaxonomyController extends Controller
     {
         $collection = ReferenceTaxonomy::query()
             ->where('type', TaxonomyTypes::TAG->value)
+            ->orderBy('title')
             ->get();
 
         return TaxonomyResource::collection($collection);
