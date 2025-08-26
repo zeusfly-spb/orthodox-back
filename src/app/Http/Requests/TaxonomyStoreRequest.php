@@ -36,15 +36,16 @@ class TaxonomyStoreRequest extends FormRequest
                 'nullable',
                 'string',
                 'max:255',
-                Rule::unique('taxonomies', 'slug')
-                    ->where(fn (Builder $query) => $query->where('tour_operator_id', $this->user()->tourOperator->id))->ignore($id),
+                Rule::unique(ReferenceTaxonomy::getModel()->getTable(), 'slug')
+                    ->where(fn (Builder $query) => $query->where('tour_operator_id', $this->user()->tourOperator->id))
+                    ->ignore($id),
             ],
             'type' => ['sometimes', 'string', Rule::in(TaxonomyTypes::getValues())],
             'description' => ['nullable', 'string'],
             'parent_id' => [
                 'nullable',
                 'integer',
-                Rule::exists('taxonomies', 'id')->where(function (Builder $query): void {
+                Rule::exists(ReferenceTaxonomy::getModel()->getTable(), 'id')->where(function (Builder $query): void {
                     $query->where('tour_operator_id', $this->user()->tourOperator->id);
                     if ($this->input('type')) {
                         $query->where('type', $this->input('type'));
@@ -65,21 +66,21 @@ class TaxonomyStoreRequest extends FormRequest
         $taxonomyTypes = implode(', ', TaxonomyTypes::getValues());
 
         return [
-            'title.required' => 'Не указано имя',
-            'title.min' => 'Поле должно превышать 3 символа',
-            'title.max' => 'Поле не должно превышать 255 символов',
+            'title.required' => 'Значение :attribute не должно быть пустым',
+            'title.min' => 'Значение должно превышать :min символа',
+            'title.max' => 'Значение не должно превышать :max символов',
             'type.required' => 'Не указан тип',
-            'type.min' => 'Поле должно превышать 3 символа',
-            'type.max' => 'Поле не должно превышать 255 символов',
+            'type.min' => 'Значение должно превышать :min символа',
+            'type.max' => 'Значение не должно превышать :max символов',
             'type.in' => "Неверное значение :attribute. Допустимые значения: {$taxonomyTypes}",
             'parent_id.exists' => 'Неверное значение',
             'parent_id.not_in' => 'Неверное значение',
-            'required' => 'Поле не должно быть пустым',
-            'string' => 'Поле должно быть строкой',
-            'integer' => 'Поле должно быть числом',
-            'array' => 'Поле должно быть массивом',
-            'unique' => 'Поле должно быть уникально',
-            'digits_between' => 'Поле должно содержать от :min до :max цифр.',
+            'required' => 'Значение не должно быть пустым',
+            'string' => 'Значение должно быть строкой',
+            'integer' => 'Значение должно быть числом',
+            'array' => 'Значение должно быть массивом',
+            'unique' => 'Значение :attribute должно быть уникально',
+            'digits_between' => 'Значение должно содержать от :min до :max цифр.',
         ];
     }
 

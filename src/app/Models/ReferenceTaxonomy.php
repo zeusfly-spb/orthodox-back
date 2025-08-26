@@ -108,35 +108,34 @@ class ReferenceTaxonomy extends Taxonomy
             throw new MissingSlugException;
         }
 
-        $tourOperatorId = $attributes['tour_operator_id'] ?? null;
+        $tourOperatorId = $attributes['tour_operator_id'] ?? auth()->user()->tourOperator->id;
+        $attributes['tour_operator_id'] = $tourOperatorId;
 
-        // Use the provided slug or generate a base slug (without uniqueness check)
+        // Use the provided slug or generate a base slug
         $slug = $attributes['slug'] ?? Str::slug($attributes['name']);
 
         // First try to find by slug, type and operator
-        $query = static::where('slug', $slug)
-            ->where('type', $attributes['type']);
-
-        if ($tourOperatorId) {
-            $query->where('tour_operator_id', $tourOperatorId);
-        } else {
-            $query->whereNull('tour_operator_id');
-        }
-
-        $taxonomy = $query->first();
+        $taxonomy = static::withoutGlobalScopes()
+            ->where('slug', $slug)
+            ->where('type', $attributes['type'])
+            ->where('tour_operator_id', $tourOperatorId)
+            ->first();
 
         if ($taxonomy) {
-            // Update existing taxonomy
+            // Update existing taxonomy - убедимся, что slug всегда установлен
+            if (! isset($attributes['slug']) && empty($taxonomy->slug)) {
+                $attributes['slug'] = static::generateUniqueSlug(name: $attributes['name'], type: $attributes['type'], excludeId: $taxonomy->id, tourOperatorId: $tourOperatorId);
+            }
             $taxonomy->update($attributes);
         } else {
-            // If a custom slug is provided, check if it's unique within the same type and operator
-            if (isset($attributes['slug']) && static::slugExists($attributes['slug'], $attributes['type'], $tourOperatorId)) {
+            // If a custom slug is provided, check if it's unique
+            if (isset($attributes['slug']) && static::slugExists(slug: $attributes['slug'], type: $attributes['type'], tourOperatorId: $tourOperatorId)) {
                 throw new DuplicateSlugException($attributes['slug'], $attributes['type']);
             }
 
             // If not found, ensure the slug is unique before creating
             if (! isset($attributes['slug']) && config('taxonomy.slugs.generate', true)) {
-                $attributes['slug'] = static::generateUniqueSlug($attributes['name'], $attributes['type'], $tourOperatorId);
+                $attributes['slug'] = static::generateUniqueSlug(name: $attributes['name'], type: $attributes['type'], tourOperatorId: $tourOperatorId);
             }
 
             $taxonomy = static::create($attributes);
@@ -150,15 +149,17 @@ class ReferenceTaxonomy extends Taxonomy
      *
      * @param  string  $slug  The slug to check
      * @param  string|TaxonomyType  $type  The taxonomy type to check within
-     * @param  int|null  $tourOperatorId  The tour operator ID to check within
      * @param  int|null  $excludeId  ID to exclude from the check (useful for updates)
+     * @param  int|null  $tourOperatorId  The tour operator ID to check within
      * @return bool True if the slug exists, false otherwise
      */
-    public static function slugExists(string $slug, string|TaxonomyType $type, ?int $tourOperatorId = null, ?int $excludeId = null): bool
+    public static function slugExists(string $slug, string|TaxonomyType $type, ?int $excludeId = null, ?int $tourOperatorId = null): bool
     {
         $typeValue = $type instanceof TaxonomyType ? $type->value : $type;
 
-        return static::query()
+        $tourOperatorId ??= auth()->user()->tourOperator->id;
+
+        return static::withoutGlobalScopes()
             ->where('slug', $slug)
             ->where('type', $typeValue)
             ->where('tour_operator_id', $tourOperatorId)
@@ -182,31 +183,55 @@ class ReferenceTaxonomy extends Taxonomy
         parent::boot();
 
         static::creating(function (self $taxonomy): void {
-            // Check if slug is required but not provided
+            if (empty($taxonomy->tour_operator_id) && auth()->check()) {
+                $taxonomy->tour_operator_id = auth()->user()->tourOperator->id;
+            }
+
             if (! config('taxonomy.slugs.generate', true) && empty($taxonomy->slug)) {
                 throw new MissingSlugException;
             }
 
-            // Generate slug if enabled in config and not provided
             if (config('taxonomy.slugs.generate', true) && empty($taxonomy->slug)) {
-                $taxonomy->slug = static::generateUniqueSlug($taxonomy->name, $taxonomy->type, $taxonomy->tour_operator_id);
+                $taxonomy->slug = static::generateUniqueSlug(
+                    name: $taxonomy->name,
+                    type: $taxonomy->type,
+                    tourOperatorId: $taxonomy->tour_operator_id
+                );
             }
 
-            // If slug is provided, check if it's unique within the same type and operator
-            if (! empty($taxonomy->slug) && static::slugExists($taxonomy->slug, $taxonomy->type, $taxonomy->tour_operator_id)) {
+            if (! empty($taxonomy->slug) && static::slugExists(
+                slug: $taxonomy->slug,
+                type: $taxonomy->type,
+                tourOperatorId: $taxonomy->tour_operator_id
+            )) {
                 throw new DuplicateSlugException($taxonomy->slug, $taxonomy->type);
             }
         });
 
         static::updating(function (self $taxonomy): void {
-            // If slug is being changed manually, check if it's unique within the same type and operator
-            if ($taxonomy->isDirty('slug') && ! empty($taxonomy->slug) && static::slugExists($taxonomy->slug, $taxonomy->type, $taxonomy->tour_operator_id, $taxonomy->id)) {
-                throw new DuplicateSlugException($taxonomy->slug, $taxonomy->type);
+            $shouldRegenerate = empty($taxonomy->slug) ||
+                ($taxonomy->isDirty('name') && config('taxonomy.slugs.regenerate_on_update', false));
+
+            if ($shouldRegenerate) {
+                $taxonomy->slug = static::generateUniqueSlug(
+                    name: $taxonomy->name,
+                    type: $taxonomy->type,
+                    excludeId: $taxonomy->id,
+                    tourOperatorId: $taxonomy->tour_operator_id
+                );
             }
 
-            // Regenerate slug on update if enabled in config
-            if (config('taxonomy.slugs.regenerate_on_update', false) && $taxonomy->isDirty('name')) {
-                $taxonomy->slug = static::generateUniqueSlug($taxonomy->name, $taxonomy->type, $taxonomy->tour_operator_id, $taxonomy->id);
+            if ($taxonomy->isDirty('slug') && ! empty($taxonomy->slug)) {
+                $exists = static::slugExists(
+                    slug: $taxonomy->slug,
+                    type: $taxonomy->type,
+                    excludeId: $taxonomy->id,
+                    tourOperatorId: $taxonomy->tour_operator_id
+                );
+
+                if ($exists) {
+                    throw new DuplicateSlugException($taxonomy->slug, $taxonomy->type);
+                }
             }
         });
     }
@@ -216,18 +241,18 @@ class ReferenceTaxonomy extends Taxonomy
      *
      * @param  string  $name  The name to generate the slug from
      * @param  string|TaxonomyType  $type  The taxonomy type
-     * @param  int|null  $tourOperatorId  The tour operator ID
      * @param  int|null  $excludeId  ID to exclude from the uniqueness check (useful for updates)
+     * @param  int|null  $tourOperatorId  The tour operator ID
      * @return string The unique slug
      */
-    protected static function generateUniqueSlug(string $name, string|TaxonomyType $type, ?int $tourOperatorId = null, ?int $excludeId = null): string
+    protected static function generateUniqueSlug(string $name, string|TaxonomyType $type, ?int $excludeId = null, ?int $tourOperatorId = null): string
     {
         $baseSlug = Str::slug($name);
         $slug = $baseSlug;
         $counter = 1;
 
         // Check if the slug already exists within the same type and operator
-        while (static::slugExists($slug, $type, $tourOperatorId, $excludeId)) {
+        while (static::slugExists(slug: $slug, type: $type, excludeId: $excludeId, tourOperatorId: $tourOperatorId)) {
             // If it exists, append a counter and try again
             $slug = $baseSlug.'-'.$counter++;
         }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Auth;
 
+use App\Models\TourOperator\TourOperator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
@@ -35,7 +36,7 @@ class SignUpRequest extends FormRequest
                     ->numbers(),
             ],
             'tour_operator_id' => ['required', 'numeric',
-                Rule::exists('tour_operators', 'id')->where('is_active', true),
+                Rule::exists(TourOperator::getModel()->getTable(), 'id')->where('is_active', true),
             ],
         ];
     }
