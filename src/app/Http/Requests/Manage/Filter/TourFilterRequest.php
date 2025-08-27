@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Manage\Filter;
 
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 
 class TourFilterRequest extends FormRequest
@@ -77,7 +78,7 @@ class TourFilterRequest extends FormRequest
         return static::getMessages();
     }
 
-    public function withValidator($validator): void
+    public function withValidator(Validator $validator): void
     {
         $validator->after(function ($validator): void {
             $this->validateRange('price', $validator);
@@ -87,7 +88,7 @@ class TourFilterRequest extends FormRequest
         });
     }
 
-    protected function validateRange($field, $validator): void
+    protected function validateRange(string $field, Validator $validator): void
     {
         $data = $this->input("filter.{$field}");
 
@@ -99,7 +100,7 @@ class TourFilterRequest extends FormRequest
         }
     }
 
-    protected function validateDateRange($field, $validator): void
+    protected function validateDateRange(string $field, Validator $validator): void
     {
         $data = $this->input("filter.{$field}");
 
