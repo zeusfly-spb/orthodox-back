@@ -68,10 +68,10 @@ class TourBookingStoreRequest extends FormRequest
             'description.max' => 'Значение не должно превышать :max символов',
             'customers.required' => 'Не указан заказчик',
             'customers.min' => 'Не указан заказчик',
-            'numeric' => 'Значение должно быть числом',
-            'array' => 'Значение должно быть массивом',
-            'string' => 'Значение должно быть строкой',
-            'date' => 'Значение должно быть датой',
+            'numeric' => 'Значение :attribute должно быть числом',
+            'array' => 'Значение :attribute должно быть массивом',
+            'string' => 'Значение :attribute должно быть строкой',
+            'date' => 'Значение :attribute должно быть датой',
         ], $customerMessages);
     }
 }

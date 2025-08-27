@@ -13,8 +13,8 @@ class TourDateRangeFilter implements Filter
     public function __invoke(Builder $query, $value, string $property): void
     {
         if (is_array($value)) {
-            $minDate = $value['min'] ?? null;
-            $maxDate = $value['max'] ?? null;
+            $minDate = empty($value['min']) ? null : $value['min'];
+            $maxDate = empty($value['max']) ? null : $value['max'];
 
             if ($minDate === null && $maxDate === null) {
                 return;

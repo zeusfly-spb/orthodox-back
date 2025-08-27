@@ -6,9 +6,11 @@ namespace App\Http\Controllers\Api\V1\Manage\Tour;
 
 use App\Contracts\Services\TourServiceInterface;
 use App\Enums\TourTypes;
+use App\Filters\MinMaxRangeFilter;
 use App\Filters\Tour\TourCustomerCountRangeFilter;
 use App\Filters\Tour\TourDateRangeFilter;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Manage\Filter\TourFilterRequest;
 use App\Http\Requests\Manage\Tour\TourStoreRequest;
 use App\Http\Resources\PaginatedResourceWrapper;
 use App\Http\Resources\TaxonomyResource;
@@ -34,7 +36,7 @@ class TourController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(Request $request): PaginatedResourceWrapper
+    public function index(TourFilterRequest $request): PaginatedResourceWrapper
     {
         $collection = QueryBuilder::for(Tour::class)
             ->with(array_filter(Tour::RELATIONS, static fn (string $val): bool => $val !== 'bookings.customers'))
@@ -60,16 +62,8 @@ class TourController extends Controller
                 AllowedFilter::partial('tourStatus.title'),
                 AllowedFilter::partial('tourStatus.slug'),
                 AllowedFilter::exact('tags.slug'),
-                AllowedFilter::callback('price', function ($query, $value): void {
-                    if (is_array($value) && isset($value['min']) && isset($value['max'])) {
-                        $query->whereBetween('price', [$value['min'], $value['max']]);
-                    }
-                }),
-                AllowedFilter::callback('duration', function ($query, $value): void {
-                    if (is_array($value) && isset($value['min']) && isset($value['max'])) {
-                        $query->whereBetween('duration', [$value['min'], $value['max']]);
-                    }
-                }),
+                AllowedFilter::custom('price', new MinMaxRangeFilter),
+                AllowedFilter::custom('duration', new MinMaxRangeFilter),
                 AllowedFilter::custom('customers', new TourCustomerCountRangeFilter),
                 AllowedFilter::custom('dates', new TourDateRangeFilter),
                 'title',
