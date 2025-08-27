@@ -13,15 +13,12 @@ class TourCustomerCountRangeFilter implements Filter
     public function __invoke(Builder $query, mixed $value, string $property): void
     {
         if (is_array($value)) {
-            $min = $value['min'] ?? null;
-            $max = $value['max'] ?? null;
+            $min = empty($value['min']) ? null : abs((int) $value['min']);
+            $max = empty($value['max']) ? null : abs((int) $value['max']);
 
             if ($min === null && $max === null) {
                 return;
             }
-
-            $min = abs((int) $min);
-            $max = abs((int) $max);
 
             $query->where(function ($q) use ($min, $max): void {
                 $q->whereExists(function ($subQuery) use ($min, $max): void {
