@@ -6,6 +6,8 @@ namespace App\Http\Controllers\Api\V1\Manage\Tour;
 
 use App\Contracts\Services\TourServiceInterface;
 use App\Enums\TourTypes;
+use App\Filters\Tour\TourCustomerCountRangeFilter;
+use App\Filters\Tour\TourDateRangeFilter;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Manage\Tour\TourStoreRequest;
 use App\Http\Resources\PaginatedResourceWrapper;
@@ -58,10 +60,20 @@ class TourController extends Controller
                 AllowedFilter::partial('tourStatus.title'),
                 AllowedFilter::partial('tourStatus.slug'),
                 AllowedFilter::exact('tags.slug'),
+                AllowedFilter::callback('price', function ($query, $value): void {
+                    if (is_array($value) && isset($value['min']) && isset($value['max'])) {
+                        $query->whereBetween('price', [$value['min'], $value['max']]);
+                    }
+                }),
+                AllowedFilter::callback('duration', function ($query, $value): void {
+                    if (is_array($value) && isset($value['min']) && isset($value['max'])) {
+                        $query->whereBetween('duration', [$value['min'], $value['max']]);
+                    }
+                }),
+                AllowedFilter::custom('customers', new TourCustomerCountRangeFilter),
+                AllowedFilter::custom('dates', new TourDateRangeFilter),
                 'title',
                 'route',
-                'duration',
-                'price',
                 'seats',
             ])
             ->allowedSorts('id')
