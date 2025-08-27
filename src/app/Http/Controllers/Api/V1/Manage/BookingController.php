@@ -34,8 +34,8 @@ class BookingController extends Controller
             ->allowedFilters([
                 AllowedFilter::exact('tour.id'),
                 AllowedFilter::exact('customers.id'),
-                AllowedFilter::partial('status'),
-                AllowedFilter::partial('payment_status'),
+                AllowedFilter::exact('status'),
+                AllowedFilter::exact('payment_status'),
             ])
             ->allowedSorts('id')
             ->defaultSort('-id')
