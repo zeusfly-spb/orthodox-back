@@ -33,8 +33,6 @@ class UserUpdateRequest extends FormRequest
                     ->ignore($this->route()?->parameter('user'), 'id'),
             ],
             'password' => ['nullable', 'string', 'min:8', 'max:40'],
-            'company_name' => ['nullable', 'string', 'min:3', 'max:255'],
-            'company_inn' => ['nullable', 'string', 'min:9', 'max:12'],
         ];
     }
 
@@ -45,24 +43,18 @@ class UserUpdateRequest extends FormRequest
     {
         return [
             'name.required' => 'Не указано имя',
-            'name.min' => 'Поле должно превышать 2 символа',
-            'name.max' => 'Поле не должно превышать 255 символов',
+            'name.min' => 'Значение должно превышать :min символа',
+            'name.max' => 'Значение не должно превышать :max символов',
             'full_name.required' => 'Не указано полное имя',
-            'full_name.min' => 'Поле должно превышать 3 символа',
-            'full_name.max' => 'Поле не должно превышать 255 символов',
+            'full_name.min' => 'Значение должно превышать :min символа',
+            'full_name.max' => 'Значение не должно превышать :max символов',
             'email.required' => 'Не указан email',
             'email.email' => 'Недействительный email',
-            'email.max' => 'Email не должен превышать 100 символов',
+            'email.max' => 'Email не должен превышать :max символов',
             'email.unique' => 'Такой email уже существует',
             'password.required' => 'Не указан пароль',
-            'password.min' => 'Пароль должен превышать 3 символа',
-            'password.max' => 'Пароль не должен превышать 40 символов',
-            'company_name.required' => 'Не указано имя компании',
-            'company_name.min' => 'Поле должно превышать 3 символа',
-            'company_name.max' => 'Поле не должно превышать 255 символов',
-            'company_inn.required' => 'Не указан ИНН компании',
-            'company_inn.min' => 'Поле должно превышать 9 символа',
-            'company_inn.max' => 'Поле не должно превышать 12 символов',
+            'password.min' => 'Пароль должен превышать :min символа',
+            'password.max' => 'Пароль не должен превышать :max символов',
         ];
     }
 }
