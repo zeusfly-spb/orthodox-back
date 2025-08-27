@@ -63,7 +63,7 @@ class SignUpRequest extends FormRequest
             'password.mixed' => 'Пароль должен содержать хотя бы одну заглавную и одну строчную букву',
             'password.numbers' => 'Пароль должен содержать цифры',
             'password.symbols' => 'Пароль должен содержать специальные символы',
-            'numeric' => 'Поле должно быть числом',
+            'numeric' => 'Значение :attribute должно быть числом',
             'tour_operator_id' => 'Неверное значение',
         ];
     }
