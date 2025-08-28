@@ -123,7 +123,14 @@ class Tour extends Model
 
     public function entities(): HasManyThrough
     {
-        return $this->hasManyThrough(Entity::class, TourPoint::class);
+        return $this->hasManyThrough(
+            Entity::class,
+            TourPoint::class,
+            'tour_id',
+            'id',
+            'id',
+            'entity_id',
+        );
     }
 
     public function bookings(): HasMany
