@@ -38,7 +38,7 @@ class EntityController extends Controller
             ->allowedFilters([
                 AllowedFilter::exact('entityType.id'),
                 AllowedFilter::partial('entityType.title'),
-                AllowedFilter::partial('entityType.slug'),
+                AllowedFilter::exact('entityType.slug'),
                 AllowedFilter::exact('tags.slug'),
                 'title',
                 'type',
