@@ -16,10 +16,10 @@ class TourPointSeeder extends Seeder
      */
     public function run(): void
     {
-        $collection = $tours = Tour::query()->withoutGlobalScopes()->get();
+        $tours = Tour::query()->withoutGlobalScopes()->get();
         $entities = Entity::query()->withoutGlobalScopes()->get()->shuffle();
 
-        foreach ($collection as $item) {
+        foreach ($tours as $tour) {
             $usedEntityIds = [];
 
             for ($i = 1; $i <= 3; $i++) {
@@ -32,8 +32,7 @@ class TourPointSeeder extends Seeder
                 $entity = $availableEntities->random();
                 $usedEntityIds[] = $entity->id;
 
-                TourPoint::query()->create([
-                    'tour_id' => $item->id,
+                $tour->points()->create([
                     'entity_id' => $entity->id,
                     'time' => now()->setTime(10 + $i * 2, 0)->format('H:i'),
                     'order_column' => $i,
