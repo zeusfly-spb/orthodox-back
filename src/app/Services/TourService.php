@@ -96,21 +96,36 @@ class TourService implements TourServiceInterface
         }
 
         if ($isUpdate && $model->points()->exists()) {
-            $model->points()->delete();
+            // Delete one by one for removing relations properly
+            $model->points->each(fn ($point) => $point->delete());
         }
 
         $pointsData = [];
 
         foreach ($points as $index => $point) {
+            $date = data_get($point, 'date');
             $time = data_get($point, 'time');
+            $lat = data_get($point, 'latitude');
+            $lng = data_get($point, 'longitude');
 
-            $pointsData[] = [
+            $pointData = [
                 'entity_id' => data_get($point, 'entity_id'),
                 'title' => data_get($point, 'title'),
                 'description' => data_get($point, 'description'),
+                'address' => data_get($point, 'address'),
+                'date' => $date ? Carbon::parse($date)->toDateString() : null,
                 'time' => $time ? Carbon::parse($time)->toTimeString() : null,
                 'order_column' => $index + 1,
             ];
+
+            if ($lat && $lng) {
+                $newPoint = $model->points()->createQuietly($pointData);
+                $newPoint->storeGeoLocation((float) $lat, (float) $lng);
+
+                continue;
+            }
+
+            $pointsData[] = $pointData;
         }
 
         $model->points()->createManyQuietly($pointsData);

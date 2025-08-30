@@ -13,23 +13,23 @@ return new class extends Migration {
     public function up(): void
     {
         Schema::create('tour_points', function (Blueprint $table) {
+            $table->id();
             $table->foreignIdFor(Tour::class)
                 ->index()
                 ->constrained()
                 ->cascadeOnDelete();
             $table->foreignIdFor(Entity::class)
-                ->index()
+                ->nullable()
                 ->constrained()
                 ->cascadeOnDelete();
             $table->uuid('uuid')->nullable();
             $table->string('title')->nullable();
             $table->text('description')->nullable();
+            $table->string('address')->nullable();
             $table->time('time')->nullable();
             $table->date('date')->index()->nullable();
             $table->jsonb('json_attributes')->nullable();
             $table->unsignedInteger('order_column')->default(0);
-
-            $table->primary(['tour_id', 'entity_id']);
         });
     }
 

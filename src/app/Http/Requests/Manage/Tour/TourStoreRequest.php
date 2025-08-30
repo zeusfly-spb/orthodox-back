@@ -68,12 +68,17 @@ class TourStoreRequest extends FormRequest
             ],
             'points' => ['nullable', 'array'],
             'points.*.entity_id' => [
-                'required',
+                'nullable',
                 'integer',
                 Rule::exists(Entity::getModel()->getTable(), 'id')
                     ->where('tour_operator_id', $tourOperatorId)
                     ->where(fn ($query) => $query->where('is_active', true)),
             ],
+            'points.*.title' => ['nullable', 'required_without:points.*.entity_id', 'string', 'max:255'],
+            'points.*.latitude' => ['nullable', 'required_without:points.*.entity_id', 'numeric'],
+            'points.*.longitude' => ['nullable', 'required_without:points.*.entity_id', 'numeric'],
+            'points.*.description' => ['nullable', 'string', 'max:1500'],
+            'points.*.address' => ['nullable', 'string', 'max:255'],
         ];
     }
 
@@ -92,10 +97,16 @@ class TourStoreRequest extends FormRequest
             'description.max' => 'Значение не должно превышать :max символов',
             'string' => 'Значение должно быть строкой',
             'numeric' => 'Значение должно быть числом',
+            'integer' => 'Значение должно быть числом',
             'date' => 'Значение должно быть датой',
+            'time' => 'Значение должно быть временем',
             'array' => 'Значение должно быть массивом',
+            'max' => 'Значение не должно превышать :max символов',
             'points.*.entity_id.integer' => 'Значение должно быть числом',
             'points.*.entity_id.exists' => 'Неверное значение',
+            'points.*.title.required_without' => 'Необходимо указать значение',
+            'points.*.latitude.required_without' => 'Необходимо указать значение',
+            'points.*.longitude.required_without' => 'Необходимо указать значение',
             'parameters.*.required' => 'Необходимо выбрать значение',
             'parameters.*.integer' => 'Значение должно быть числом',
             'tags.*.integer' => 'Значение :attribute должно быть числом',

@@ -118,7 +118,11 @@ class Tour extends Model
 
     public function points(): HasMany
     {
-        return $this->hasMany(TourPoint::class)->whereHas('entity');
+        return $this->hasMany(TourPoint::class)
+            ->where(fn ($q) => $q
+                ->whereHas('entity')
+                ->orWhereHas('geoLocation')
+            );
     }
 
     public function entities(): HasManyThrough

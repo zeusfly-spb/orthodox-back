@@ -6,7 +6,6 @@ namespace Database\Seeders\Tour;
 
 use App\Models\Entity\Entity;
 use App\Models\Tour\Tour;
-use App\Models\Tour\TourPoint;
 use Illuminate\Database\Seeder;
 
 class TourPointSeeder extends Seeder

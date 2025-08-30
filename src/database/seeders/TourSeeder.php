@@ -39,10 +39,6 @@ class TourSeeder extends Seeder
             'date' => now()->addDays(1)->format('Y-m-d'),
             'time' => now()->addDays(1)->format('H:i'),
             'tour_operator_id' => $operator->getKey(),
-            //            'tour_type_id' => 1,
-            //            'tour_transport_id' => 1,
-            //            'tour_category_id' => 1,
-            //            'tour_status_id' => 1,
             'is_active' => true,
         ]);
         $tour->attachTaxonomies([
@@ -51,6 +47,22 @@ class TourSeeder extends Seeder
             fake()->randomElement($categoryChildren),
             fake()->randomElement($statusChildren),
         ]);
+        // TourPoints
+        $point = $tour->points()->create([
+            'title' => 'Пункт один',
+            'description' => 'Пункт на карте без объекта',
+            'time' => now()->setTime(14, 0)->format('H:i'),
+            'order_column' => 1,
+        ]);
+        $point->storeGeoLocation(64.54566, 40.542587);
+
+        $point2 = $tour->points()->create([
+            'title' => 'Пункт два',
+            'description' => 'Пункт на карте без объекта',
+            'time' => now()->setTime(15, 0)->format('H:i'),
+            'order_column' => 1,
+        ]);
+        $point2->storeGeoLocation(53.198581, 50.103131);
 
         $tour2 = Tour::factory()->create([
             'title' => 'Гастрономический тур',
@@ -62,10 +74,6 @@ class TourSeeder extends Seeder
             'date' => now()->addDays(1)->format('Y-m-d'),
             'time' => now()->addDays(1)->format('H:i'),
             'tour_operator_id' => $operator->getKey(),
-            //            'tour_type_id' => 1,
-            //            'tour_transport_id' => 1,
-            //            'tour_category_id' => 1,
-            //            'tour_status_id' => 1,
             'is_active' => true,
         ]);
         $tour2->attachTaxonomies([
