@@ -95,9 +95,9 @@ class TourService implements TourServiceInterface
             return;
         }
 
-        if ($isUpdate && $model->points()->exists()) {
+        if ($isUpdate && $model->pointsRelation()->exists()) {
             // Delete one by one for removing relations properly
-            $model->points->each(fn ($point) => $point->delete());
+            $model->pointsRelation->each(fn ($point) => $point->delete());
         }
 
         $pointsData = [];

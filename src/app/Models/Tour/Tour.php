@@ -25,6 +25,9 @@ use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Support\Facades\DB;
 
+/**
+ * @property mixed $pointsRelation
+ */
 #[ScopedBy([BelongsToTourOperatorScope::class])]
 class Tour extends Model
 {
@@ -123,6 +126,11 @@ class Tour extends Model
                 ->whereHas('entity')
                 ->orWhereHas('geoLocation')
             );
+    }
+
+    public function pointsRelation(): HasMany
+    {
+        return $this->hasMany(TourPoint::class);
     }
 
     public function entities(): HasManyThrough
