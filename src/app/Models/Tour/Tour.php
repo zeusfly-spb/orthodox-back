@@ -150,13 +150,6 @@ class Tour extends Model
         return $this->hasMany(Booking::class);
     }
 
-    public function getCustomersAttribute(): EloquentCollection
-    {
-        return Customer::query()->whereHas('bookings', function ($query): void {
-            $query->where('tour_id', $this->getAttribute('id'));
-        })->get();
-    }
-
     public function customers(): HasManyThrough
     {
         return $this->hasManyThrough(
@@ -167,6 +160,13 @@ class Tour extends Model
             'id',
             'id',
         );
+    }
+
+    public function getCustomersAttribute(): EloquentCollection
+    {
+        return Customer::query()->whereHas('bookings', function ($query): void {
+            $query->where('tour_id', $this->getAttribute('id'));
+        })->get();
     }
 
     public function totalCustomersCount(): int
