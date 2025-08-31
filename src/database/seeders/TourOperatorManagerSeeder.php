@@ -15,14 +15,18 @@ class TourOperatorManagerSeeder extends Seeder
      */
     public function run(): void
     {
-        $manager = User::query()->where('email', 'tour-admin@example.com')->first();
+        $tourAdmin = User::query()->where('email', 'tour-admin@example.com')->first();
+        $tourManager = User::query()->where('email', 'tour-manager@example.com')->first();
 
         $tourOperator = TourOperator::query()->first();
-        $tourOperator->managers()->attach([$manager->getKey()]);
+        $tourOperator->managers()->attach([
+            $tourAdmin->getKey(),
+            $tourManager->getKey(),
+        ]);
 
         /** @var TourOperator[] $operators */
         $operators = TourOperator::query()->get();
-        $users = User::query()->offset(3)->limit(5)->get();
+        $users = User::query()->offset(4)->limit(5)->get();
 
         foreach ($operators as $operator) {
             $operator->managers()->attach(
