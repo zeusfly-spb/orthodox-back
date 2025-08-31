@@ -121,9 +121,8 @@ class Entity extends Model
         return $this->belongsTo(TourOperator::class);
     }
 
-    public function entityType(): MorphToMany // : BelongsTo
+    public function entityType(): MorphToMany
     {
-        // return $this->belongsTo(EntityType::class);
         return $this->taxonomiesByType(__FUNCTION__);
     }
 }

@@ -90,10 +90,7 @@ class Tour extends Model
      * @var list<string>
      */
     protected $with = [
-        //        'tourType',
-        //        'tourCategory',
-        //        'tourTransport',
-        //        'tourStatus',
+        //
     ];
 
     /**
@@ -121,7 +118,7 @@ class Tour extends Model
 
     public function points(): HasMany
     {
-        return $this->hasMany(TourPoint::class)
+        return $this->pointsRelation()
             ->where(fn ($q) => $q
                 ->whereHas('entity')
                 ->orWhereHas('geoLocation')
@@ -177,27 +174,23 @@ class Tour extends Model
             ->count();
     }
 
-    public function tourType(): MorphToMany // : BelongsTo
+    public function tourType(): MorphToMany
     {
-        // return $this->belongsTo(TourType::class);
         return $this->taxonomiesByType(__FUNCTION__);
     }
 
-    public function tourTransport(): MorphToMany // : BelongsTo
+    public function tourTransport(): MorphToMany
     {
-        // return $this->belongsTo(TourTransport::class);
         return $this->taxonomiesByType(__FUNCTION__);
     }
 
-    public function tourStatus(): MorphToMany // : BelongsTo
+    public function tourStatus(): MorphToMany
     {
-        // return $this->belongsTo(TourStatus::class);
         return $this->taxonomiesByType(__FUNCTION__);
     }
 
-    public function tourCategory(): MorphToMany // : BelongsTo
+    public function tourCategory(): MorphToMany
     {
-        // return $this->belongsTo(TourCategory::class);
         return $this->taxonomiesByType(__FUNCTION__);
     }
 

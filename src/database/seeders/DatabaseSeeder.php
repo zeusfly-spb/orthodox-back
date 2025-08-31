@@ -4,14 +4,10 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
-use Database\Seeders\Tour\TourCategorySeeder;
 use Database\Seeders\Tour\TourDateSeeder;
 use Database\Seeders\Tour\TourDaySeeder;
 use Database\Seeders\Tour\TourPointSeeder;
 use Database\Seeders\Tour\TourServiceSeeder;
-use Database\Seeders\Tour\TourStatusSeeder;
-use Database\Seeders\Tour\TourTransportSeeder;
-use Database\Seeders\Tour\TourTypeSeeder;
 use Illuminate\Database\Seeder;
 
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -26,14 +22,9 @@ class DatabaseSeeder extends Seeder
         $this->call([
             TourOperatorSeeder::class,
             TaxonomyMassSeeder::class,
-            EntityTypeSeeder::class,
             EntitySeeder::class,
             UserSeeder::class,
             TourOperatorManagerSeeder::class,
-            TourTypeSeeder::class,
-            TourTransportSeeder::class,
-            TourCategorySeeder::class,
-            TourStatusSeeder::class,
             TourSeeder::class,
             TourDaySeeder::class,
             TourPointSeeder::class,

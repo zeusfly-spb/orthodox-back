@@ -19,10 +19,6 @@ return new class extends Migration {
                 ->index()
                 ->constrained()
                 ->nullOnDelete();
-            $table->foreignIdFor(EntityType::class)
-                ->nullable()
-                ->constrained()
-                ->nullOnDelete();
             $table->uuid('uuid')->nullable();
             $table->string('title', 350);
             $table->string('type')->nullable();

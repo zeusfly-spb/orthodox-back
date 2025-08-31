@@ -1,9 +1,5 @@
 <?php
 
-use App\Models\Tour\TourCategory;
-use App\Models\Tour\TourStatus;
-use App\Models\Tour\TourTransport;
-use App\Models\Tour\TourType;
 use App\Models\TourOperator\TourOperator;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
@@ -17,6 +13,10 @@ return new class extends Migration {
     {
         Schema::create('tours', function (Blueprint $table) {
             $table->id();
+            $table->foreignIdFor(TourOperator::class)
+                ->index()
+                ->constrained()
+                ->nullOnDelete();
             $table->uuid('uuid')->nullable();
             $table->string('title', 350);
             $table->string('route', 350)->nullable();
@@ -29,26 +29,6 @@ return new class extends Migration {
             $table->time('time')->nullable();
             $table->unsignedInteger('day_count')->nullable()->index();
             $table->unsignedInteger('night_count')->nullable()->index();
-            $table->foreignIdFor(TourOperator::class)
-                ->index()
-                ->constrained()
-                ->nullOnDelete();
-            $table->foreignIdFor(TourType::class)
-                ->nullable()
-                ->constrained()
-                ->nullOnDelete();
-            $table->foreignIdFor(TourTransport::class)
-                ->nullable()
-                ->constrained()
-                ->nullOnDelete();
-            $table->foreignIdFor(TourCategory::class)
-                ->nullable()
-                ->constrained()
-                ->nullOnDelete();
-            $table->foreignIdFor(TourStatus::class)
-                ->nullable()
-                ->constrained()
-                ->nullOnDelete();
             $table->jsonb('options')->nullable();
             $table->jsonb('json_attributes')->nullable();
             $table->boolean('is_active')->default(true);

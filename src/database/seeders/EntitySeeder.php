@@ -6,7 +6,6 @@ namespace Database\Seeders;
 
 use App\Enums\EntityChildrenTypes;
 use App\Models\Entity\Entity;
-use App\Models\Entity\EntityType;
 use App\Models\TourOperator\TourOperator;
 use Illuminate\Database\Seeder;
 
@@ -25,14 +24,11 @@ class EntitySeeder extends Seeder
 
         $operator = TourOperator::query()->first();
 
-        $dbEntityTypes = EntityType::query()->get()->pluck('id', 'slug')->toArray();
-
         $category = \Aliziodev\LaravelTaxonomy\Facades\Taxonomy::findBySlug('entities', 'entityType');
         $children = $category?->getChildren()->pluck('id', 'slug')->toArray();
 
         $entity = Entity::factory()->create([
             'title' => 'Гостиница "Волга"',
-            // 'entity_type_id' => $dbEntityTypes[EntityChildrenTypes::ACCOMMODATION->value],
             'email' => 'hotel-volga@example.com',
             'phone' => '+79991234567',
             'seats' => 100,
@@ -54,7 +50,6 @@ class EntitySeeder extends Seeder
 
         $entity2 = Entity::factory()->create([
             'title' => 'Ресторан "Русская кухня"',
-            // 'entity_type_id' => $dbEntityTypes[EntityChildrenTypes::MEAL->value],
             'email' => 'ruskuhnya@example.com',
             'phone' => '+79997654321',
             'seats' => 50,
@@ -75,7 +70,6 @@ class EntitySeeder extends Seeder
 
         $entity3 = Entity::factory()->create([
             'title' => 'Музей истории',
-            // 'entity_type_id' => $dbEntityTypes[EntityChildrenTypes::GUIDE->value],
             'email' => 'museum-history@example.com',
             'phone' => '+79994567890',
             'seats' => 30,
@@ -96,7 +90,6 @@ class EntitySeeder extends Seeder
 
         $entity4 = Entity::factory()->create([
             'title' => 'Псково-Печерский монастырь',
-            // 'entity_type_id' => $dbEntityTypes[EntityChildrenTypes::MONASTERY->value],
             'email' => 'monastery@example.com',
             'phone' => '+79994500247',
             'seats' => 30,
