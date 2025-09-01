@@ -31,6 +31,7 @@ class TourService implements TourServiceInterface
             $this->syncDates($model, data_get($allData, 'dates'), (bool) $model);
             $this->syncDays($model, data_get($allData, 'days'), (bool) $model);
             $this->syncPoints($model, data_get($allData, 'points'), (bool) $model);
+            $this->syncServices($model, data_get($allData, 'services'), (bool) $model);
             $this->syncParameters($model, [
                 ...data_get($allData, 'parameters', []),
                 ...data_get($allData, 'tags', []),
@@ -129,6 +130,22 @@ class TourService implements TourServiceInterface
         }
 
         $model->points()->createManyQuietly($pointsData);
+    }
+
+    /**
+     * Sync services of the model.
+     */
+    public function syncServices(Tour $model, ?array $services, bool $isUpdate = false): void
+    {
+        if ($services === null || $services === []) {
+            return;
+        }
+
+        if ($isUpdate && $model->services()->exists()) {
+            $model->services()->delete();
+        }
+
+        // $model->services()->createManyQuietly($services);
     }
 
     /**

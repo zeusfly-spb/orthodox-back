@@ -26,11 +26,7 @@ class TourDay extends Model
     use HasGallery;
     use HasUuid;
 
-    public $incrementing = false;
-
     public $timestamps = false;
-
-    protected $primaryKey;
 
     /**
      * The attributes that are mass assignable.

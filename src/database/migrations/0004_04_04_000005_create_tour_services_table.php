@@ -13,16 +13,17 @@ return new class extends Migration {
     {
         Schema::create('tour_services', function (Blueprint $table) {
             $table->id();
+            $table->foreignIdFor(Tour::class)
+                ->index()
+                ->constrained()
+                ->cascadeOnDelete();
             $table->uuid('uuid')->nullable();
-            $table->foreignIdFor(Tour::class)->constrained()->cascadeOnDelete();
             $table->string('title');
             $table->text('description')->nullable();
             $table->jsonb('json_attributes')->nullable();
             // $table->decimal('price', 10, 2)->nullable();
             $table->unsignedInteger('price')->nullable()->index();
             $table->boolean('is_active')->default(true);
-            $table->timestamps();
-            $table->softDeletes();
 
             if (\DB::connection()->getName() !== 'sqlite') {
                 $table->fullText(['title']);

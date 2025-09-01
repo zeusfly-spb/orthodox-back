@@ -16,6 +16,8 @@ class TourService extends Model
 
     use HasUuid;
 
+    public $timestamps = false;
+
     /**
      * The attributes that are mass assignable.
      *

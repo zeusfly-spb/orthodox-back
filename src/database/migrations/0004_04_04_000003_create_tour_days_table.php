@@ -12,6 +12,7 @@ return new class extends Migration {
     public function up(): void
     {
         Schema::create('tour_days', function (Blueprint $table) {
+            $table->id();
             $table->foreignIdFor(Tour::class)
                 ->index()
                 ->constrained()
