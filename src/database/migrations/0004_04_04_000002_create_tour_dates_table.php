@@ -16,9 +16,11 @@ return new class extends Migration {
                 ->index()
                 ->constrained()
                 ->cascadeOnDelete();
-            $table->string('title')->nullable();
             $table->date('date')->index();
             $table->unsignedInteger('seats')->nullable();
+            $table->string('title')->nullable();
+            $table->text('description')->nullable();
+            $table->jsonb('json_attributes')->nullable();
 
             $table->primary(['tour_id', 'date']);
         });

@@ -33,9 +33,11 @@ class TourDate extends Model
      * @var list<string>
      */
     protected $fillable = [
-        'title',
         'date',
         'seats',
+        'title',
+        'description',
+        'json_attributes',
     ];
 
     public function tour(): BelongsTo
