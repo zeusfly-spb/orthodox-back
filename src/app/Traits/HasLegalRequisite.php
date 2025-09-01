@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Traits;
 
-use App\Models\LegalEntityRequisite;
+use App\Models\LegalRequisite;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
 
@@ -23,7 +23,7 @@ trait HasLegalRequisite
 
     public function legalRequisite(): MorphOne
     {
-        return $this->morphOne(LegalEntityRequisite::class, 'requisitable');
+        return $this->morphOne(LegalRequisite::class, 'requisitable');
     }
 
     public function hasLegalRequisite(): bool

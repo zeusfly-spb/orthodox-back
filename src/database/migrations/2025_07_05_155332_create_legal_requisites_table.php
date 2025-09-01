@@ -10,7 +10,7 @@ return new class extends Migration {
      */
     public function up(): void
     {
-        Schema::create('legal_entity_requisites', function (Blueprint $table) {
+        Schema::create('legal_requisites', function (Blueprint $table) {
             $table->id();
             $table->string('title')->nullable();
             $table->string('type')->nullable();
@@ -45,6 +45,6 @@ return new class extends Migration {
      */
     public function down(): void
     {
-        Schema::dropIfExists('legal_entity_requisites');
+        Schema::dropIfExists('legal_requisites');
     }
 };

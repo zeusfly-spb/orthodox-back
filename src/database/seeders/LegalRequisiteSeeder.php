@@ -6,7 +6,7 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 
-class LegalEntityRequisiteSeeder extends Seeder
+class LegalRequisiteSeeder extends Seeder
 {
     /**
      * Run the database seeds.
