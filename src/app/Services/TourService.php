@@ -145,7 +145,7 @@ class TourService implements TourServiceInterface
             $model->services()->delete();
         }
 
-        // $model->services()->createManyQuietly($services);
+        $model->services()->createManyQuietly($services);
     }
 
     /**

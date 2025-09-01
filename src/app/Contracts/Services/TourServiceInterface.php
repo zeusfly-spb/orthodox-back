@@ -17,5 +17,7 @@ interface TourServiceInterface
 
     public function syncPoints(Tour $model, ?array $points, bool $isUpdate = false): void;
 
+    public function syncServices(Tour $model, ?array $services, bool $isUpdate = false): void;
+
     public function syncParameters(Tour $model, ?array $parameters): void;
 }
