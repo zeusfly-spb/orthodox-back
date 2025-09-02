@@ -143,7 +143,7 @@ class BookingController extends Controller
             $user = auth()->user();
 
             $customer = Customer::query()
-                ->firstOrCreate(
+                ->updateOrCreate(
                     [
                         'firstname' => data_get($customerData, 'firstname'),
                         'lastname' => data_get($customerData, 'lastname'),
