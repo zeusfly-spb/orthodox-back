@@ -147,6 +147,7 @@ class BookingController extends Controller
                     [
                         'firstname' => data_get($customerData, 'firstname'),
                         'lastname' => data_get($customerData, 'lastname'),
+                        'patronymic' => data_get($customerData, 'patronymic'),
                         'passport_series' => data_get($customerData, 'passport_series'),
                         'passport_number' => data_get($customerData, 'passport_number'),
                     ],
