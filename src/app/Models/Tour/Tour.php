@@ -16,7 +16,7 @@ use App\Traits\HasUploads;
 use App\Traits\HasUuid;
 use Illuminate\Database\Eloquent\Attributes\ScopedBy;
 use Illuminate\Database\Eloquent\Casts\AsArrayObject;
-use Illuminate\Database\Eloquent\Collection as EloquentCollection;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -159,13 +159,6 @@ class Tour extends Model
         );
     }
 
-    public function getCustomersAttribute(): EloquentCollection
-    {
-        return Customer::query()->whereHas('bookings', function ($query): void {
-            $query->where('tour_id', $this->getAttribute('id'));
-        })->get();
-    }
-
     public function totalCustomersCount(): int
     {
         return DB::table('booking_customer')
@@ -192,6 +185,25 @@ class Tour extends Model
     public function tourCategory(): MorphToMany
     {
         return $this->taxonomiesByType(__FUNCTION__);
+    }
+
+    /**
+     * Get the count of customers for the tour.
+     */
+    protected function customersCount(): Attribute
+    {
+        return Attribute::make(
+            get: function ($value, array $attributes) {
+                if (array_key_exists('customers_count', $attributes)) {
+                    return (int) $attributes['customers_count'];
+                }
+
+                return $this->bookings()
+                    ->join('booking_customer', 'bookings.id', '=', 'booking_customer.booking_id')
+                    ->distinct('booking_customer.customer_id')
+                    ->count('booking_customer.customer_id');
+            },
+        );
     }
 
     /**

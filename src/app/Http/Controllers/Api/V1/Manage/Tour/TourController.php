@@ -97,7 +97,15 @@ class TourController extends Controller
      */
     public function show(string $id): TourResource
     {
-        $model = Tour::with(Tour::RELATIONS)->findOrFail($id);
+        $model = Tour::with(Tour::RELATIONS)
+            ->addSelect([
+                'customers_count' => function ($query): void {
+                    $query->select(DB::raw('count(distinct booking_customer.customer_id)'))
+                        ->from('bookings')
+                        ->join('booking_customer', 'bookings.id', '=', 'booking_customer.booking_id')
+                        ->whereColumn('bookings.tour_id', 'tours.id');
+                },
+            ])->findOrFail($id);
 
         return new TourResource($model);
     }
