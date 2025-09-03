@@ -34,6 +34,7 @@ return new class extends Migration {
             $table->jsonb('options')->nullable();
             $table->jsonb('json_attributes')->nullable();
             $table->boolean('is_active')->default(true);
+            $table->boolean('is_hidden')->default(false);
             $table->timestamps();
             $table->softDeletes();
 

@@ -84,6 +84,7 @@ class Tour extends Model
         'tour_status_id',
         'json_attributes',
         'is_active',
+        'is_hidden',
     ];
 
     /**
@@ -216,6 +217,8 @@ class Tour extends Model
     protected function casts(): array
     {
         return [
+            'is_active' => 'boolean',
+            'is_hidden' => 'boolean',
             'json_attributes' => AsArrayObject::class,
         ];
     }
