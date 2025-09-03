@@ -37,9 +37,9 @@ class TourDateResource extends JsonResource
             'datetime' => $this->resource->datetime,
             'date' => $date,
             'time' => $time,
-            // 'seats' => $this->resource->seats,
             'date_start' => $date,
             'date_end' => $dateEnd,
+            'seats' => $this->resource->seats,
         ];
     }
 }
