@@ -76,6 +76,8 @@ class Tour extends Model
         'time',
         'day_count',
         'night_count',
+        'difficulty',
+        'comfort',
         'tour_type_id',
         'tour_transport_id',
         'tour_category_id',

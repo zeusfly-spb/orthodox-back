@@ -26,6 +26,8 @@ use Illuminate\Http\Resources\Json\JsonResource;
  * @property int $time
  * @property int $day_count
  * @property int $night_count
+ * @property int $difficulty
+ * @property int $comfort
  * @property TourService[] $services
  * @property TourDate[] $dates
  * @property TourDay[] $days
@@ -62,6 +64,8 @@ class TourResource extends JsonResource
             'time' => $this->resource->time,
             'day_count' => $this->resource->day_count,
             'night_count' => $this->resource->night_count,
+            'difficulty' => $this->resource->difficulty,
+            'comfort' => $this->resource->comfort,
             'customers_count' => $this->resource->customers_count ?? null,
             // 'taxonomies' => TaxonomyResource::collection($this->whenLoaded('taxonomies')),
             ...$this->formatTaxonomies(),

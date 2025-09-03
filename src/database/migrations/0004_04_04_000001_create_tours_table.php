@@ -29,10 +29,13 @@ return new class extends Migration {
             $table->time('time')->nullable();
             $table->unsignedInteger('day_count')->nullable()->index();
             $table->unsignedInteger('night_count')->nullable()->index();
+            $table->unsignedInteger('difficulty')->nullable();
+            $table->unsignedInteger('comfort')->nullable();
             $table->jsonb('options')->nullable();
             $table->jsonb('json_attributes')->nullable();
             $table->boolean('is_active')->default(true);
             $table->timestamps();
+            $table->softDeletes();
 
             if (\DB::connection()->getName() !== 'sqlite') {
                 $table->fullText(['title', 'route', 'description']);
