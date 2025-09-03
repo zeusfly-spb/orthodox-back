@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Resources\Tour;
 
+use App\Http\Resources\NoteResource;
 use App\Http\Resources\TaxonomyResource;
 use App\Http\Resources\Traits\FormatTaxonomiesTrait;
 use App\Models\Tour\TourDate;
@@ -73,6 +74,7 @@ class TourResource extends JsonResource
             'dates' => TourDateResource::collection($this->whenLoaded('dates')),
             'days' => TourDayResource::collection($this->whenLoaded('days')),
             'points' => TourPointResource::collection($this->whenLoaded('points')),
+            'notes' => NoteResource::collection($this->whenLoaded('notes')),
             'bookings' => TourBookingResource::collection($this->whenLoaded('bookings')),
             'images' => $this->whenLoaded('images'),
             'uploads' => $this->whenLoaded('uploads'),

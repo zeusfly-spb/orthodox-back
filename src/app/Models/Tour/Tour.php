@@ -11,6 +11,7 @@ use App\Models\Scopes\BelongsToTourOperatorScope;
 use App\Models\TourOperator\TourOperator;
 use App\Traits\HasGallery;
 use App\Traits\HasJsonAttributes;
+use App\Traits\HasNotes;
 use App\Traits\HasReferenceTaxonomy;
 use App\Traits\HasUploads;
 use App\Traits\HasUuid;
@@ -36,6 +37,7 @@ class Tour extends Model
 
     use HasGallery;
     use HasJsonAttributes;
+    use HasNotes;
     use HasReferenceTaxonomy;
     use HasUploads;
     use HasUuid;
@@ -47,6 +49,7 @@ class Tour extends Model
         'dates.tour',
         'points.entity.geoLocation',
         'bookings.customers',
+        'notes',
         'images',
         'uploads',
     ];
@@ -56,6 +59,7 @@ class Tour extends Model
         'days',
         'points',
         'services',
+        'notes',
         'parameters',
         'tags',
     ];
