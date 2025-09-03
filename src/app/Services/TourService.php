@@ -55,7 +55,10 @@ class TourService implements TourServiceInterface
         }
 
         $datesData = array_map(fn ($date): array => [
-            'date' => $date,
+            'datetime' => $date,
+            'date' => data_get($date, 'date') ?? data_get(explode(' ', (string) $date), 0),
+            'time' => data_get($date, 'time') ?? data_get(explode(' ', (string) $date), 1),
+            'seats' => data_get($date, 'seats'),
         ], $dates);
 
         $model->dates()->createManyQuietly($datesData);

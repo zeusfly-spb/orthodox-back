@@ -24,6 +24,7 @@ class TourDateFactory extends Factory
     {
         return [
             'tour_id' => Tour::factory(),
+            'datetime' => $this->faker->dateTimeBetween('+1 week', '+3 months'),
             'date' => $this->faker->dateTimeBetween('+1 week', '+3 months'),
             'seats' => $this->faker->numberBetween(10, 30),
         ];

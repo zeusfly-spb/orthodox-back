@@ -34,6 +34,8 @@ class TourDate extends Model
      */
     protected $fillable = [
         'date',
+        'time',
+        'datetime',
         'seats',
         'title',
         'description',
