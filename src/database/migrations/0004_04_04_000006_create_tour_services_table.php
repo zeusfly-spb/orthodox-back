@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Entity\Entity;
 use App\Models\Tour\Tour;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
@@ -17,6 +18,10 @@ return new class extends Migration {
                 ->index()
                 ->constrained()
                 ->cascadeOnDelete();
+            $table->foreignIdFor(Entity::class)
+                ->nullable()
+                ->constrained()
+                ->nullOnDelete();
             $table->uuid('uuid')->nullable();
             $table->string('title');
             $table->text('description')->nullable();
