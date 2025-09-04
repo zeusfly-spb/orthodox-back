@@ -37,6 +37,11 @@ class TourService implements TourServiceInterface
                 ...data_get($allData, 'tags', []),
             ]);
 
+            $notes = data_get($allData, 'notes', []);
+            if (! empty($notes)) {
+                $model->syncNotes($notes);
+            }
+
             return $model->fresh(Tour::RELATIONS);
         });
     }

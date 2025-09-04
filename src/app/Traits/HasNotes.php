@@ -7,6 +7,7 @@ namespace App\Traits;
 use App\Models\Note;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Support\Collection;
 
 trait HasNotes
 {
@@ -26,13 +27,58 @@ trait HasNotes
         return $this->morphMany(Note::class, 'noteable');
     }
 
-    public function addNote(string $title, string $content, ?array $metadata = null, bool $isPrivate = false): Note
+    public function syncNotes(array $notesData, bool $deleteMissing = true): Collection
     {
-        return $this->notes()->create([
-            'title' => $title,
-            'content' => $content,
-            'metadata' => $metadata,
-            'is_private' => $isPrivate,
-        ]);
+        $currentNotes = $this->notes()->get();
+        $updatedNotes = collect();
+        $processedIds = [];
+
+        foreach ($notesData as $noteData) {
+            $note = $this->processNote($noteData);
+            $updatedNotes->push($note);
+
+            if ($note->getKey()) {
+                $processedIds[] = $note->getKey();
+            }
+        }
+
+        // Delete missing note id's
+        if ($deleteMissing) {
+            $notesToDelete = $currentNotes->whereNotIn('id', $processedIds);
+            foreach ($notesToDelete as $noteToDelete) {
+                $noteToDelete->delete();
+            }
+        }
+
+        return $updatedNotes;
+    }
+
+    protected function processNote(array $noteData): Note
+    {
+        $noteId = data_get($noteData, 'id');
+
+        if (! empty($noteId)) {
+            /** @var Note $note */
+            $note = $this->notes()->find($noteId);
+
+            if ($note) {
+                $note->update($this->prepareNoteAttributes($noteData));
+
+                return $note;
+            }
+        }
+
+        return $this->notes()->create($this->prepareNoteAttributes($noteData));
+    }
+
+    protected function prepareNoteAttributes(array $data): array
+    {
+        return [
+            'title' => data_get($data, 'title'),
+            'content' => data_get($data, 'content'),
+            'type' => data_get($data, 'type'),
+            'metadata' => data_get($data, 'metadata'),
+            'is_private' => data_get($data, 'is_private', false),
+        ];
     }
 }
