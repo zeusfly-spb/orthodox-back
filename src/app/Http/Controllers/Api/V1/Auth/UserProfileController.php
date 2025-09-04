@@ -18,7 +18,7 @@ class UserProfileController extends Controller
     {
         /** @var User $user */
         $user = auth()->user();
-        $user->load('tourOperator');
+        $user?->load('tourOperator');
 
         return new UserResource($user);
     }
