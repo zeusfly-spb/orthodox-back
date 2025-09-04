@@ -69,6 +69,14 @@ class TourStoreRequest extends FormRequest
                     ->where('type', TaxonomyTypes::TAG->value),
             ],
             'points' => ['nullable', 'array'],
+            'services' => ['nullable', 'array'],
+            'services.*.entity_id' => [
+                'nullable',
+                'integer',
+                Rule::exists(Entity::getModel()->getTable(), 'id')
+                    ->where('tour_operator_id', $tourOperatorId)
+                    ->where(fn ($query) => $query->where('is_active', true)),
+            ],
             'points.*.entity_id' => [
                 'nullable',
                 'integer',
@@ -113,6 +121,8 @@ class TourStoreRequest extends FormRequest
             'parameters.*.integer' => 'Значение должно быть числом',
             'tags.*.integer' => 'Значение :attribute должно быть числом',
             'tags.*.exists' => 'Неверное :attribute значение',
+            'services.*.entity_id.integer' => 'Значение должно быть числом',
+            'services.*.entity_id.exists' => 'Неверное значение',
         ];
     }
 

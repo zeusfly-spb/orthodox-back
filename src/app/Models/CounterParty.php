@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Models\Entity\Entity;
 use App\Models\Scopes\BelongsToTourOperatorScope;
 use App\Models\TourOperator\TourOperator;
 use App\Traits\HasBankAccounts;
@@ -49,6 +50,7 @@ class CounterParty extends Model
      * @var list<string>
      */
     public $fillable = [
+        'entity_id',
         'name',
         'type',
         'email',
@@ -66,5 +68,10 @@ class CounterParty extends Model
     public function tourOperator(): BelongsTo
     {
         return $this->belongsTo(TourOperator::class);
+    }
+
+    public function entity(): BelongsTo
+    {
+        return $this->belongsTo(Entity::class);
     }
 }
