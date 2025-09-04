@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\User\UserResource;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
 
 class UserProfileController extends Controller
 {
@@ -18,7 +19,12 @@ class UserProfileController extends Controller
     {
         /** @var User $user */
         $user = auth()->user();
-        $user?->load('tourOperator');
+
+        if (! $user) {
+            abort(Response::HTTP_UNAUTHORIZED, 'Unauthorized');
+        }
+
+        $user->load('tourOperator');
 
         return new UserResource($user);
     }
