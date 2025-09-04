@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Facades;
 
-use App\Contracts\Services\OneTimePasswordServiceInterface;
 use App\Services\OneTimePasswordService;
 use Exception;
 use Illuminate\Support\Facades\Facade;
@@ -20,7 +19,7 @@ use Illuminate\Support\Facades\Facade;
  *
  * @see OneTimePasswordService
  */
-class OneTimePasswordFacade extends Facade implements OneTimePasswordServiceInterface
+class OneTimePasswordFacade extends Facade
 {
     protected static function getFacadeAccessor(): string
     {
