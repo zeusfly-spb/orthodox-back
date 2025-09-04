@@ -30,7 +30,7 @@ class BookingController extends Controller
     public function index(Request $request): PaginatedResourceWrapper
     {
         $collection = QueryBuilder::for(Booking::class)
-            ->with(['tour.dates.tour', 'customers'])
+            ->with(['tour.dates.tour', 'tour.taxonomies', 'customers'])
             ->allowedFilters([
                 AllowedFilter::exact('tour.id'),
                 AllowedFilter::exact('customers.id'),
@@ -73,7 +73,7 @@ class BookingController extends Controller
      */
     public function show(string $id): TourBookingResource
     {
-        $item = Booking::query()->with(['tour.dates.tour', 'customers'])->findOrFail($id);
+        $item = Booking::query()->with(['tour.dates.tour', 'tour.taxonomies', 'customers'])->findOrFail($id);
 
         return new TourBookingResource($item);
     }
