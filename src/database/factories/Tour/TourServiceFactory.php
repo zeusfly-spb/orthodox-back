@@ -26,7 +26,7 @@ class TourServiceFactory extends Factory
             'tour_id' => Tour::factory(),
             'title' => $this->faker->words(3, true),
             'description' => $this->faker->sentence,
-            'price' => $this->faker->numberBetween(100, 2000),
+            'price' => $this->faker->numberBetween(10000, 200000), // in cents
             'is_active' => $this->faker->boolean(90),
         ];
     }

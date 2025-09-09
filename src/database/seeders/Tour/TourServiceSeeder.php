@@ -22,7 +22,7 @@ class TourServiceSeeder extends Seeder
                 'tour_id' => $tour->id,
                 'title' => 'Трансфер из аэропорта',
                 'description' => 'Комфортабельный трансфер из аэропорта до места проживания',
-                'price' => 1500,
+                'price' => 150000, // in cents
                 'is_active' => true,
             ]);
 
@@ -30,7 +30,7 @@ class TourServiceSeeder extends Seeder
                 'tour_id' => $tour->id,
                 'title' => 'Страховка',
                 'description' => 'Медицинская страховка на время тура',
-                'price' => 500,
+                'price' => 50000, // in cents
                 'is_active' => true,
             ]);
         }
