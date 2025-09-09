@@ -11,8 +11,15 @@ trait HasPriceAttribute
     public function price(): Attribute
     {
         return Attribute::make(
-            get: fn (float|int $value): float|int => is_int($value) ? $value / 100 : $value,
-            set: fn (float|int $value): float|int => is_float($value) ? $value * 100 : $value,
+            get: fn (null|float|int $value): null|float|int => is_int($value) ? $value / 100 : $value,
+            set: fn (null|float|int $value): null|float|int => is_float($value) ? $value * 100 : $value,
+        );
+    }
+
+    public function formattedPrice(): Attribute
+    {
+        return Attribute::make(
+            get: fn (): string => number_format($this->price ?? 0, 2, ',', ' '),
         );
     }
 
@@ -21,7 +28,7 @@ trait HasPriceAttribute
         $attributes = $this->getAttributes();
 
         if (isset($attributes['price']) && is_int($attributes['price'])) {
-            $attributes['price'] /= 100;
+            $attributes['price'] = number_format($attributes['price'] / 100, 2, '.');
         }
 
         return $attributes;
