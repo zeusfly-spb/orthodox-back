@@ -55,6 +55,7 @@ class TourResource extends JsonResource
     public function toArray(Request $request): array
     {
         $resourceAttributes = $this->resource->getAllInheritedAttributes();
+        dd($resourceAttributes);
 
         $resourceDateStart = data_get($resourceAttributes, 'date_start');
         $dateStart = $resourceDateStart ?: data_get($resourceAttributes, 'date');
