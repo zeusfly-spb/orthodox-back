@@ -29,7 +29,7 @@ class TourFactory extends Factory
             'route' => $this->faker->city.' - '.$this->faker->city,
             'description' => $this->faker->paragraph(3),
             'duration' => $duration,
-            'price' => $this->faker->numberBetween(1000, 10000),
+            'price' => $this->faker->numberBetween(1000000, 10000000), // in cents
             'seats' => $this->faker->numberBetween(10, 30),
             'date' => now()->addDays(10)->format('Y-m-d'),
             'date_start' => now()->addDays(10)->format('Y-m-d'),

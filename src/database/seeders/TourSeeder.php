@@ -34,7 +34,7 @@ class TourSeeder extends Seeder
             'route' => 'Исторический центр города',
             'description' => 'Увлекательная экскурсия по самым значимым местам исторического центра',
             'duration' => 3,
-            'price' => 1500,
+            'price' => 1500000, // in cents
             'seats' => 20,
             'date' => now()->addDays(1)->format('Y-m-d'),
             'date_start' => now()->addDays(1)->format('Y-m-d'),
@@ -50,7 +50,7 @@ class TourSeeder extends Seeder
             'route' => 'Исторический центр города',
             'description' => 'Увлекательная экскурсия по самым значимым местам исторического центра',
             'duration' => 3,
-            'price' => 1500,
+            'price' => 1500000, // in cents
             'seats' => 20,
             'date' => now()->addDays(1)->format('Y-m-d'),
             'date_start' => now()->addDays(1)->format('Y-m-d'),
@@ -87,7 +87,7 @@ class TourSeeder extends Seeder
             'route' => 'Лучшие рестораны города',
             'description' => 'Знакомство с местной кухней в лучших ресторанах',
             'duration' => 4,
-            'price' => 3500,
+            'price' => 3500000, // in cents
             'seats' => 30,
             'date' => now()->addDays(1)->format('Y-m-d'),
             'date_start' => now()->addDays(1)->format('Y-m-d'),
@@ -103,7 +103,7 @@ class TourSeeder extends Seeder
             'route' => 'Лучшие рестораны города',
             'description' => 'Знакомство с местной кухней в лучших ресторанах',
             'duration' => 4,
-            'price' => 3500,
+            'price' => 3500000, // in cents
             'seats' => 30,
             'date' => now()->addDays(1)->format('Y-m-d'),
             'date_start' => now()->addDays(1)->format('Y-m-d'),
