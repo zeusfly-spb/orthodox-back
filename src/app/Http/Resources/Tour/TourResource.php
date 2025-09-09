@@ -17,6 +17,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
  * @property int $id
+ * @property int $template_id
  * @property string $title
  * @property string $route
  * @property string $description
@@ -53,31 +54,50 @@ class TourResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        $resourceAttributes = $this->resource->getAllInheritedAttributes();
+
+        $resourceDateStart = data_get($resourceAttributes, 'date_start');
+        $dateStart = $resourceDateStart ?: data_get($resourceAttributes, 'date');
+
+        $resourceDuration = data_get($resourceAttributes, 'duration');
+        $dateEnd = $resourceDuration && $dateStart
+            ? Carbon::parse($dateStart)->copy()->addDays($resourceDuration - 1)->format('Y-m-d')
+            : null;
+
         return [
             'id' => $this->resource->id,
-            'title' => $this->resource->title,
-            'route' => $this->resource->route,
-            'description' => $this->resource->description,
-            'duration' => $this->resource->duration,
-            'price' => $this->resource->price,
-            'seats' => $this->resource->seats,
-            'date' => $this->resource->date,
-            'time' => $this->resource->time,
-            'day_count' => $this->resource->day_count,
-            'night_count' => $this->resource->night_count,
-            'difficulty' => $this->resource->difficulty,
-            'comfort' => $this->resource->comfort,
-            'customers_count' => $this->resource->customers_count ?? null,
+            'template_id' => $this->resource->template_id,
+            // 'parent' => new TourTemplateResource($this->whenLoaded('parent')),
+            'title' => data_get($resourceAttributes, 'title'),
+            'route' => data_get($resourceAttributes, 'route'),
+            'description' => data_get($resourceAttributes, 'description'),
+            'duration' => data_get($resourceAttributes, 'duration'),
+            'price' => data_get($resourceAttributes, 'price'),
+            'seats' => data_get($resourceAttributes, 'seats'),
+            'date' => data_get($resourceAttributes, 'date'),
+            'date_start' => $dateStart,
+            'date_end' => $dateEnd,
+            'time' => data_get($resourceAttributes, 'time'),
+            'day_count' => data_get($resourceAttributes, 'day_count'),
+            'night_count' => data_get($resourceAttributes, 'night_count'),
+            'country' => data_get($resourceAttributes, 'country'),
+            'city' => data_get($resourceAttributes, 'city'),
+            'difficulty' => data_get($resourceAttributes, 'difficulty'),
+            'comfort' => data_get($resourceAttributes, 'comfort'),
+            // 'options' => $this->resource->options,
+            // 'json_attributes' => $this->resource->json_attributes,
+            'customers_count' => $this->whenCounted('customers'),
             // 'taxonomies' => TaxonomyResource::collection($this->whenLoaded('taxonomies')),
             ...$this->formatTaxonomies(),
-            'services' => TourServiceResource::collection($this->whenLoaded('services')),
-            'dates' => TourDateResource::collection($this->whenLoaded('dates')),
+            // 'dates' => TourDateResource::collection($this->whenLoaded('dates')),
             'days' => TourDayResource::collection($this->whenLoaded('days')),
-            'points' => TourPointResource::collection($this->whenLoaded('points')),
             'notes' => NoteResource::collection($this->whenLoaded('notes')),
+            'services' => TourServiceResource::collection($this->whenLoaded('services')),
+            'points' => TourPointResource::collection($this->whenLoaded('points')),
             'bookings' => TourBookingResource::collection($this->whenLoaded('bookings')),
             'images' => $this->whenLoaded('images'),
             'uploads' => $this->whenLoaded('uploads'),
+            'is_template' => $this->resource->is_template,
             'is_active' => $this->resource->is_active,
             'created_at' => Carbon::parse($this->resource->created_at)->format('Y-m-d'),
             'updated_at' => Carbon::parse($this->resource->updated_at)->format('Y-m-d'),

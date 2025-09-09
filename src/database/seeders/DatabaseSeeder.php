@@ -29,7 +29,7 @@ class DatabaseSeeder extends Seeder
             TourDaySeeder::class,
             TourPointSeeder::class,
             TourServiceSeeder::class,
-            TourDateSeeder::class,
+            // TourDateSeeder::class,
             NoteSeeder::class,
             CustomerSeeder::class,
             BookingSeeder::class,

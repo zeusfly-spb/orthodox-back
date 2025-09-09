@@ -11,7 +11,7 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Throwable;
 
-class EntityService implements EntityServiceInterface
+readonly class EntityService implements EntityServiceInterface
 {
     /**
      * @throws Throwable

@@ -7,6 +7,7 @@ namespace App\Http\Requests\Manage\Tour;
 use App\Enums\TaxonomyTypes;
 use App\Models\Entity\Entity;
 use App\Models\ReferenceTaxonomy;
+use App\Models\Tour\Tour;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -28,13 +29,20 @@ class TourStoreRequest extends FormRequest
         $tourOperatorId = $this->user()->tourOperator->id;
 
         return [
-            'title' => ['required', 'string', 'min:3', 'max:255'],
+            'template_id' => ['nullable', 'integer',
+                Rule::exists(Tour::getModel()->getTable(), 'id')
+                    ->where(fn ($q) => $q->whereNull(Tour::TEMPLATE_KEY)->where('is_template', true)),
+            ],
+            'is_template' => ['nullable', 'boolean'],
+            'title' => ['required_without:template_id', 'string', 'min:3', 'max:255'],
             'route' => ['nullable', 'string', 'min:3', 'max:255'],
             'duration' => ['nullable', 'integer', 'min:1'],
-            'price' => ['nullable', 'numeric'],
+            'price' => ['nullable', 'numeric', 'gt:0'],
             'seats' => ['nullable', 'integer'],
             'date' => ['nullable', 'date'],
-            'time' => ['nullable', 'time'],
+            'date_start' => ['nullable', 'date'],
+            'date_end' => ['nullable', 'date'],
+            'time' => ['nullable', 'date_format:H:i'],
             'day_count' => ['nullable', 'integer'],
             'night_count' => ['nullable', 'integer'],
             'difficulty' => ['nullable', 'integer', 'min:1', 'max:4'],
@@ -68,7 +76,8 @@ class TourStoreRequest extends FormRequest
                     ->where('tour_operator_id', $tourOperatorId)
                     ->where('type', TaxonomyTypes::TAG->value),
             ],
-            'points' => ['nullable', 'array'],
+            'days' => ['nullable', 'array'],
+            'days.*.description' => ['required', 'string', 'max:1500'],
             'services' => ['nullable', 'array'],
             'services.*.entity_id' => [
                 'nullable',
@@ -77,6 +86,7 @@ class TourStoreRequest extends FormRequest
                     ->where('tour_operator_id', $tourOperatorId)
                     ->where(fn ($query) => $query->where('is_active', true)),
             ],
+            'points' => ['nullable', 'array'],
             'points.*.entity_id' => [
                 'nullable',
                 'integer',
@@ -112,6 +122,7 @@ class TourStoreRequest extends FormRequest
             'time' => 'Значение должно быть временем',
             'array' => 'Значение должно быть массивом',
             'max' => 'Значение не должно превышать :max символов',
+            'gt' => 'Значение должно быть больше :value',
             'points.*.entity_id.integer' => 'Значение должно быть числом',
             'points.*.entity_id.exists' => 'Неверное значение',
             'points.*.title.required_without' => 'Необходимо указать значение',
@@ -123,6 +134,7 @@ class TourStoreRequest extends FormRequest
             'tags.*.exists' => 'Неверное :attribute значение',
             'services.*.entity_id.integer' => 'Значение должно быть числом',
             'services.*.entity_id.exists' => 'Неверное значение',
+            'days.*.description.required' => 'Необходимо описание',
         ];
     }
 
@@ -135,5 +147,7 @@ class TourStoreRequest extends FormRequest
             $parameters = array_map(fn ($value): int => (int) $value, $this->input('parameters'));
             $this->merge(['parameters' => $parameters]);
         }
+
+        $this->merge(['is_template' => false]);
     }
 }

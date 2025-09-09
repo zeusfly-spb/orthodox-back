@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\V1\Manage\Tour;
 
+use App\Contracts\Services\TourInheritanceServiceInterface;
 use App\Contracts\Services\TourServiceInterface;
 use App\Enums\TourTypes;
 use App\Filters\MinMaxRangeFilter;
@@ -21,15 +22,16 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 use Spatie\QueryBuilder\AllowedFilter;
 use Spatie\QueryBuilder\QueryBuilder;
 use Throwable;
 
 class TourController extends Controller
 {
-    public function __construct(private readonly TourServiceInterface $tourService)
-    {
+    public function __construct(
+        private readonly TourServiceInterface $tourService,
+        private readonly TourInheritanceServiceInterface $tourInheritanceService,
+    ) {
         //
     }
 
@@ -38,16 +40,8 @@ class TourController extends Controller
      */
     public function index(TourFilterRequest $request): PaginatedResourceWrapper
     {
-        $collection = QueryBuilder::for(Tour::class)
-            ->with(array_filter(Tour::RELATIONS, static fn (string $val): bool => $val !== 'bookings.customers'))
-            ->addSelect([
-                'customers_count' => function ($query): void {
-                    $query->select(DB::raw('count(distinct booking_customer.customer_id)'))
-                        ->from('bookings')
-                        ->join('booking_customer', 'bookings.id', '=', 'booking_customer.booking_id')
-                        ->whereColumn('bookings.tour_id', 'tours.id');
-                },
-            ])
+        $collection = QueryBuilder::for(Tour::instances()->withCustomersCount())
+            ->with(array_filter(Tour::RELATIONS, static fn (string $val): bool => ! in_array($val, ['bookings.customers', 'parent'])))
             ->allowedFilters([
                 AllowedFilter::exact('tourType.id'),
                 AllowedFilter::partial('tourType.title'),
@@ -87,6 +81,18 @@ class TourController extends Controller
         /** @var User $user */
         $user = Auth::user();
 
+        if ($request->has(Tour::TEMPLATE_KEY)) {
+            $template = Tour::templates()->findOrFail($request->input(Tour::TEMPLATE_KEY));
+
+            $model = $this->tourInheritanceService->createModelFromTemplate(
+                $template,
+                $request->validated(),
+                $user->tourOperator
+            );
+
+            return new TourResource($model);
+        }
+
         $model = $this->tourService->createOrUpdateModel($request->validated(), $request->all(), $user->tourOperator);
 
         return new TourResource($model);
@@ -97,15 +103,10 @@ class TourController extends Controller
      */
     public function show(string $id): TourResource
     {
-        $model = Tour::with(Tour::RELATIONS)
-            ->addSelect([
-                'customers_count' => function ($query): void {
-                    $query->select(DB::raw('count(distinct booking_customer.customer_id)'))
-                        ->from('bookings')
-                        ->join('booking_customer', 'bookings.id', '=', 'booking_customer.booking_id')
-                        ->whereColumn('bookings.tour_id', 'tours.id');
-                },
-            ])->findOrFail($id);
+        $model = Tour::instances()
+            ->with(Tour::RELATIONS)
+            ->withCustomersCount()
+            ->findOrFail($id);
 
         return new TourResource($model);
     }
@@ -120,7 +121,7 @@ class TourController extends Controller
         /** @var User $user */
         $user = Auth::user();
 
-        $model = Tour::query()->findOrFail($id);
+        $model = Tour::instances()->findOrFail($id);
 
         $model = $this->tourService->createOrUpdateModel($request->validated(), $request->all(), $user->tourOperator, $model);
 

@@ -29,6 +29,22 @@ class TourSeeder extends Seeder
         $tourStatus = \Aliziodev\LaravelTaxonomy\Facades\Taxonomy::findBySlug('tour-statuses', 'tourStatus');
         $statusChildren = $tourStatus?->getChildren()->pluck('id')->toArray();
 
+        $parentTour = Tour::factory()->create([
+            'title' => 'Экскурсия по историческому центру',
+            'route' => 'Исторический центр города',
+            'description' => 'Увлекательная экскурсия по самым значимым местам исторического центра',
+            'duration' => 3,
+            'price' => 1500,
+            'seats' => 20,
+            'date' => now()->addDays(1)->format('Y-m-d'),
+            'date_start' => now()->addDays(1)->format('Y-m-d'),
+            'date_end' => now()->addDays(3)->format('Y-m-d'),
+            'time' => now()->addDays(1)->format('H:i'),
+            'is_template' => true,
+            'is_active' => true,
+            'tour_operator_id' => $operator->getKey(),
+        ]);
+
         $tour = Tour::factory()->create([
             'title' => 'Экскурсия по историческому центру',
             'route' => 'Исторический центр города',
@@ -37,9 +53,11 @@ class TourSeeder extends Seeder
             'price' => 1500,
             'seats' => 20,
             'date' => now()->addDays(1)->format('Y-m-d'),
+            'date_start' => now()->addDays(1)->format('Y-m-d'),
+            'date_end' => now()->addDays(3)->format('Y-m-d'),
             'time' => now()->addDays(1)->format('H:i'),
             'tour_operator_id' => $operator->getKey(),
-            'is_active' => true,
+            Tour::TEMPLATE_KEY => $parentTour->getKey(),
         ]);
         $tour->attachTaxonomies([
             fake()->randomElement($typeChildren),
@@ -64,6 +82,22 @@ class TourSeeder extends Seeder
         ]);
         $point2->storeGeoLocation(53.198581, 50.103131);
 
+        $parentTour2 = Tour::factory()->create([
+            'title' => 'Гастрономический тур',
+            'route' => 'Лучшие рестораны города',
+            'description' => 'Знакомство с местной кухней в лучших ресторанах',
+            'duration' => 4,
+            'price' => 3500,
+            'seats' => 30,
+            'date' => now()->addDays(1)->format('Y-m-d'),
+            'date_start' => now()->addDays(1)->format('Y-m-d'),
+            'date_end' => now()->addDays(4)->format('Y-m-d'),
+            'time' => now()->addDays(1)->format('H:i'),
+            'is_template' => true,
+            'is_active' => true,
+            'tour_operator_id' => $operator->getKey(),
+        ]);
+
         $tour2 = Tour::factory()->create([
             'title' => 'Гастрономический тур',
             'route' => 'Лучшие рестораны города',
@@ -72,9 +106,11 @@ class TourSeeder extends Seeder
             'price' => 3500,
             'seats' => 30,
             'date' => now()->addDays(1)->format('Y-m-d'),
+            'date_start' => now()->addDays(1)->format('Y-m-d'),
+            'date_end' => now()->addDays(4)->format('Y-m-d'),
             'time' => now()->addDays(1)->format('H:i'),
             'tour_operator_id' => $operator->getKey(),
-            'is_active' => true,
+            Tour::TEMPLATE_KEY => $parentTour2->getKey(),
         ]);
         $tour2->attachTaxonomies([
             fake()->randomElement($typeChildren),
@@ -83,8 +119,9 @@ class TourSeeder extends Seeder
             fake()->randomElement($statusChildren),
         ]);
 
-        Tour::factory(3)->create([
+        Tour::factory(3)->configure()->create([
             'tour_operator_id' => $operator->getKey(),
+            Tour::TEMPLATE_KEY => $parentTour->getKey(),
         ]);
     }
 }

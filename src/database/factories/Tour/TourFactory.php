@@ -22,20 +22,20 @@ class TourFactory extends Factory
      */
     public function definition(): array
     {
+        $duration = $this->faker->numberBetween(1, 7);
+
         return [
             'title' => $this->faker->sentence(3),
             'route' => $this->faker->city.' - '.$this->faker->city,
             'description' => $this->faker->paragraph(3),
-            'duration' => $this->faker->numberBetween(1, 7),
+            'duration' => $duration,
             'price' => $this->faker->numberBetween(1000, 10000),
             'seats' => $this->faker->numberBetween(10, 30),
-            'date' => now()->addDays(1)->format('Y-m-d'),
-            'time' => now()->addDays(1)->format('H:i'),
+            'date' => now()->addDays(10)->format('Y-m-d'),
+            'date_start' => now()->addDays(10)->format('Y-m-d'),
+            'date_end' => now()->addDays(10 + ($duration - 1))->format('Y-m-d'),
+            'time' => now()->addDays(10)->format('H:i'),
             'tour_operator_id' => TourOperator::factory(),
-            //            'tour_type_id' => $this->faker->numberBetween(1, 3),
-            //            'tour_transport_id' => $this->faker->numberBetween(1, 5),
-            //            'tour_category_id' => $this->faker->numberBetween(1, 4),
-            //            'tour_status_id' => 1,
             'is_active' => $this->faker->boolean(80),
         ];
     }

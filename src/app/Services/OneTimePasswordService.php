@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 use Random\RandomException;
 
-class OneTimePasswordService implements OneTimePasswordServiceInterface
+readonly class OneTimePasswordService implements OneTimePasswordServiceInterface
 {
     /**
      * Создание кода

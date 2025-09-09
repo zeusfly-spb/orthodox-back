@@ -6,8 +6,10 @@ namespace App\Models;
 
 use App\Models\Scopes\BelongsToTourOperatorScope;
 use App\Models\TourOperator\TourOperator;
+use App\Traits\HasGallery;
 use App\Traits\HasJsonAttributes;
 use App\Traits\HasTourOperator;
+use App\Traits\HasUploads;
 use App\Traits\HasUuid;
 use Illuminate\Database\Eloquent\Attributes\ScopedBy;
 use Illuminate\Database\Eloquent\Casts\AsArrayObject;
@@ -45,8 +47,10 @@ class Customer extends Model
     /** @use HasFactory<\Database\Factories\CustomerFactory> */
     use HasFactory;
 
+    use HasGallery;
     use HasJsonAttributes;
     use HasTourOperator;
+    use HasUploads;
     use HasUuid;
     use SoftDeletes;
 

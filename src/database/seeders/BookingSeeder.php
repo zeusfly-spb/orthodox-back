@@ -18,7 +18,7 @@ class BookingSeeder extends Seeder
      */
     public function run(): void
     {
-        $tours = Tour::query()->withoutGlobalScopes()->get();
+        $tours = Tour::instances()->withoutGlobalScopes()->get();
 
         foreach ($tours as $tour) {
             $bookingCount = rand(2, 5);

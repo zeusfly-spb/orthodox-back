@@ -19,6 +19,8 @@ use App\Http\Controllers\Api\V1\Manage\Partners\CounterPartyController;
 use App\Http\Controllers\Api\V1\Manage\Partners\CounterPartyUploadController;
 use App\Http\Controllers\Api\V1\Manage\TaxonomyController;
 use App\Http\Controllers\Api\V1\Manage\Tour\TourController;
+use App\Http\Controllers\Api\V1\Manage\Tour\TourDayUploadController;
+use App\Http\Controllers\Api\V1\Manage\Tour\TourTemplateController;
 use App\Http\Controllers\Api\V1\Manage\Tour\TourUploadController;
 use App\Http\Controllers\Api\V1\Manage\TourOperator\TourOperatorIndexController;
 use App\Http\Controllers\Api\V1\Manage\TourOperator\TourOperatorManagerController;
@@ -81,18 +83,24 @@ Route::group([
     Route::apiResource('/operator', TourOperatorIndexController::class);
 
     Route::get('/tours/parameters', [TourController::class, 'getParameters']);
-    Route::apiResource('/tours', TourController::class);
+
+    Route::apiResource('/tours/templates', TourTemplateController::class)->whereNumber('id');
+    Route::get('/tours/templates/{id}/children', [TourTemplateController::class, 'children'])->whereNumber('id');
+
+    Route::apiResource('/tours', TourController::class)->whereNumber('id');
     Route::group(['prefix' => 'tours'], static function (): void {
         Route::get('/{id}/images', [TourUploadController::class, 'getImages']);
         Route::post('/{id}/images', [TourUploadController::class, 'uploadImage']);
         Route::get('/{id}/uploads', [TourUploadController::class, 'getFiles']);
         Route::post('/{id}/uploads', [TourUploadController::class, 'uploadFile']);
-    })->whereNumber('id');
+        Route::get('/{tour_id}/days/{day_id}/images', [TourDayUploadController::class, 'getImages']);
+        Route::post('/{tour_id}/days/{day_id}/images', [TourDayUploadController::class, 'uploadImage']);
+    })->whereNumber(['id', 'day']);
 
     Route::get('/bookings/parameters', [BookingController::class, 'getParameters']);
-    Route::apiResource('/bookings', BookingController::class);
+    Route::apiResource('/bookings', BookingController::class)->whereNumber('id');
 
-    Route::apiResource('/partners', CounterPartyController::class);
+    Route::apiResource('/partners', CounterPartyController::class)->whereNumber('id');
     Route::group(['prefix' => 'partners'], static function (): void {
         Route::get('/{id}/images', [CounterPartyUploadController::class, 'getImages']);
         Route::post('/{id}/images', [CounterPartyUploadController::class, 'uploadImage']);
@@ -100,10 +108,10 @@ Route::group([
         Route::post('/{id}/uploads', [CounterPartyUploadController::class, 'uploadFile']);
     })->whereNumber('id');
 
-    Route::apiResource('/customers', CustomerController::class);
+    Route::apiResource('/customers', CustomerController::class)->whereNumber('id');
 
     Route::get('/entities/parameters', [EntityController::class, 'getParameters']);
-    Route::apiResource('/entities', EntityController::class);
+    Route::apiResource('/entities', EntityController::class)->whereNumber('id');
     Route::group(['prefix' => 'entities'], static function (): void {
         Route::get('/{id}/images', [EntityUploadController::class, 'getImages']);
         Route::post('/{id}/images', [EntityUploadController::class, 'uploadImage']);
@@ -112,7 +120,7 @@ Route::group([
     })->whereNumber('id');
 
     Route::get('/taxonomies/tags', [TaxonomyController::class, 'getTags']);
-    Route::apiResource('/taxonomies', TaxonomyController::class);
+    Route::apiResource('/taxonomies', TaxonomyController::class)->whereNumber('id');
     Route::group(['prefix' => 'taxonomies'], static function (): void {
         Route::match([SymfonyRequest::METHOD_PUT, SymfonyRequest::METHOD_PATCH], '/{taxonomy}/restore', [TaxonomyController::class, 'restore'])->name('taxonomies.restore');
         Route::delete('/{taxonomy}/force', [TaxonomyController::class, 'delete'])->name('taxonomies.delete');

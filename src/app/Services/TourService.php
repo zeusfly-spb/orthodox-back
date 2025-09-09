@@ -12,7 +12,7 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Throwable;
 
-class TourService implements TourServiceInterface
+readonly class TourService implements TourServiceInterface
 {
     /**
      * Создать или обновить тур
@@ -28,7 +28,7 @@ class TourService implements TourServiceInterface
                 ? tap($model)->update($storeData)
                 : $operator->tours()->create($storeData);
 
-            $this->syncDates($model, data_get($allData, 'dates'), (bool) $model);
+            // $this->syncDates($model, data_get($allData, 'dates'), (bool) $model);
             $this->syncDays($model, data_get($allData, 'days'), (bool) $model);
             $this->syncPoints($model, data_get($allData, 'points'), (bool) $model);
             $this->syncServices($model, data_get($allData, 'services'), (bool) $model);

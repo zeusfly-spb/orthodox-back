@@ -18,6 +18,7 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(\App\Contracts\Services\TourServiceInterface::class, \App\Services\TourService::class);
+        $this->app->bind(\App\Contracts\Services\TourInheritanceServiceInterface::class, \App\Services\TourInheritanceService::class);
         $this->app->bind(\App\Contracts\Services\EntityServiceInterface::class, \App\Services\EntityService::class);
 
         if ($this->app->environment('local') && class_exists(\Laravel\Telescope\TelescopeServiceProvider::class)) {
