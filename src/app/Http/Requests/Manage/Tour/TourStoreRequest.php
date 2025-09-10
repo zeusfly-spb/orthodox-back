@@ -46,7 +46,6 @@ class TourStoreRequest extends FormRequest
             'time' => ['nullable', 'date_format:H:i'],
             'day_count' => ['nullable', 'integer'],
             'night_count' => ['nullable', 'integer'],
-            'travel_time' => ['nullable', 'string', 'max:255'],
             'difficulty' => ['nullable', 'integer', 'min:1', 'max:4'],
             'comfort' => ['nullable', 'integer', 'min:1', 'max:4'],
             'description' => ['nullable', 'string', 'max:1500'],

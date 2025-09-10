@@ -96,7 +96,6 @@ class Tour extends Model
         'time',
         'day_count',
         'night_count',
-        'travel_time',
         'country',
         'city',
         'difficulty',

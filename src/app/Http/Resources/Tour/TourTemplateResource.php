@@ -65,7 +65,6 @@ class TourTemplateResource extends JsonResource
             'time' => $this->resource->time,
             'day_count' => $this->resource->day_count,
             'night_count' => $this->resource->night_count,
-            'travel_time' => $this->resource->travel_time,
             'country' => $this->resource->country,
             'city' => $this->resource->city,
             'difficulty' => $this->resource->difficulty,
