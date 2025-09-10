@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Requests\Manage\Tour;
 
 use App\Enums\TaxonomyTypes;
+use App\Enums\TourServiceTypes;
 use App\Models\Entity\Entity;
 use App\Models\ReferenceTaxonomy;
 use App\Models\Tour\Tour;
@@ -81,6 +82,7 @@ class TourStoreRequest extends FormRequest
             'notes' => ['nullable', 'array'],
             'notes.*.content' => ['required', 'string', 'max:1500'],
             'services' => ['nullable', 'array'],
+            'services.*.type' => ['required', 'string', Rule::in(TourServiceTypes::getValues())],
             'services.*.entity_id' => [
                 'nullable',
                 'integer',
@@ -109,6 +111,8 @@ class TourStoreRequest extends FormRequest
      */
     public function messages(): array
     {
+        $tourServiceTypes = implode(', ', TourServiceTypes::getValues());
+
         return [
             'title.required' => 'Не указано имя',
             'title.min' => 'Значение должно превышать :min символа',
@@ -134,6 +138,8 @@ class TourStoreRequest extends FormRequest
             'parameters.*.integer' => 'Значение должно быть числом',
             'tags.*.integer' => 'Значение :attribute должно быть числом',
             'tags.*.exists' => 'Неверное :attribute значение',
+            'services.*.type.required' => 'Необходимо указать тип',
+            'services.*.type.in' => 'Допустимые значения типа: '.$tourServiceTypes,
             'services.*.entity_id.integer' => 'Значение должно быть числом',
             'services.*.entity_id.exists' => 'Неверное значение',
             'days.*.description.required' => 'Необходимо описание',

@@ -33,6 +33,7 @@ class TourService extends Model
         'type',
         'json_attributes',
         'price',
+        'order_column',
         'is_active',
     ];
 

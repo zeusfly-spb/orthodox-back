@@ -24,7 +24,7 @@ return new class extends Migration {
                 ->constrained()
                 ->nullOnDelete();
             $table->uuid('uuid')->nullable();
-            $table->string('title');
+            $table->string('title', 350);
             $table->text('description')->nullable();
             $table->string('type')
                 ->default(TourServiceTypes::TOUR_SERVICE_EXTRA_TYPE);
@@ -32,6 +32,7 @@ return new class extends Migration {
             // $table->decimal('price', 10, 2)->nullable();
             $table->unsignedInteger('price')->nullable()->index();
             $table->boolean('is_active')->default(true);
+            $table->unsignedInteger('order_column')->default(0);
 
             $table->index(['tour_id', 'type']);
 

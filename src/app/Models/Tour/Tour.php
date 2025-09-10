@@ -230,7 +230,7 @@ class Tour extends Model
 
     public function services(): HasMany
     {
-        return $this->hasMany(TourService::class);
+        return $this->hasMany(TourService::class)->orderBy('type');
     }
 
     public function dates(): HasMany
