@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models\Tour;
 
 use App\Traits\HasGallery;
+use App\Traits\HasJsonAttributes;
 use App\Traits\HasUuid;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -24,6 +25,7 @@ class TourDay extends Model
     use HasFactory;
 
     use HasGallery;
+    use HasJsonAttributes;
     use HasUuid;
 
     public $timestamps = false;

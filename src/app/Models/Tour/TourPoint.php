@@ -6,6 +6,7 @@ namespace App\Models\Tour;
 
 use App\Models\Entity\Entity;
 use App\Traits\HasGeoLocation;
+use App\Traits\HasJsonAttributes;
 use App\Traits\HasUuid;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -17,6 +18,7 @@ class TourPoint extends Model
     use HasFactory;
 
     use HasGeoLocation;
+    use HasJsonAttributes;
     use HasUuid;
 
     public $timestamps = false;
