@@ -30,6 +30,7 @@ class TourService extends Model
         'entity_id',
         'title',
         'description',
+        'type',
         'json_attributes',
         'price',
         'is_active',
