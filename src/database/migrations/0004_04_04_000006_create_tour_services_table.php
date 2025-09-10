@@ -27,12 +27,13 @@ return new class extends Migration {
             $table->string('title');
             $table->text('description')->nullable();
             $table->string('type')
-                ->default(TourServiceTypes::TOUR_SERVICE_EXTRA_TYPE)
-                ->index();
+                ->default(TourServiceTypes::TOUR_SERVICE_EXTRA_TYPE);
             $table->jsonb('json_attributes')->nullable();
             // $table->decimal('price', 10, 2)->nullable();
             $table->unsignedInteger('price')->nullable()->index();
             $table->boolean('is_active')->default(true);
+
+            $table->index(['tour_id', 'type']);
 
             if (\DB::connection()->getName() !== 'sqlite') {
                 $table->fullText(['title']);
