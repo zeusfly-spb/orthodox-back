@@ -37,6 +37,7 @@ return new class extends Migration {
             $table->time('time')->nullable();
             $table->unsignedInteger('day_count')->nullable()->index();
             $table->unsignedInteger('night_count')->nullable()->index();
+            $table->string('travel_time')->nullable();
             $table->string('country')->nullable();
             $table->string('city')->nullable();
             $table->unsignedInteger('difficulty')->nullable();

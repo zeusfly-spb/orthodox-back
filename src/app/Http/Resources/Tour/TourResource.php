@@ -80,6 +80,7 @@ class TourResource extends JsonResource
             'time' => data_get($resourceAttributes, 'time'),
             'day_count' => data_get($resourceAttributes, 'day_count'),
             'night_count' => data_get($resourceAttributes, 'night_count'),
+            'travel_time' => data_get($resourceAttributes, 'travel_time'),
             'country' => data_get($resourceAttributes, 'country'),
             'city' => data_get($resourceAttributes, 'city'),
             'difficulty' => data_get($resourceAttributes, 'difficulty'),
