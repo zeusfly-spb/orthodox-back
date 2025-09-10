@@ -11,8 +11,8 @@ trait HasPriceAttribute
     public function price(): Attribute
     {
         return Attribute::make(
-            get: fn (null|float|int $value): null|float|int => is_int($value) ? (float) $value / 100 : $value,
-            set: fn (null|float|int $value): null|float|int => is_float($value) ? (int) $value * 100 : $value,
+            get: fn (null|float|int $value): null|float|int => is_int($value) ? (float) ($value / 100) : $value,
+            set: fn (null|float|int $value): null|float|int => is_float($value) ? (int) ($value * 100) : $value,
         );
     }
 
