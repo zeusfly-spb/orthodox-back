@@ -6,7 +6,6 @@ namespace App\Models\Tour;
 
 use App\Models\Booking;
 use App\Models\Customer;
-use App\Models\Entity\Entity;
 use App\Models\Scopes\BelongsToTourOperatorScope;
 use App\Models\TourOperator\TourOperator;
 use App\Traits\HasGallery;
@@ -60,6 +59,7 @@ class Tour extends Model
         'services.entity',
         'days.images',
         'points.entity.geoLocation',
+        'entities',
         'bookings.customers',
         'notes',
         'images',
@@ -71,6 +71,7 @@ class Tour extends Model
         'dates',
         'days',
         'points',
+        'entities',
         'services',
         'notes',
         'parameters',
@@ -257,16 +258,9 @@ class Tour extends Model
         return $this->hasMany(TourPoint::class);
     }
 
-    public function entities(): HasManyThrough
+    public function entities(): HasMany
     {
-        return $this->hasManyThrough(
-            Entity::class,
-            TourPoint::class,
-            'tour_id',
-            'id',
-            'id',
-            'entity_id',
-        );
+        return $this->hasMany(TourEntity::class);
     }
 
     public function bookings(): HasMany

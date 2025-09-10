@@ -6,6 +6,7 @@ namespace Database\Seeders;
 
 use Database\Seeders\Tour\TourDateSeeder;
 use Database\Seeders\Tour\TourDaySeeder;
+use Database\Seeders\Tour\TourEntitySeeder;
 use Database\Seeders\Tour\TourPointSeeder;
 use Database\Seeders\Tour\TourServiceSeeder;
 use Illuminate\Database\Seeder;
@@ -29,6 +30,7 @@ class DatabaseSeeder extends Seeder
             TourDaySeeder::class,
             TourPointSeeder::class,
             TourServiceSeeder::class,
+            TourEntitySeeder::class,
             // TourDateSeeder::class,
             NoteSeeder::class,
             CustomerSeeder::class,

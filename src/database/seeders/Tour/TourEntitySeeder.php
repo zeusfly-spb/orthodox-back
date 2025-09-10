@@ -1,0 +1,43 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Database\Seeders\Tour;
+
+use App\Models\Entity\Entity;
+use App\Models\Tour\Tour;
+use Illuminate\Database\Seeder;
+
+class TourEntitySeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        $tours = Tour::query()->withoutGlobalScopes()->get();
+        $entities = Entity::query()->withoutGlobalScopes()->get()->shuffle();
+
+        foreach ($tours as $tour) {
+            $usedEntityIds = [];
+
+            for ($i = 1; $i <= 3; $i++) {
+                $availableEntities = $entities->whereNotIn('id', $usedEntityIds);
+
+                if ($availableEntities->isEmpty()) {
+                    break;
+                }
+
+                $entity = $availableEntities->random();
+                $usedEntityIds[] = $entity->id;
+
+                $tour->entities()->create([
+                    'entity_id' => $entity->id,
+                    'order_column' => $i,
+                ]);
+            }
+        }
+
+        // TourEntity::factory(10)->create();
+    }
+}

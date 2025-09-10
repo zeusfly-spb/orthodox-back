@@ -91,6 +91,14 @@ class TourStoreRequest extends FormRequest
                     ->where('tour_operator_id', $tourOperatorId)
                     ->where(fn ($query) => $query->where('is_active', true)),
             ],
+            'entities' => ['nullable', 'array'],
+            'entities.*.entity_id' => [
+                'required',
+                'integer',
+                Rule::exists(Entity::getModel()->getTable(), 'id')
+                    ->where('tour_operator_id', $tourOperatorId)
+                    ->where(fn ($query) => $query->where('is_active', true)),
+            ],
             'points' => ['nullable', 'array'],
             'points.*.entity_id' => [
                 'nullable',
@@ -130,6 +138,9 @@ class TourStoreRequest extends FormRequest
             'array' => 'Значение должно быть массивом',
             'max' => 'Значение не должно превышать :max символов',
             'gt' => 'Значение должно быть больше :value',
+            'required' => 'Значение не должно быть пустым',
+            'entities.*.entity_id.integer' => 'Значение должно быть числом',
+            'entities.*.entity_id.exists' => 'Неверное значение',
             'points.*.entity_id.integer' => 'Значение должно быть числом',
             'points.*.entity_id.exists' => 'Неверное значение',
             'points.*.title.required_without' => 'Необходимо указать значение',

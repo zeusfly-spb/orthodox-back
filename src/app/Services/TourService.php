@@ -28,8 +28,9 @@ readonly class TourService implements TourServiceInterface
                 ? tap($model)->update($storeData)
                 : $operator->tours()->create($storeData);
 
-            // $this->syncDates($model, data_get($allData, 'dates'), (bool) $model);
+            // $this->syncDates($model, data_get($validData, 'dates'), (bool) $model);
             $this->syncDays($model, data_get($allData, 'days'), (bool) $model);
+            $this->syncEntities($model, data_get($allData, 'entities'), (bool) $model);
             $this->syncPoints($model, data_get($allData, 'points'), (bool) $model);
             $this->syncServices($model, data_get($allData, 'services'), (bool) $model);
             $this->syncParameters($model, [
@@ -47,7 +48,7 @@ readonly class TourService implements TourServiceInterface
     }
 
     /**
-     * Создать или обновить даты тура
+     * Sync dates of the model.
      */
     public function syncDates(Tour $model, ?array $dates, bool $isUpdate = false): void
     {
@@ -70,7 +71,7 @@ readonly class TourService implements TourServiceInterface
     }
 
     /**
-     * Создать или обновить дни тура
+     * Sync days of the model.
      */
     public function syncDays(Tour $model, ?array $days, bool $isUpdate = false): void
     {
@@ -96,7 +97,32 @@ readonly class TourService implements TourServiceInterface
     }
 
     /**
-     * Создать или обновить объекты тура
+     * Sync entities of the model.
+     */
+    public function syncEntities(Tour $model, ?array $data, bool $isUpdate = false): void
+    {
+        if ($data === null || $data === []) {
+            return;
+        }
+
+        if ($isUpdate && $model->entities()->exists()) {
+            $model->entities()->delete();
+        }
+
+        $storeData = [];
+
+        foreach ($data as $index => $item) {
+            $storeData[] = [
+                'entity_id' => data_get($item, 'entity_id'),
+                'order_column' => $index + 1,
+            ];
+        }
+
+        $model->entities()->createManyQuietly($storeData);
+    }
+
+    /**
+     * Sync points of the model.
      */
     public function syncPoints(Tour $model, ?array $points, bool $isUpdate = false): void
     {
