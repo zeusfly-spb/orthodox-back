@@ -33,7 +33,7 @@ class TourServiceSeeder extends Seeder
                 'title' => 'Тур / 2 Взрослых  / Двухместный',
                 'description' => 'Двухместная стоимость тура',
                 'type' => TourServiceTypes::TOUR_SERVICE_BASIC_TYPE,
-                'price' => 7500000, // in cents
+                'price' => 15000000, // in cents
                 'is_active' => true,
             ]);
 
