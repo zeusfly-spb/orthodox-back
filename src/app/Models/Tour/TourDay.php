@@ -7,6 +7,7 @@ namespace App\Models\Tour;
 use App\Traits\HasGallery;
 use App\Traits\HasJsonAttributes;
 use App\Traits\HasUuid;
+use Illuminate\Database\Eloquent\Casts\AsArrayObject;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -46,5 +47,17 @@ class TourDay extends Model
     public function tour(): BelongsTo
     {
         return $this->belongsTo(Tour::class);
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'json_attributes' => AsArrayObject::class,
+        ];
     }
 }

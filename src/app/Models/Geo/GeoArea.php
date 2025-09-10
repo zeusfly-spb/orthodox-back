@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models\Geo;
 
+use App\Traits\HasJsonAttributes;
 use Clickbar\Magellan\Data\Geometries\Geometry;
 use Illuminate\Database\Eloquent\Casts\AsArrayObject;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -22,6 +23,8 @@ class GeoArea extends Model
 {
     /** @use HasFactory<\Database\Factories\Geo\GeoAreaFactory> */
     use HasFactory;
+
+    use HasJsonAttributes;
 
     public $timestamps = false;
 
