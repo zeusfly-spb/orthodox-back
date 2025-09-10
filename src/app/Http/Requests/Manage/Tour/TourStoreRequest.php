@@ -78,6 +78,8 @@ class TourStoreRequest extends FormRequest
             ],
             'days' => ['nullable', 'array'],
             'days.*.description' => ['required', 'string', 'max:1500'],
+            'notes' => ['nullable', 'array'],
+            'notes.*.content' => ['required', 'string', 'max:1500'],
             'services' => ['nullable', 'array'],
             'services.*.entity_id' => [
                 'nullable',
@@ -135,6 +137,7 @@ class TourStoreRequest extends FormRequest
             'services.*.entity_id.integer' => 'Значение должно быть числом',
             'services.*.entity_id.exists' => 'Неверное значение',
             'days.*.description.required' => 'Необходимо описание',
+            'notes.*.content.required' => 'Необходимо содержание',
         ];
     }
 

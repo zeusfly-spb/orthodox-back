@@ -19,7 +19,7 @@ trait HasPriceAttribute
     public function formattedPrice(): Attribute
     {
         return Attribute::make(
-            get: fn (): string => number_format($this->price ?? 0, 2, ',', ' '),
+            get: fn (): string => number_format($this->getAttribute('price') ?? 0, 2, ',', ' '),
         );
     }
 
