@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models\Tour;
 
 use App\Models\Entity\Entity;
+use App\Traits\HasJsonAttributes;
 use App\Traits\HasPriceAttribute;
 use App\Traits\HasUuid;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -16,6 +17,7 @@ class TourService extends Model
     /** @use HasFactory<\Database\Factories\Tour\TourServiceFactory> */
     use HasFactory;
 
+    use HasJsonAttributes;
     use HasPriceAttribute;
     use HasUuid;
 
