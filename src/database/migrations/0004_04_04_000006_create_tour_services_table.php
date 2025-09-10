@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\TourServiceTypes;
 use App\Models\Entity\Entity;
 use App\Models\Tour\Tour;
 use Illuminate\Database\Migrations\Migration;
@@ -25,6 +26,9 @@ return new class extends Migration {
             $table->uuid('uuid')->nullable();
             $table->string('title');
             $table->text('description')->nullable();
+            $table->string('type')
+                ->default(TourServiceTypes::TOUR_SERVICE_EXTRA_TYPE)
+                ->index();
             $table->jsonb('json_attributes')->nullable();
             // $table->decimal('price', 10, 2)->nullable();
             $table->unsignedInteger('price')->nullable()->index();

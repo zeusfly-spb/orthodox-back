@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Database\Seeders\Tour;
 
+use App\Enums\TourServiceTypes;
 use App\Models\Tour\Tour;
 use App\Models\Tour\TourService;
 use Illuminate\Database\Seeder;
@@ -18,6 +19,24 @@ class TourServiceSeeder extends Seeder
         $tours = $tours = Tour::query()->withoutGlobalScopes()->get();
 
         foreach ($tours as $tour) {
+            TourService::factory()->create([
+                'tour_id' => $tour->id,
+                'title' => 'Тур / 1 Взрослый  / Одноместный',
+                'description' => 'Одноместная стоимость тура',
+                'type' => TourServiceTypes::TOUR_SERVICE_BASIC_TYPE,
+                'price' => 7500000, // in cents
+                'is_active' => true,
+            ]);
+
+            TourService::factory()->create([
+                'tour_id' => $tour->id,
+                'title' => 'Тур / 2 Взрослых  / Двухместный',
+                'description' => 'Двухместная стоимость тура',
+                'type' => TourServiceTypes::TOUR_SERVICE_BASIC_TYPE,
+                'price' => 7500000, // in cents
+                'is_active' => true,
+            ]);
+
             TourService::factory()->create([
                 'tour_id' => $tour->id,
                 'title' => 'Трансфер из аэропорта',
