@@ -28,17 +28,18 @@ class TourService extends Model
      * The attributes that are mass assignable.
      *
      * @var list<string>
-     */
-    protected $fillable = [
-        'entity_id',
-        'title',
-        'description',
-        'type',
-        'json_attributes',
-        'price',
-        'order_column',
-        'is_active',
-    ];
+    //  */
+    // protected $fillable = [
+    //     'entity_id',
+    //     'title',
+    //     'description',
+    //     'type',
+    //     'json_attributes',
+    //     'price',
+    //     'order_column',
+    //     'is_active',
+    // ];
+    protected $guarded = [];
 
     public function tour(): BelongsTo
     {

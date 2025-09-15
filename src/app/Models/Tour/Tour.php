@@ -56,7 +56,8 @@ class Tour extends Model
     public const array RELATIONS = [
         'parent',
         'taxonomies',
-        'services.entity',
+        'services.entity.entityType',
+        'services.entity.taxonomies',
         'days.images',
         'points.entity.geoLocation',
         'entities',

@@ -179,7 +179,23 @@ readonly class TourService implements TourServiceInterface
             $model->services()->delete();
         }
 
-        $model->services()->createManyQuietly($services);
+        $servicesData = [];
+
+        foreach ($services as $service) {
+            $serviceData = [
+                'uuid' => data_get($service, 'uuid'),
+                'title' => data_get($service, 'title'),
+                'description' => data_get($service, 'description'),
+                'type' => data_get($service, 'type'),
+                'price' => data_get($service, 'price'),
+                'is_active' => data_get($service, 'is_active', true),
+                'entity_id' => data_get($service, 'entity_id') ?? data_get($service, 'entity'),
+            ];
+
+            $servicesData[] = $serviceData;
+        }
+
+        $model->services()->createManyQuietly($servicesData);
     }
 
     /**

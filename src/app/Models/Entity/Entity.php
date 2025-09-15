@@ -100,6 +100,7 @@ class Entity extends Model
      * @var list<string>
      */
     protected $with = [
+        'entityType',
         // 'geoLocation',
         // 'geoArea',
     ];
